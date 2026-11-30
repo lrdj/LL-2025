@@ -1,0 +1,35 @@
+# Docs
+
+Notes kept with the repository. They are read here on GitHub and are not published on the live site.
+
+**Had a complaint about a page? Start with [system/complaints-and-redaction.md](system/complaints-and-redaction.md).**
+
+## System
+
+How the archive's data is structured and looked after. See also the [system index](system/README.md).
+
+| Document | What it covers |
+|---|---|
+| [complaints-and-redaction.md](system/complaints-and-redaction.md) | Who is responsible for the archive's content, how people can complain, what personal data was removed and how |
+| [redaction-report.md](system/redaction-report.md) | Counts from the redaction run of 30 November 2026 |
+| [data-model-2003-vs-archive.md](system/data-model-2003-vs-archive.md) | The original 2003 data model compared with what the archive data holds |
+| [post-niminim-UID-data-identification-strategy.md](system/post-niminim-UID-data-identification-strategy.md) | Recording which data set each record came from, and unique identifiers for records |
+| [refactor-plan-18Oct2025.md](system/refactor-plan-18Oct2025.md) | Refactoring plan for the site's scripts |
+
+## Content
+
+Text from the original Lecture List service, kept for reference.
+
+| Document | What it is |
+|---|---|
+| [about.md](content/about.md) | The original "about this site" page |
+| [contact.md](content/contact.md) | The original contact page, with personal contact details removed |
+| [closure.md](content/closure.md) | The announcement that the service was closing |
+
+## Design
+
+| Document | What it is |
+|---|---|
+| [Codex-plan-backlog.md](design/Codex-plan-backlog.md) | Backlog of planned work |
+| [Dating-overlay-briefing-notes.md](design/Dating-overlay-briefing-notes.md) | Briefing notes for the dating overlay |
+| [2014/](design/2014) | Visual designs from 2014: page images and a design PDF |

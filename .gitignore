@@ -1,0 +1,15 @@
+_site
+.sass-cache
+.jekyll-cache
+.jekyll-metadata
+vendor
+.DS_Store
+
+# Redaction working folders (see docs/system/complaints-and-redaction.md)
+# _private holds unredacted review lists and must never be committed
+_private/
+# _redacted is the working output of scripts/redact_data.js; the published copy lives in assets/data
+_redacted/
+
+# Design working files for the new version; large, kept out of the repo
+_new-skin/

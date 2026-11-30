@@ -1,0 +1,102 @@
+---
+layout: default
+---
+
+<!-- Highlights: Editor's Pick / Today / This Week -->
+<section class="highlights">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Highlights</h2>
+    </div>
+    <div id="highlights-grid" class="highlights-grid">
+      <p>Loading highlights...</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- Supercategories -->
+<section class="supercategories">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Browse by Category</h2>
+      <a href="{{ '/browse/' | relative_url }}" class="section-link">View All →</a>
+    </div>
+    
+    <div class="category-grid" id="category-grid">
+      <!-- Categories will be loaded here -->
+      <p>Loading categories...</p>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Lectures -->
+<section class="recent-lectures">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Recently Added</h2>
+      <a href="{{ '/browse/' | relative_url }}" class="section-link">Browse All →</a>
+    </div>
+    
+    <div class="lecture-grid" id="recent-lectures">
+      <p>Loading lectures...</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Bootstrap globals for external JS (avoids Liquid inside .js)
+  window.__BASEURL__ = "{{ site.baseurl }}";
+  window.__DEMO_NOW__ = "{{ site.demo_now | default: '' }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/home.js' | relative_url }}"></script>
+
+<style>
+  .highlights { margin: 2rem 0; }
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .highlight .highlight-label {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted, #666);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .highlight .highlight-blurb { margin-top: .5rem; }
+  .week-card { padding: .5rem 0; }
+  .week-list { list-style: none; padding: 0; margin: 0; }
+  .week-list li { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #eee; }
+  .week-list li:last-child { border-bottom: 0; }
+  .week-item-meta { color: var(--text-muted, #666); margin-left: 1rem; }
+  .week-more { margin-top: .5rem; }
+  .week-more a { color: var(--link-color, #0b5fff); text-decoration: none; font-weight: 600; }
+  .week-more a:hover { text-decoration: underline; }
+  @media (max-width: 900px) {
+    .highlights-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<style>
+.recent-lectures {
+  padding: var(--spacing-xxl) 0;
+}
+
+/* Recent lecture card image with gradient fallback */
+.lecture-card-image {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+.lecture-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+</style>

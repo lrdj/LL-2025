@@ -1,0 +1,125 @@
+---
+layout: page
+title: Editorial Layout Lab
+permalink: /editorial-lab/
+description: "Explorations of bold, non-uniform layouts: hero + sidekicks, asymmetric grids, masonry, horizontal scrollers, and collage compositions."
+sitemap: false
+---
+
+<section class="edl-intro">
+  <p>Exploring non-uniform, editorial layouts for lecture listings: large hero with sidekicks, asymmetric grids, masonry, horizontal scrollers, collages, and a timeline. These compositions use the same data and emphasize hierarchy, contrast, and flow.</p>
+  <div class="edl-controls">
+    <label>Theme
+      <select id="edl-theme">
+        <option value="auto" selected>Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <label>Sample size
+      <select id="edl-size">
+        <option value="8">8</option>
+        <option value="12" selected>12</option>
+        <option value="16">16</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<div id="edl-root" class="edl-root">
+  <p>Loading editorial layouts…</p>
+</div>
+
+<script>
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/editorial-lab.js' | relative_url }}"></script>
+
+<style>
+  :root {
+    --edl-gap: 1.25rem;
+    --edl-muted: #667085;
+    --edl-txt: #0b1020;
+  }
+  .theme-dark { --edl-muted:#9aa7b4; --edl-txt:#e6edf3; background:#0b0d10; color:var(--edl-txt); }
+
+  .edl-intro { color: var(--edl-muted); margin-bottom: .5rem; }
+  .edl-controls { display:flex; gap:1rem; align-items:center; margin-bottom: 1.5rem; }
+  .edl-root { display:grid; gap: 2.5rem; }
+
+  .edl-section { display:grid; gap: .75rem; }
+  .edl-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+  .edl-title { font-weight: 800; font-size: 1.25rem; }
+  .edl-desc { color: var(--edl-muted); }
+
+  /* Shared tile styling */
+  .tile { position:relative; border-radius: 14px; overflow:hidden; background:#0d1117; color:#fff; }
+  .tile-img { position:absolute; inset:0; background-size: cover; background-position:center; }
+  .tile::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.75)); opacity:.9; }
+  .tile-content { position:absolute; inset:auto 0 0 0; padding: 1rem 1rem .9rem; z-index:1; }
+  .tile-title { font-weight: 800; line-height:1.12; font-size: clamp(1rem, 1.1vw + .9rem, 1.75rem); }
+  .tile-meta { margin-top:.25rem; font-size:.9rem; color:#cbd5e1; }
+
+  /* 1. Hero + sidekicks */
+  .edl-hero-grid { display:grid; gap: var(--edl-gap); grid-template-columns: 1.4fr .6fr; }
+  .hero { aspect-ratio: 16/9; }
+  .side-grid { display:grid; gap: var(--edl-gap); grid-template-rows: repeat(3, 1fr); }
+  .side { min-height: 0; }
+
+  /* 2. Asymmetric areas */
+  .areas { display:grid; gap: var(--edl-gap); grid-template-columns: 1.1fr .9fr; grid-template-rows: 230px 230px; grid-template-areas: "A B" "A C"; }
+  .A { grid-area:A; }
+  .B { grid-area:B; }
+  .C { grid-area:C; }
+
+  /* 3. Masonry columns */
+  .masonry { column-count: 3; column-gap: var(--edl-gap); }
+  .m-item { display:block; margin: 0 0 var(--edl-gap); break-inside: avoid; height: auto; }
+  .m-item > .tile { height: auto; min-height: 220px; }
+  .m-item.tall > .tile { min-height: 360px; }
+
+  /* 4. Horizontal scroller */
+  .scroller { display:flex; gap: var(--edl-gap); overflow:auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .snap { scroll-snap-align: start; flex: 0 0 clamp(280px, 30vw, 520px); height: clamp(220px, 26vw, 360px); }
+
+  /* 5. Collage (overlap) */
+  .collage { position:relative; height: 520px; border-radius: 18px; overflow:hidden; background: #0b0d10; }
+  .col-card { position:absolute; width: 38%; height: 48%; border-radius: 16px; overflow:hidden; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+  .col-1 { left: 4%; top: 6%; transform: rotate(-2deg); }
+  .col-2 { right: 6%; top: 12%; transform: rotate(1.5deg); }
+  .col-3 { left: 16%; bottom: 6%; transform: rotate(.8deg); }
+  .col-4 { right: 12%; bottom: 10%; transform: rotate(-1.2deg); }
+
+  /* 6. Magazine split */
+  .mag { display:grid; gap: var(--edl-gap); grid-template-columns: 1.2fr .8fr; }
+  .mag .lead { aspect-ratio: 4/3; }
+  .mag .stack { display:grid; gap: var(--edl-gap); grid-template-rows: 1fr 1fr; }
+
+  /* 7. Zigzag band */
+  .zig { display:grid; gap: var(--edl-gap); grid-template-columns: 2fr 1fr; }
+  .zig .big { aspect-ratio: 21/9; }
+  .zig .pair { display:grid; gap: var(--edl-gap); grid-template-rows: 1fr 1fr; }
+
+  /* 8. Timeline rail */
+  .rail { position:relative; padding-left: 1rem; }
+  .rail::before { content:""; position:absolute; left:.5rem; top: .25rem; bottom: .25rem; width: 2px; background: linear-gradient(#64748b, transparent); }
+  .event { position:relative; margin-left: 1rem; margin-bottom: 1rem; padding-left: .75rem; }
+  .event::before { content:""; position:absolute; left: -1.23rem; top:.25rem; width: 10px; height: 10px; border-radius:999px; background:#94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.25); }
+  .event .e-title { font-weight:800; }
+  .event .e-meta { color: var(--edl-muted); font-size: .92rem; }
+
+  /* Tile content tweaks for better legibility */
+  .tile-title, .tile-meta { text-shadow: 0 2px 4px rgba(0,0,0,.35); }
+
+  @media (max-width: 1000px) {
+    .edl-hero-grid { grid-template-columns: 1fr; }
+    .areas { grid-template-columns: 1fr; grid-template-rows: 260px 200px 200px; grid-template-areas: "A" "B" "C"; }
+    .mag { grid-template-columns: 1fr; }
+    .zig { grid-template-columns: 1fr; }
+    .masonry { column-count: 2; }
+  }
+  @media (max-width: 640px) {
+    .masonry { column-count: 1; }
+  }
+</style>

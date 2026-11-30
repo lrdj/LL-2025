@@ -1,0 +1,158 @@
+---
+layout: page
+title: Browse Topics
+permalink: /topics/
+---
+
+<div class="topics-intro">
+  <p>Explore lectures by topic. Topics are organized hierarchically - click to expand categories and discover subtopics.</p>
+</div>
+
+<div class="topics-filter">
+  <input type="search" id="topic-search" placeholder="Search topics..." class="topic-search-input">
+  <div class="supercategory-tabs" id="supercategory-tabs">
+    <button class="tab-button active" data-category="">All</button>
+  </div>
+</div>
+
+<div id="topics-container" class="topics-container">
+  <div class="loading">Loading topics...</div>
+</div>
+
+<script>
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/topics.js' | relative_url }}"></script>
+
+<style>
+  .topics-intro {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+  
+  .topics-filter {
+    margin-bottom: 2rem;
+  }
+  
+  .topic-search-input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .supercategory-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .tab-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .tab-button:hover {
+    background: #f0f0f0;
+  }
+  
+  .tab-button.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+  
+  .topics-grid {
+    display: grid;
+    gap: 2rem;
+  }
+  
+  .topic-category {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  
+  .category-title {
+    margin: 0 0 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+  
+  .category-count {
+    font-size: 0.875rem;
+    font-weight: normal;
+    color: #666;
+  }
+  
+  .topic-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+  
+  .topic-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: #f9f9f9;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s;
+    align-items: center;
+  }
+  
+  .topic-item:hover {
+    background: #e8f4ff;
+    transform: translateX(4px);
+  }
+  
+  .topic-name {
+    font-weight: 600;
+  }
+  
+  .topic-path {
+    font-size: 0.75rem;
+    color: #999;
+    font-family: monospace;
+  }
+  
+  .topic-count {
+    font-size: 0.875rem;
+    color: #007bff;
+    font-weight: 600;
+    text-align: right;
+  }
+  
+  .topic-more {
+    padding: 0.75rem;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+  }
+  
+  .loading,
+  .error {
+    padding: 2rem;
+    text-align: center;
+    color: #666;
+  }
+  
+  .error {
+    color: #dc3545;
+  }
+</style>

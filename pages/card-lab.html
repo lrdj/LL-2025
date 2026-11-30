@@ -1,0 +1,177 @@
+---
+layout: page
+title: Lecture Card Lab
+permalink: /card-lab/
+description: Visual exploration of 20 reusable lecture card styles with images, color, blur, and texture.
+sitemap: false
+---
+
+<section class="card-lab-intro">
+  <p>This page showcases twenty distinct card styles applied to the same set of lectures. Cards demonstrate variations like image backgrounds, gradients, blur/glass, noise overlays, duotone, animated borders, ribbons, and compact list variants. All styles are responsive and baseurl-safe.</p>
+  <p>Tip: Many effects are visible on hover. Where a lecture has no image, the supercategory image or a gradient fallback is used.</p>
+</section>
+
+<section class="card-lab-controls">
+  <label>
+    Sample size
+    <select id="sample-size">
+      <option value="4">4</option>
+      <option value="6" selected>6</option>
+      <option value="8">8</option>
+    </select>
+  </label>
+  <label style="margin-left:1rem;">
+    Theme
+    <select id="theme-mode">
+      <option value="auto" selected>Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+</section>
+
+<div id="card-lab-root" class="card-lab-root">
+  <!-- JS will render 20 style sections here -->
+  <p>Loading sample lectures…</p>
+  <noscript>Please enable JavaScript to view the card styles.</noscript>
+</div>
+
+<script>
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/card-lab.js' | relative_url }}"></script>
+
+<style>
+  /* --- Card Lab page chrome --- */
+  .card-lab-intro { margin-bottom: 1rem; color: var(--text-muted, #555); }
+  .card-lab-controls { display:flex; align-items:center; gap:1rem; margin: 1rem 0 2rem; }
+  .card-lab-root { display: grid; gap: 2.5rem; }
+  .style-section { display: grid; gap: 1rem; }
+  .style-head { display:flex; align-items:baseline; justify-content: space-between; gap: 1rem; }
+  .style-title { font-size: 1.25rem; font-weight: 700; }
+  .style-desc { color: var(--text-muted, #666); }
+  .style-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+
+  /* --- Base card skeleton shared by all variants --- */
+  .card { position: relative; border-radius: 14px; overflow: hidden; background: #fff; color: #111; border: 1px solid rgba(0,0,0,0.06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  .card-media { position: relative; height: 150px; background: #f3f5f7; background-size: cover; background-position: center; }
+  .card-media::after { content: ""; position:absolute; inset:0; background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.5)); opacity: 0; transition: opacity .25s ease; }
+  .card:hover .card-media::after { opacity: .8; }
+  .card-body { padding: 14px; display:grid; gap:.5rem; }
+  .card-title { font-weight: 700; line-height: 1.25; font-size: 1.05rem; }
+  .card-meta { display:flex; flex-wrap: wrap; gap: .5rem .75rem; align-items:center; color: #555; font-size: .9rem; }
+  .card-speakers { color: #333; font-size:.92rem; }
+  .chip { display:inline-block; padding:.18rem .5rem; border-radius: 999px; font-size: .76rem; line-height: 1; background: #eef2ff; color: #334155; }
+  .date-badge { position:absolute; top: .75rem; left: .75rem; padding:.25rem .45rem; border-radius: 6px; font-size: .75rem; font-weight: 700; background: rgba(255,255,255,.9); color:#111; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+
+  /* Light/Dark scaffold for demo */
+  .theme-dark { --demo-bg: #0b0d10; --demo-surface:#141821; --demo-surface-2:#1b2130; --demo-text:#e6edf3; --demo-muted:#9aa7b4; background:var(--demo-bg); color: var(--demo-text); }
+  .theme-dark .style-desc { color: var(--demo-muted); }
+  .theme-dark .card { background: var(--demo-surface); color: var(--demo-text); border-color: rgba(255,255,255,.05); }
+  .theme-dark .card-meta { color: var(--demo-muted); }
+  .theme-dark .chip { background: rgba(255,255,255,.06); color: var(--demo-text); }
+  .theme-dark .date-badge { background: rgba(20,24,33,.9); color: var(--demo-text); }
+
+  /* Category color vars (fallbacks for demo; site main.css may provide too) */
+  :root { 
+    --color-science:#4A90E2; --color-arts:#D4A574; --color-politics:#C95C5C; --color-business:#5C8B6E; --color-music:#8973D1; --color-religion:#B35E9A; --color-academic:#596B8D; --color-sport:#3BAA6E; --color-society:#5A6F7A; --color-children:#E58A5B; --color-leisure:#4E9A9A;
+  }
+
+  /* Small reusable overlays */
+  .noise { position:absolute; inset:0; pointer-events:none; mix-blend-mode: overlay; opacity:.08; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
+  .gradient-border { position: relative; }
+  .gradient-border::before { content:""; position:absolute; inset:-1px; border-radius: 15px; padding:1px; background: linear-gradient(135deg, rgba(255,255,255,.3), rgba(0,0,0,.15)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+  /* --- 20 style variants --- */
+  /* 1. Image cover + soft overlay */
+  .card--1 .card-media::after { opacity:.35; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)); }
+
+  /* 2. Glassmorphism bar over image */
+  .card--2 .card-media { height: 180px; }
+  .card--2 .glass { position:absolute; bottom:10px; left:10px; right:10px; backdrop-filter: blur(10px) saturate(120%); background: rgba(255,255,255,.35); border:1px solid rgba(255,255,255,.4); border-radius: 12px; padding:.6rem .8rem; color:#111; }
+  .theme-dark .card--2 .glass { background: rgba(20,24,33,.35); border-color: rgba(255,255,255,.12); color: var(--demo-text); }
+
+  /* 3. Duotone blend */
+  .card--3 .card-media { filter: grayscale(100%); }
+  .card--3 .card-media::before { content:""; position:absolute; inset:0; background: var(--duo, linear-gradient(135deg, #6a8dff, #ff69b4)); mix-blend-mode: multiply; }
+
+  /* 4. Gradient border */
+  .card--4 { border: none; }
+  .card--4.gradient-border::before { background: linear-gradient(135deg, #7F7FD5, #86A8E7, #91EAE4); }
+
+  /* 5. Split image left */
+  .card--5 { display:grid; grid-template-columns: 38% 1fr; }
+  .card--5 .card-media { height:auto; min-height: 100%; }
+  .card--5 .card-body { padding: 16px; }
+
+  /* 6. Category stripe */
+  .card--6 { border:1px solid rgba(0,0,0,.08); }
+  .card--6 .cat-stripe { position:absolute; inset:0 0 auto 0; height:6px; background: var(--cat-color, #888); }
+
+  /* 7. Parallax hover */
+  .card--7 .card-media { transform: translateZ(0); transition: transform .35s ease; }
+  .card--7:hover .card-media { transform: scale(1.06); }
+
+  /* 8. Tilt on hover */
+  .card--8 { transition: transform .25s ease; }
+  .card--8:hover { transform: rotate(-.4deg) translateY(-4px); }
+
+  /* 9. Frosted panel over image */
+  .card--9 .frost { position:absolute; bottom:0; left:0; right:0; padding: .75rem .9rem; background: rgba(255,255,255,.45); backdrop-filter: blur(8px); }
+  .theme-dark .card--9 .frost { background: rgba(20,24,33,.42); }
+
+  /* 10. Outline + big shadow on hover */
+  .card--10 { border:1px solid rgba(0,0,0,.12); }
+  .card--10:hover { box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+
+  /* 11. Noise overlay */
+  .card--11 .noise { opacity:.12; }
+
+  /* 12. Soft neumorphism */
+  .card--12 { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(250,250,255,.96)); box-shadow: 4px 4px 18px rgba(0,0,0,.06), -4px -4px 18px rgba(255,255,255,.7); }
+
+  /* 13. Inset content with thick border */
+  .card--13 { border:2px solid rgba(0,0,0,.12); }
+  .card--13 .card-body { padding: 18px; }
+
+  /* 14. Monochrome image + accent chips */
+  .card--14 .card-media { filter: saturate(0.1) contrast(1.1); }
+  .card--14 .chip { background: var(--chip-bg, #eef2ff); }
+
+  /* 15. Animated gradient border */
+  .card--15 { border: transparent; position:relative; }
+  .card--15::before { content:""; position:absolute; inset:-1px; border-radius: 15px; background: conic-gradient(from 0deg, #ff00cc, #3333ff, #00ccff, #ff00cc); animation: spin 6s linear infinite; z-index:0; }
+  .card--15::after { content:""; position:absolute; inset:2px; border-radius: 13px; background: inherit; z-index:1; }
+  .card--15 > * { position:relative; z-index:2; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 16. Ribbon date */
+  .card--16 .ribbon { position:absolute; top:0; right:-38px; background: var(--cat-color,#111); color:#fff; padding:.35rem 2.2rem; transform: rotate(45deg); font-size:.78rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+
+  /* 17. Elevated media with rounded corners */
+  .card--17 .card-media { border-radius: 12px; margin: 10px; height:140px; box-shadow: 0 8px 18px rgba(0,0,0,.15); overflow:hidden; }
+
+  /* 18. Header bar with blur behind */
+  .card--18 .header-bar { position:absolute; top:0; left:0; right:0; padding:.6rem .8rem; background: rgba(255,255,255,.5); backdrop-filter: blur(8px); font-weight:700; }
+  .theme-dark .card--18 .header-bar { background: rgba(20,24,33,.45); }
+
+  /* 19. Polaroid tilt */
+  .card--19 { background: #fff; }
+  .card--19 .card-media { height: 180px; }
+  .card--19 .card-inner { transform: rotate(-1.2deg); background:#fff; }
+  .card--19:hover .card-inner { transform: rotate(.2deg); }
+  .card--19 .card-body { padding: 12px 14px 16px; }
+
+  /* 20. Compact list row with thumbnail */
+  .card--20 { display:grid; grid-template-columns: 96px 1fr; align-items: center; }
+  .card--20 .card-media { height: 96px; }
+  .card--20 .card-title { font-size: 1rem; }
+  .card--20 .card-meta { font-size:.85rem; }
+
+  /* Utility: clamp title lines */
+  .line-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+

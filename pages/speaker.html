@@ -1,0 +1,227 @@
+---
+layout: default
+title: Speaker
+permalink: /speaker/
+---
+
+<div class="speaker-detail" id="speaker-container">
+  <div class="loading">Loading speaker details...</div>
+</div>
+
+<script>
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/speaker-page.js' | relative_url }}"></script>
+
+<style>
+  .speaker-detail {
+    padding: 2rem 0;
+  }
+  
+  .speaker-header {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .speaker-name {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .speaker-title-text {
+    font-size: 1.25rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+  
+  .speaker-url a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .speaker-url a:hover {
+    text-decoration: underline;
+  }
+  
+  .speaker-bio {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+  
+  .speaker-bio h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .speaker-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .stat-card {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-label {
+    color: #666;
+    font-size: 0.875rem;
+  }
+  
+  .speaker-categories,
+  .speaker-topics {
+    margin-bottom: 2rem;
+  }
+  
+  .speaker-categories h3,
+  .speaker-topics h3 {
+    margin-bottom: 1rem;
+  }
+  
+  .category-list,
+  .topic-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .category-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #007bff;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-transform: capitalize;
+  }
+  
+  .category-badge.small {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .topic-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  
+  .topic-tag:hover {
+    background: #e0e0e0;
+  }
+  
+  .more-topics {
+    color: #666;
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+  }
+  
+  .speaker-lectures h2 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .lectures-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .lecture-item {
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .lecture-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .lecture-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .lecture-item-title {
+    margin: 0;
+    font-size: 1.25rem;
+    flex: 1;
+  }
+  
+  .lecture-item-title a {
+    color: #333;
+    text-decoration: none;
+  }
+  
+  .lecture-item-title a:hover {
+    color: #007bff;
+  }
+  
+  .lecture-item-date {
+    color: #666;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  
+  .lecture-item-synopsis {
+    margin: 0.5rem 0;
+    color: #666;
+    line-height: 1.5;
+  }
+  
+  .lecture-item-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+  
+  .venue-name {
+    color: #666;
+    font-size: 0.875rem;
+  }
+  
+  .loading,
+  .error {
+    padding: 2rem;
+    text-align: center;
+    color: #666;
+  }
+  
+  .error {
+    color: #dc3545;
+  }
+  
+  @media (max-width: 768px) {
+    .lecture-item-header {
+      flex-direction: column;
+    }
+    
+    .lecture-item-date {
+      align-self: flex-start;
+    }
+  }
+</style>

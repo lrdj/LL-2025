@@ -1,0 +1,133 @@
+---
+layout: page
+title: Speakers
+permalink: /speakers/
+---
+
+<div class="speakers-intro">
+  <p id="speaker-count">Loading speakers...</p>
+</div>
+
+<div class="speakers-search">
+  <input type="search" id="speaker-search" placeholder="Search speakers..." class="search-input">
+</div>
+
+<div class="alphabet-nav">
+  {% assign letters = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," %}
+  {% for letter in letters %}
+  <a href="#{{ letter }}" class="alphabet-link">{{ letter }}</a>
+  {% endfor %}
+</div>
+
+<div id="speakers-list" class="speakers-list">
+  <p>Loading speakers...</p>
+</div>
+
+<script>
+  // Bootstrap for external JS
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/speakers.js' | relative_url }}"></script>
+
+<style>
+.speakers-intro {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.speakers-search {
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-science);
+}
+
+.alphabet-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-md);
+  background: var(--color-background-alt);
+  border-radius: var(--border-radius);
+}
+
+.alphabet-link {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  border-radius: 50%;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.alphabet-link:hover {
+  background: var(--color-science);
+  color: white;
+}
+
+.speaker-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+.speaker-group-letter {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-science);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.speaker-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.speaker-item {
+  padding: var(--spacing-md);
+  background: var(--color-background-alt);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.speaker-item:hover {
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.speaker-name {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.speaker-name a {
+  color: var(--color-text);
+}
+
+.speaker-name a:hover {
+  color: var(--color-science);
+}
+
+.speaker-bio-preview {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+</style>
