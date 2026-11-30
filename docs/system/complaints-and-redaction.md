@@ -1,6 +1,6 @@
 # Complaints and redaction
 
-Status: the redaction of the data was carried out on 30 November 2026; the git history had not yet been wiped, and the contact page and report links had not been built. Written 29 and 30 November 2026.
+Status: the data was redacted and the git history replaced on 30 November 2026. The contact page and "report a problem" links had not been built. Written 29 and 30 November 2026.
 
 **If you are reading this because someone has complained about a page, go straight to [If a complaint arrives](#if-a-complaint-arrives).**
 
@@ -334,6 +334,14 @@ Decided by the site owner, 29 November 2026:
 - the unredacted data goes in a folder that git ignores, and that folder is then moved off the working computer to offline storage
 - the history of this repository is deleted, leaving a single fresh starting point that contains only redacted data
 - the site stays on plain GitHub Pages for now; the `lecturelist.org` address will be restored later
+
+#### Done, 30 November 2026
+
+- The history was replaced with a single fresh commit, "Redacted archive: fresh start", and force-pushed to GitHub. GitHub's main branch was confirmed to be on the new history that night.
+- The site owner chose the force-push over deleting and recreating the repository. The known limit of that choice: GitHub may keep the old commits on its servers for some time, and they can still be opened by anyone holding a direct link to one. The repository's Actions and deployment history contains such links. This was accepted as low risk.
+- The working folders `_private/` and `_redacted/` were deleted from the working computer.
+- The old commits were then deleted from the hidden `.git` folder on the working computer as well, so the only remaining copy of the unredacted data is the site owner's offline master.
+- A design folder, `_new-skin/`, was taken out of git and ignored at the same time, because it held a file too large for GitHub. It is not part of the redaction.
 
 #### How much risk is being accepted
 

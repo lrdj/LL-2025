@@ -205,6 +205,9 @@ The proposal is a small file maintained by hand, `same_as.json`, mapping each du
 
 ## Decided since this was written
 
+- The redaction of 30 November 2026 left niminim's numbers and slugs untouched, so identifiers can still be derived from them exactly as described here.
+- The scheme was tried on a real new source on 30 November 2026 (`_experiments/gresham-autumn-2026/`). It needed no changes. A source with no identifiers of its own was given ones built from the date, such as `lec-gra26-2026-11-30-a`. See [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md).
+
 - Venues and organisers stay as one type, `org`. See [data-model-2003-vs-archive.md](data-model-2003-vs-archive.md).
 
 ## Open questions

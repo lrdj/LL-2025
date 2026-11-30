@@ -2,6 +2,8 @@
 
 Notes kept with the repository. They are read here on GitHub and are not published on the live site.
 
+**Picking the project up again? Start with [system/status-and-next-steps.md](system/status-and-next-steps.md).**
+
 **Had a complaint about a page? Start with [system/complaints-and-redaction.md](system/complaints-and-redaction.md).**
 
 ## System
@@ -10,6 +12,7 @@ How the archive's data is structured and looked after. See also the [system inde
 
 | Document | What it covers |
 |---|---|
+| [status-and-next-steps.md](system/status-and-next-steps.md) | What has been done, what is left, and what is only an idea |
 | [complaints-and-redaction.md](system/complaints-and-redaction.md) | Who is responsible for the archive's content, how people can complain, what personal data was removed and how |
 | [redaction-report.md](system/redaction-report.md) | Counts from the redaction run of 30 November 2026 |
 | [data-model-2003-vs-archive.md](system/data-model-2003-vs-archive.md) | The original 2003 data model compared with what the archive data holds |
@@ -30,6 +33,15 @@ Text from the original Lecture List service, kept for reference.
 
 | Document | What it is |
 |---|---|
+| [live-listings-and-meeting-experiments.md](design/live-listings-and-meeting-experiments.md) | Ideas for current listings and for meeting at lectures, with the first experiment |
 | [Codex-plan-backlog.md](design/Codex-plan-backlog.md) | Backlog of planned work |
 | [Dating-overlay-briefing-notes.md](design/Dating-overlay-briefing-notes.md) | Briefing notes for the dating overlay |
 | [2014/](design/2014) | Visual designs from 2014: page images and a design PDF |
+
+## Experiments
+
+Kept outside `docs`, in `_experiments/` at the top of the repository.
+
+| Folder | What it is |
+|---|---|
+| [gresham-autumn-2026](../_experiments/gresham-autumn-2026/README.md) | Turning an organiser's PDF leaflet into draft listings |

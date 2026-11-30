@@ -2,10 +2,13 @@
 
 Notes on how the archive's data is structured and looked after.
 
+**Picking the project up again? Start with [status-and-next-steps.md](status-and-next-steps.md).**
+
 **Had a complaint about a page? Start with [complaints-and-redaction.md](complaints-and-redaction.md).**
 
 | Document | What it covers | Written |
 |---|---|---|
+| [status-and-next-steps.md](status-and-next-steps.md) | What has been done, what is left, and what is only an idea | 30 November 2026 |
 | [complaints-and-redaction.md](complaints-and-redaction.md) | Who is responsible for the archive's content now, how people can complain, what personal data is in the files, and the plan for removing it | 29 November 2026 |
 | [redaction-report.md](redaction-report.md) | Counts from the redaction run: what was removed and the checks made | 30 November 2026 |
 | [data-model-2003-vs-archive.md](data-model-2003-vs-archive.md) | The original 2003 data model compared with what the archive data holds | 29 November 2026 |
