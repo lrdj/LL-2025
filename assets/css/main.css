@@ -138,6 +138,19 @@ a:hover {
   font-weight: 700;
   color: var(--color-academic);
   margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* The lectern from the original logo, set between "Lecture" and "List".
+   It takes the colour of the title text and stands a little below the baseline. */
+.site-title-lectern {
+  height: 1.55em;
+  width: auto;
+  fill: currentColor;
+  flex-shrink: 0;
+  transform: translateY(0.28em);
 }
 
 .site-tagline {
