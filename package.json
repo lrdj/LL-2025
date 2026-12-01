@@ -14,12 +14,13 @@
     "status:apply": "node scripts/apply_lecture_status.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
     "speakers:placeholders": "node scripts/apply_placeholder_speakers.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
     "speakers:unattached": "node scripts/remove_unattached_speakers.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
-    "data:tidy": "node scripts/apply_lecture_status.js && node scripts/apply_placeholder_speakers.js && node scripts/remove_unattached_speakers.js && node scripts/assign_uids.js && node scripts/apply_institution_merges.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
+    "data:tidy": "node scripts/apply_lecture_status.js && node scripts/apply_placeholder_speakers.js && node scripts/remove_unattached_speakers.js && node scripts/assign_uids.js && node scripts/apply_institution_merges.js && node scripts/apply_institution_corrections.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
     "live:import": "node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
     "live:remove": "node scripts/import_live_listings.js --remove && node scripts/merge_data.js && npm run generate:data",
     "generate:lists": "node scripts/generate_list_files.js",
     "check:text": "node scripts/check_text_formatting.js",
     "check:text:sheet": "node scripts/check_text_formatting.js --sheet",
+    "institutions:correct": "node scripts/apply_institution_corrections.js && node scripts/import_live_listings.js && node scripts/merge_data.js && npm run generate:data",
     "institutions:find-duplicates": "node scripts/find_exact_institution_duplicates.js"
   },
   "engines": {

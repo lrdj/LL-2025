@@ -10,7 +10,7 @@ Last updated 1 December 2026, at the end of a long working session. Start here w
 | Speakers | 16,904 | 15,475 |
 | Institutions | 2,520 | 2,313 |
 
-Later on 1 December 2026 the first current listings were added on top of the archive: 24 lectures, 35 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,270 lectures, 15,510 speakers and 2,314 institutions.
+Later on 1 December 2026 current listings were added on top of the archive in two batches: 31 lectures, 49 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,277 lectures, 15,524 speakers and 2,314 institutions.
 
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
@@ -34,7 +34,7 @@ Stage 2 only needs repeating if the rules change. Its results are kept in the re
 2. `apply_placeholder_speakers.js` takes placeholder speakers out of the speaker list.
 3. `remove_unattached_speakers.js` removes speakers with no lecture.
 4. `assign_uids.js` gives every record a UID and removes slugs.
-5. `apply_institution_merges.js` folds duplicate institutions together.
+5. `apply_institution_merges.js` folds duplicate institutions together, and `apply_institution_corrections.js` then applies corrected web addresses.
 6. `import_live_listings.js` adds the current listings (see "Current listings" below). It has to come after the steps above, because they rebuild the index files from the numbered chunks alone.
 7. `merge_data.js` joins the chunk files into the combined files and corrects the totals in `summary.json`.
 8. `npm run generate:data` builds the recent list, topic counts, reverse indexes and the small list files.
@@ -48,6 +48,7 @@ Files a person can edit, all in `scripts/` unless shown:
 | `lecture-status-overrides.json` | Lectures to keep despite their status | `npm run data:tidy`, against data that still holds them |
 | `placeholder-speakers.json` | Names that are not a person | `npm run data:tidy` |
 | `institution-merges.json` | Which institution records are the same place | `npm run data:tidy` |
+| `institution-corrections.json` | Corrected web addresses for institutions, each with the date it was checked | `npm run institutions:correct` |
 | `redaction-overrides.json` | Which institutions are public or private premises | `npm run redact:data` |
 | `data/sources/live-listings/*.md` | Current listings, one file per organiser: facts, topics, speaker matches | `npm run live:import` |
 | `assets/data/home_highlights.json` | The hand-picked lectures on the home page, by UID | `npm run generate:lists` |
@@ -84,7 +85,7 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 
 Added on 1 December 2026, after the commit tagged `v1.0.0`, which is the state to go back to if this goes wrong.
 
-The site now holds lectures that did not come from niminim: 24 upcoming lectures at LSE, Gresham College, the Royal Institution and Conway Hall, gathered from the organisers' websites that day. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
+The site now holds lectures that did not come from niminim: 31 upcoming lectures at LSE, Gresham College, the Royal Institution, Conway Hall, the Frontline Club and the Grosvenor Museum, gathered from the organisers' websites that day in two batches. Four more organisers were tried and gave nothing: the Royal Society, the Science Museum, Treadwell's Books and Human Givens College, which now runs only paid training. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
 
 How it works:
 
@@ -95,7 +96,7 @@ How it works:
 - **Speakers** already in the archive are linked by writing their UID in the source file. This is done by hand, on evidence beyond the name. Of eight name matches in the first batch, five were the same person and three were not (a former MP and an art historian, for one). A speaker with `uid: null` gets a new record, with the description from the listing as their biography.
 - **Venues.** A lecture on the organiser's own premises uses the organiser's record, with the room under "Additional Information". Any other venue gets a new record.
 - **Topics** are chosen from the archive's existing list and written in the source file as paths.
-- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back; one is, a game show at the Royal Institution.
+- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. One is: a game show at the Royal Institution. Four documentary screenings with a Q&A at the Frontline Club were held back at first and then ruled in: a documentary with a Q&A counts as a lecture.
 - **On the lecture page**, a live listing shows a link to the organiser's own page, the date the details were gathered, and advice to check before travelling. Every lecture page now shows its start time.
 
 Not done:
@@ -106,8 +107,22 @@ Not done:
 - **The site still describes itself as an archive of 2003 to 2018** in `_config.yml` and on the about page.
 - **`source` is stamped on live records only.** Niminim records still have none, and there is no filter by source.
 - **Keeping it current.** Nothing re-gathers the listings. They will go stale unless that is done regularly.
-- **The scrape was partial.** The Royal Society returned nothing, and LSE, Gresham and the Royal Institution were only partly read. The brief sets out how to do better.
-- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Nine `CHECK:` notes in the source files are still open.
+- **The scrape was partial.** The Royal Society returned nothing, and LSE, Gresham and the Royal Institution were only partly read. The brief sets out how to do better. The second batch followed it.
+- **A possible speaker match left unlinked.** Daniella Peled (`spk-liv-50`) may be the same person as `spk-nim-10773`, but neither record gives a role to confirm it.
+- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Thirteen `CHECK:` notes in the source files are still open.
+
+## Corrected web addresses
+
+The second batch of current listings found two organisers whose address on file no longer worked. Both were corrected on 1 December 2026, after checking that the new address answers:
+
+| Institution | Was | Now |
+|---|---|---|
+| Grosvenor Museum (`org-nim-331`) | A chester.gov.uk page that no longer answers | `https://grosvenormuseum.westcheshiremuseums.co.uk/` |
+| Human Givens College (`org-nim-2602`) | `humangivenscollege.com`, which redirects | `https://www.humangivens.com/college/` |
+
+- The corrections are listed in `scripts/institution-corrections.json` and applied by `scripts/apply_institution_corrections.js`, a step in `npm run data:tidy`. A corrected record gains a `revised` date.
+- This is the overrides file that [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md) left undecided, in a first form that covers one field, `url`, on institutions. Other fields and record types can be added to it when needed.
+- No other addresses have been checked. The archive holds a web address for most of its 2,313 institutions, and many will have died since 2019.
 
 ## Publication status
 

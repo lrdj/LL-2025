@@ -55,7 +55,7 @@ You will be given the existing file. The cheap path is:
 
 ## What counts as a lecture
 
-Include talks, lectures, panel discussions, debates, book talks and demonstration lectures open to the public.
+Include talks, lectures, panel discussions, debates, book talks and demonstration lectures open to the public. A film screening followed by a Q&A or discussion counts as a lecture (ruled on 1 December 2026); list the people taking part in the Q&A as its speakers and put the film's title under **Details**.
 
 Leave out concerts, exhibitions, tours, courses, workshops with no talk, film screenings with no talk, and private or student-only events. Say in `notes` how many you left out and of what kind.
 
@@ -163,6 +163,7 @@ Put double quotes round any text that contains a colon, a comma, a bracket, a br
 - **Angle brackets** (`<` or `>`) in names or prices.
 - **The organiser's own descriptive text** copied at length.
 - **Guesses presented as facts.** If the page does not say, use `null` or leave it out, and say so in `notes` or a `CHECK:` line.
+- **"Not stated" written into the listing.** Everything under **Speakers** and **Details** is published as it stands. If the page does not give a speaker's role, write the name alone (`- Arkady Ostrovsky`), not "role not stated". If it gives no room, leave the Room line out. The second batch had 3 such rooms and 7 such roles, which had to be taken out by hand.
 
 ## `CHECK:` lines
 

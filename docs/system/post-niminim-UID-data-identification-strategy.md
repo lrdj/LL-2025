@@ -217,6 +217,8 @@ The proposal is a small file maintained by hand, `same_as.json`, mapping each du
   - A lecture's number is looked up by the address of its page on the organiser's site, saved in `ids.json` in the source folder. New speakers and venues are looked up by name, which means two new speakers with the same name would share a record until one is told apart by hand.
   - The niminim files have not moved. They are still the numbered chunk files in `assets/data`, and the new source's records sit beside them as `lectures_live.json` and so on.
 
+- The overrides file for corrections exists in a first form: `scripts/institution-corrections.json`, covering institutions' web addresses only. See "Corrected web addresses" in [status-and-next-steps.md](status-and-next-steps.md).
+
 ## Open questions
 
 - Do topics and supercategories need UIDs, or does the niminim topic list stay as the single shared one?
