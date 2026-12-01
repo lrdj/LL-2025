@@ -127,7 +127,7 @@
     }
 
     function legacyFallback() {
-      fetch(rel('/assets/data/lectures.json'))
+      fetch(rel('/assets/data/lectures_list.json'))
         .then(r => r.json())
         .then(lectures => {
           const recent = (lectures || [])
@@ -250,7 +250,9 @@
     }
 
     Promise.all([
-      fetch(rel('/assets/data/lectures.json')).then(r => r.json()),
+      // home_lectures.json holds the few lectures these picks can come from
+      // (see scripts/generate_list_files.js), not the whole archive.
+      fetch(rel('/assets/data/home_lectures.json')).then(r => r.json()),
       fetch(rel('/assets/data/home_highlights.json')).then(r => r.json()).catch(() => ({ }))
     ])
     .then(([lectures, highlights]) => {

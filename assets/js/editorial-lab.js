@@ -11,7 +11,7 @@
   async function loadLectures(){
     try{ const r=await fetch(rel('/assets/data/view_recents.json')); if(r.ok) return await r.json(); }catch{}
     try{ const r2=await fetch(rel('/assets/data/lectures_0.json')); if(r2.ok) return await r2.json(); }catch{}
-    const r3=await fetch(rel('/assets/data/lectures.json')); return await r3.json();
+    const r3=await fetch(rel('/assets/data/lectures_list.json')); return await r3.json();
   }
 
   function applyTheme(mode){

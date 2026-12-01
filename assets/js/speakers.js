@@ -11,7 +11,7 @@
 
     let allSpeakers = [];
 
-    fetchJSON('/assets/data/speakers.json')
+    fetchJSON('/assets/data/speakers_list.json') // names only
       .then(speakers => {
         allSpeakers = (speakers || []).slice().sort((a, b) => (a.name||'').localeCompare(b.name||''));
         if (countEl) setText('speaker-count', `Browse ${allSpeakers.length.toLocaleString()} speakers who have given lectures in our archive.`);

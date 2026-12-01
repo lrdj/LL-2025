@@ -51,7 +51,9 @@ jobs:
           node scripts/generate_recents.js
           node scripts/generate_topic_counts.js
           node scripts/generate_reverse_indexes.js
-        # Produces view_recents.json, meta_topic_counts.json, and index_*_lectures.json
+          node scripts/generate_list_files.js
+        # Produces view_recents.json, meta_topic_counts.json, index_*_lectures.json,
+        # and the small list files (lectures_list.json, home_lectures.json, speakers_list.json)
 
       - name: Setup Pages
         id: pages

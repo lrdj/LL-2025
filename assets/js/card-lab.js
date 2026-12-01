@@ -141,7 +141,7 @@
       const r0 = await fetch(rel('/assets/data/lectures_0.json'));
       if (r0.ok) return await r0.json();
     } catch {}
-    const r2 = await fetch(rel('/assets/data/lectures.json'));
+    const r2 = await fetch(rel('/assets/data/lectures_list.json'));
     return await r2.json();
   }
 

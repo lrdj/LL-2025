@@ -20,7 +20,7 @@
     const initialCategory = urlParams.get('category') || '';
 
     Promise.all([
-      fetchJSON('/assets/data/lectures.json'),
+      fetchJSON('/assets/data/lectures_list.json'), // slim list: no descriptions
       fetchJSON('/assets/data/supercategories.json')
     ])
     .then(([lectures, categories]) => {

@@ -24,7 +24,7 @@
     const emptyState = byId('search-empty');
     if (!searchInput || !resultsContainer) return;
 
-    fetchJSON('/assets/data/lectures.json')
+    fetchJSON('/assets/data/lectures_list.json') // slim list: title, synopsis and keywords are all the search reads
       .then(lectures => {
         searchInput.addEventListener('input', function() {
           const query = (this.value || '').toLowerCase().trim();

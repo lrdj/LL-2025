@@ -17,6 +17,7 @@ Last updated 1 December 2026. Start here when picking the project up again.
 | Placeholder speakers given no page (1 December 2026) | "Placeholder speakers" below; `scripts/placeholder-speakers.json`, `scripts/apply_placeholder_speakers.js` |
 | Speakers with no lecture removed (1 December 2026) | "Speakers with no lecture" below; `scripts/remove_unattached_speakers.js` |
 | Slugs replaced by unique identifiers (1 December 2026) | "Identifiers" below; `scripts/assign_uids.js` |
+| List pages no longer download the full lecture file (1 December 2026) | "Page weight" below; `scripts/generate_list_files.js` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
 
 ## Publication status
@@ -72,6 +73,21 @@ Slugs were made from titles and names, so they were not unique: 499 lectures and
 - A link to a lecture that was removed says it was not found and may have been removed.
 - `home_highlights.json` names its picks by UID. The "today" pick was a removed lecture and is now empty, so the home page chooses one by date.
 - This is the last step of `npm run data:tidy`.
+
+## Page weight
+
+The home, browse and search pages each downloaded `lectures.json`: 32MB, or 8.6MB as compressed in transit. They now read small files made for them by `scripts/generate_list_files.js`.
+
+| Page | Reads | Compressed size | Before |
+|---|---|---|---|
+| Home | `home_lectures.json` | 0.1MB | 8.6MB |
+| Browse and search | `lectures_list.json` | 2.3MB | 8.6MB |
+| Speakers | `speakers_list.json` | 0.2MB | 0.5MB |
+
+- The pages show exactly what they did. This was checked by comparing each page's output from the small file and from the full file: the home highlights on 78 dates through the year, browse with and without a category, three searches, and the speakers list.
+- `home_lectures.json` holds the three most recent lectures for each day of the year, plus the hand-picked ones. If `home_highlights.json` is edited, run `npm run generate:lists` so the new picks are included. The site build on GitHub also runs it.
+- `lectures.json` stays in the repository as the source the generator scripts read. Topic, speaker and institution pages fall back to it only if their index file fails to load.
+- Browse could be made lighter still by loading one year at a time. Not done; worth it only if 2.3MB proves slow.
 
 ## Loose ends from the redaction
 

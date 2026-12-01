@@ -111,6 +111,11 @@ Primary data lives under `assets/data/` and is consumed client-side by pages:
 - `topics.json` (~662KB): Hierarchical topics with `path`
 - `institutions.json` (~1.1MB): Venues and organizations
 - `summary.json`: Aggregate counts; used by the homepage and footer (fetched client-side)
+- `lectures_list.json` (~8MB, 2.3MB compressed): Every lecture without its description; read by the browse and search pages
+- `home_lectures.json` (~0.3MB): The lectures the home page highlights choose from
+- `speakers_list.json` (~0.8MB): Speaker names; read by the speakers page
+
+No page reads `lectures.json` in normal use. It is the source the generator scripts read, and a fallback if an index file fails to load.
 
 Data is also available in chunked shards with `*_index.json` files mapping `UID → chunk` to enable targeted fetches without loading the entire dataset.
 
