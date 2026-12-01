@@ -19,6 +19,7 @@ Last updated 1 December 2026. Start here when picking the project up again.
 | Slugs replaced by unique identifiers (1 December 2026) | "Identifiers" below; `scripts/assign_uids.js` |
 | List pages no longer download the full lecture file (1 December 2026) | "Page weight" below; `scripts/generate_list_files.js` |
 | Lecture text formatted cleanly and safely (1 December 2026) | "Lecture text" below; `assets/js/format-text.js`, `scripts/check_text_formatting.js` |
+| Exact duplicate institutions merged (1 December 2026) | "Duplicate institutions" below; `scripts/institution-merges.json`, `scripts/apply_institution_merges.js` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
 
 ## Publication status
@@ -109,6 +110,30 @@ Safety net: after formatting, the words in the result are compared with the word
 
 Not covered: speaker names, institution names and topic names are still put into pages unescaped.
 
+## Duplicate institutions
+
+The original site gave each organiser their own list of venues and of organising institutions, entered on separate forms. A place used by several organisers, or by one organiser as both venue and organiser, was entered more than once. Conway Hall had two records with the same name and address; the Royal Institution had five.
+
+Only the certain cases have been merged: the same name and the same full postcode. A leading "The", "Ltd", capital letters and punctuation are ignored in the name.
+
+- 145 duplicate records in 121 groups were folded into the record with the most lectures. 844 lectures now point at the kept record. The archive lists 2,313 institutions.
+- Where the kept record had an empty field that a duplicate had (website, address, county), it took it: 26 fields.
+- `scripts/institution-merges.json` holds the merges as pairs of identifiers, duplicate to kept. It can be added to by hand. To undo a merge, delete its line and rebuild from the offline master.
+- An old address for a duplicate opens the kept record, through `assets/data/merged_institutions.json`.
+- The matching used postcodes from the original database, because the published data shortens the postcode of anything not clearly public premises (1,074 of the institutions). Only identifiers go in the merge file, so nothing redacted is published by it. `npm run institutions:find-duplicates` reruns the matching; it needs the dump and only ever adds lines.
+- Applying the merges is a step in `npm run data:tidy`.
+
+Left as they are, by decision on 1 December 2026, because each needs a person to judge:
+
+| Kind | Roughly |
+|---|---|
+| Same name and city, postcode missing or partial on one record | 99 groups |
+| Same name, different full postcodes (branches, or a move) | 35 groups |
+| Same postcode and website, different names (a society and the hall it meets in) | 57 groups |
+| A room or building inside another institution | 32 records |
+
+These counts were taken from the published data before the merge and will be a little lower now.
+
 ## Loose ends from the redaction
 
 1. **Purge the old history from the working computer.** Done on 30 November 2026: the old commits were expired and deleted from the hidden `.git` folder, which went from 788MB to 433MB. A check found no old commit and no unreachable object left.
@@ -122,7 +147,7 @@ Not covered: speaker names, institution names and topic names are still put into
 
 - **The contact page and "report a problem" links.** Wording and behaviour are set out in [complaints-and-redaction.md](complaints-and-redaction.md) under "The contact block". Until this is built, the site still offers no way to complain.
 - **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field, one folder per source, and the filter by source.
-- **A `same_as` file** for records that describe the same person or place.
+- **Near-duplicate institutions, and duplicate speakers.** Only exact institution matches are merged (see "Duplicate institutions" above). The merge file can take more lines by hand.
 
 ## Ideas, not yet designed
 

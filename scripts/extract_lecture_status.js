@@ -150,4 +150,8 @@ async function main() {
   console.log(output.counts);
 }
 
-main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
+module.exports = { readTable };
+
+if (require.main === module) {
+  main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
+}

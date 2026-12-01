@@ -70,6 +70,22 @@ const DataLoader = {
   // Returns a list of UIDs: one in the normal case, several when an old slug
   // was shared by more than one record, none when nothing matches.
   async resolveAddress(type, params) {
+    return this._followMerges(type, await this._addressToUids(type, params));
+  },
+
+  // Duplicate institutions were folded into one record. If an address names a
+  // duplicate, open the record that was kept. merged_institutions.json is only
+  // fetched when a UID is not in the index, so normal visits do not load it.
+  async _followMerges(type, uids) {
+    if (type !== 'institutions' || uids.length === 0) return uids;
+    const index = await this.loadIndex(type);
+    if (uids.every(uid => index[uid] !== undefined)) return uids;
+    let merged;
+    try { merged = await this._fetchJson('merged_institutions'); } catch (_) { return uids; }
+    return [...new Set(uids.map(uid => (index[uid] === undefined && merged[uid]) || uid))];
+  },
+
+  async _addressToUids(type, params) {
     const id = (params.get('id') || '').trim();
     if (id) {
       if (/^\d+$/.test(id)) return [`${this.PREFIX[type]}-nim-${id}`];
