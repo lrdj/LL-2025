@@ -9,6 +9,9 @@
   <!-- SEO -->
   {% seo %}
   
+  <!-- Lets the styles know scripts are running, so the small-screen menu is only collapsed when it can be opened -->
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   

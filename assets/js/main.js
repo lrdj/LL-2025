@@ -10,8 +10,19 @@
   const navMenu = document.querySelector('.nav-menu');
   
   if (navToggle && navMenu) {
+    const setOpen = function(open) {
+      navMenu.classList.toggle('active', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
     navToggle.addEventListener('click', function() {
-      navMenu.classList.toggle('active');
+      setOpen(!navMenu.classList.contains('active'));
+    });
+    // Escape closes the menu and returns to the button
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        setOpen(false);
+        navToggle.focus();
+      }
     });
   }
   
