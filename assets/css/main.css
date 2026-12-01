@@ -805,3 +805,31 @@ a:hover {
   color: var(--color-text);
   text-decoration: underline;
 }
+
+/* Images an organiser set to the left or right of the text */
+.lecture-text .lecture-inline-image-left {
+  float: left;
+  max-width: 40%;
+  margin: 0.25em 1.25em 0.75em 0;
+}
+
+.lecture-text .lecture-inline-image-right {
+  float: right;
+  max-width: 40%;
+  margin: 0.25em 0 0.75em 1.25em;
+}
+
+.lecture-text::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+@media (max-width: 480px) {
+  .lecture-text .lecture-inline-image-left,
+  .lecture-text .lecture-inline-image-right {
+    float: none;
+    max-width: 100%;
+    margin: 0.5em 0;
+  }
+}

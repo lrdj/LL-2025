@@ -40,7 +40,16 @@
     149: '\u2022', 150: '\u2013', 151: '\u2014', 153: '\u2122'
   };
 
-  var TEXTILE_IMAGE = /!([^\s!()<>"]+\.(?:jpe?g|png|gif))(?:\(([^)\n]*)\))?!/gi;
+  // Textile image: !address!. Before the address there may be < or > to sit it left or right, and a
+  // class name in brackets. After it there may be a size such as 384x234 and alt text in brackets.
+  //   !/assets/images/974.jpg!     !< /assets/images/974.jpg!     !(bodypicleft)http://… 144x145 (C Elegans)!
+  var TEXTILE_IMAGE = /!([<>=]?) *(?:\(([\w -]{1,40})\))? *([^\s!()<>"]+\.(?:jpe?g|png|gif))(?: +\d{1,4}x\d{1,4})?(?: *\(([^)\n]*)\))?!/gi;
+  // The redaction leaves this marker where contact details were. Where it replaced both halves of a
+  // link, or several details in a row, one marker is enough.
+  var MARKER = '\\[contact details removed\\]';
+  var MARKER_LINK = new RegExp('"' + MARKER + '":' + MARKER, 'g');
+  var MARKER_RUN = new RegExp('(' + MARKER + ')(?:[^\\p{L}\\p{N}\\n]{0,3}' + MARKER + ')+', 'gu');
+  function tidyMarkers(s) { return s.replace(MARKER_LINK, '[contact details removed]').replace(MARKER_RUN, '$1'); }
   var TEXTILE_LINK = /"([^"\n]{1,200})":((?:https?:\/\/|www\.)[^\s<>"\uE000\uE001]+)/g;
   var KNOWN_TAGS = /<\/?(?:a|em|i|strong|b|cite|br|p|hr|ul|ol|li|div|span|h[1-6])\b[^>]*>/gi;
   var OWN_IMAGE = /^(?:https?:\/\/(?:www\.)?lecturelist\.org)?\/assets\/images\/(\d+)\.(?:jpe?g|png|gif)$/i;
@@ -81,7 +90,7 @@
   // The words a reader should see, worked out from the original text by a
   // separate, simpler route than the formatter takes.
   function expectedWords(text) {
-    var s = normalise(text);
+    var s = tidyMarkers(normalise(text));
     s = s.replace(/<img\b[^>]*>/gi, ' ').replace(TEXTILE_IMAGE, ' ');
     s = s.replace(KNOWN_TAGS, ' ');
     s = s.replace(TEXTILE_LINK, function (whole, label) { return label + ' '; });
@@ -132,12 +141,13 @@
     var tokens = [];
     function token(html) { tokens.push(html); return OPEN + (tokens.length - 1) + CLOSE; }
 
-    function image(src, alt) {
+    function image(src, alt, side) {
       var own = OWN_IMAGE.exec(String(src || '').trim());
       if (!own) return ' ';                                           // images on other sites are left out
       if (options.skipImageId != null && String(options.skipImageId) === own[1]) return ' '; // already shown at the top of the page
-      return token('<img class="lecture-inline-image" src="' + escapeHtml((options.imageBase || '') + own[1] + '.webp') +
-        '" alt="' + escapeHtml(decodeEntities(alt || '')) + '" loading="lazy">');
+      var cls = 'lecture-inline-image' + (side === '<' ? ' lecture-inline-image-left' : side === '>' ? ' lecture-inline-image-right' : '');
+      return token('<img class="' + cls + '" src="' + escapeHtml((options.imageBase || '') + own[1] + '.webp') +
+        '" alt="' + escapeHtml(decodeEntities(alt || '')) + '" loading="lazy" onerror="this.style.display=\'none\'">');
     }
 
     function link(rawUrl, label) {
@@ -148,11 +158,14 @@
       return token('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">') + shown + token('</a>');
     }
 
-    var s = normalise(text);
+    var s = tidyMarkers(normalise(text));
 
     // Images, typed as HTML or as Textile.
     s = s.replace(/<img\b[^>]*>/gi, function (tag) { return image(attribute(tag, 'src'), attribute(tag, 'alt')); });
-    s = s.replace(TEXTILE_IMAGE, function (whole, src, alt) { return image(src, alt); });
+    s = s.replace(TEXTILE_IMAGE, function (whole, side, cls, src, alt) {
+      if (!side && cls) side = /left/i.test(cls) ? '<' : /right/i.test(cls) ? '>' : '';
+      return image(src, alt, side);
+    });
 
     // HTML that shapes the text becomes the plain-text equivalent, and is then read like the rest.
     s = s.replace(/<br\b[^>]*>/gi, '\n')
@@ -292,7 +305,7 @@
   // One line of plain text with tags and markup removed: for titles, card
   // snippets and attributes. Not escaped; use plain() to put it in a page.
   function text(value, max) {
-    var s = normalise(value).replace(/<img\b[^>]*>/gi, ' ').replace(TEXTILE_IMAGE, ' ').replace(/<\/?[a-zA-Z][^>]*>/g, ' ');
+    var s = tidyMarkers(normalise(value)).replace(/<img\b[^>]*>/gi, ' ').replace(TEXTILE_IMAGE, ' ').replace(/<\/?[a-zA-Z][^>]*>/g, ' ');
     s = decodeEntities(s).replace(/\s+/g, ' ').trim();
     if (max && s.length > max) s = s.slice(0, max).replace(/\s+\S*$/, '') + '\u2026';
     return s;

@@ -101,7 +101,8 @@ Organisers typed descriptions as plain text, sometimes with the Textile markup t
 - Lines starting with a dash, asterisk or bullet become a list, and numbered lines a numbered list. A wrapped line joins the item above it.
 - Web addresses become links, whether typed plainly, as Textile (`"text":address`) or as HTML.
 - Textile bold, italics and headings are honoured, as are the few HTML tags organisers used. Anything else is shown as text, never run as HTML.
-- **Images are kept.** 213 of the 218 images embedded in descriptions were uploads to the original site, and all are held in `assets/images/sm/`, so they are shown from there. The 5 on other sites are left out. An embedded image that repeats the lecture's main image is not shown twice.
+- **Images are kept.** Descriptions embed 436 images that were uploads to the original site, typed as HTML or as Textile (`!/assets/images/974.jpg!`, with `<` or `>` in front to sit the image left or right, and sometimes a size and a caption). They are shown from our own copies in `assets/images/sm/`, on the side the organiser chose. 37 that repeat the lecture's main image are not shown twice, which leaves 399 shown across 335 lectures. One has no copy in that folder and is hidden. The 5 images on other sites are left out.
+- Where the redaction replaced both halves of a link, or several details in a row, the page shows one `[contact details removed]` marker, not two.
 - Titles, synopsis snippets and keywords in lists are shown as escaped plain text.
 
 Safety net: after formatting, the words in the result are compared with the words in the original. If they differ, that text is shown as plain paragraphs. `node scripts/check_text_formatting.js` runs this over the whole archive: on 1 December 2026 all 14,151 descriptions and 15,242 synopses formatted in full, none fell back, and only permitted tags appeared.
