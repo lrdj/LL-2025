@@ -10,6 +10,8 @@ Last updated 1 December 2026, at the end of a long working session. Start here w
 | Speakers | 16,904 | 15,475 |
 | Institutions | 2,520 | 2,313 |
 
+Later on 1 December 2026 the first current listings were added on top of the archive: 24 lectures, 35 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,270 lectures, 15,510 speakers and 2,314 institutions.
+
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
 **Nothing from 1 December has been seen in a real browser by the person who wrote the code.** Jekyll was not installed on the working computer and headless Chrome crashed there. Every change was tested by running the page scripts against the real data in a stand-in browser. See "To check in a browser" below.
@@ -33,8 +35,9 @@ Stage 2 only needs repeating if the rules change. Its results are kept in the re
 3. `remove_unattached_speakers.js` removes speakers with no lecture.
 4. `assign_uids.js` gives every record a UID and removes slugs.
 5. `apply_institution_merges.js` folds duplicate institutions together.
-6. `merge_data.js` joins the chunk files into the combined files.
-7. `npm run generate:data` builds the recent list, topic counts, reverse indexes and the small list files.
+6. `import_live_listings.js` adds the current listings (see "Current listings" below). It has to come after the steps above, because they rebuild the index files from the numbered chunks alone.
+7. `merge_data.js` joins the chunk files into the combined files and corrects the totals in `summary.json`.
+8. `npm run generate:data` builds the recent list, topic counts, reverse indexes and the small list files.
 
 **If the published data is ever rebuilt from the offline master, run stage 3 after the redaction.** Otherwise 601 unpublished lectures and all the other faults come back.
 
@@ -46,6 +49,7 @@ Files a person can edit, all in `scripts/` unless shown:
 | `placeholder-speakers.json` | Names that are not a person | `npm run data:tidy` |
 | `institution-merges.json` | Which institution records are the same place | `npm run data:tidy` |
 | `redaction-overrides.json` | Which institutions are public or private premises | `npm run redact:data` |
+| `data/sources/live-listings/*.md` | Current listings, one file per organiser: facts, topics, speaker matches | `npm run live:import` |
 | `assets/data/home_highlights.json` | The hand-picked lectures on the home page, by UID | `npm run generate:lists` |
 | `_config.yml`, under `navigation` | The links in the header menu | Restart Jekyll |
 
@@ -73,7 +77,37 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 | Search results show date and venue and group repeated talks (1 December 2026) | "Search" below |
 | Two low-contrast colours fixed (1 December 2026) | "Colour contrast" below |
 | What the original database shows, written down (1 December 2026) | [original-database.md](original-database.md) |
+| Current listings from four organisers added to the site (1 December 2026) | "Current listings" below; `scripts/import_live_listings.js`, `data/sources/live-listings/` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
+
+## Current listings
+
+Added on 1 December 2026, after the commit tagged `v1.0.0`, which is the state to go back to if this goes wrong.
+
+The site now holds lectures that did not come from niminim: 24 upcoming lectures at LSE, Gresham College, the Royal Institution and Conway Hall, gathered from the organisers' websites that day. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
+
+How it works:
+
+- **The source files** are `data/sources/live-listings/*.md`, one per organiser. The format is set out in [../design/live-listings-scrape-brief.md](../design/live-listings-scrape-brief.md), which is also the brief for whoever gathers the listings.
+- **`npm run live:import`** reads them and writes `lectures_live.json`, `speakers_live.json` and `institutions_live.json` in `assets/data`, then rebuilds the combined files and indexes. The niminim chunk files are not touched. If any source file has a fault, nothing is written.
+- **`npm run live:remove`** takes every live record back out. On 1 December 2026 this was checked to leave every data file identical to the `v1.0.0` commit.
+- **Identifiers** are `lec-liv-1`, `spk-liv-1`, `org-liv-1` and so on. A lecture is recognised by the address of its page on the organiser's site, and its number is saved in `data/sources/live-listings/ids.json` the first time it is seen. That file must be kept: it is what stops a lecture's address on our site changing when its title or date does.
+- **Speakers** already in the archive are linked by writing their UID in the source file. This is done by hand, on evidence beyond the name. Of eight name matches in the first batch, five were the same person and three were not (a former MP and an art historian, for one). A speaker with `uid: null` gets a new record, with the description from the listing as their biography.
+- **Venues.** A lecture on the organiser's own premises uses the organiser's record, with the room under "Additional Information". Any other venue gets a new record.
+- **Topics** are chosen from the archive's existing list and written in the source file as paths.
+- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back; one is, a game show at the Royal Institution.
+- **On the lecture page**, a live listing shows a link to the organiser's own page, the date the details were gathered, and advice to check before travelling. Every lecture page now shows its start time.
+
+Not done:
+
+- **Nothing here has been seen in a real browser.** The page scripts were run against the new data in a stand-in browser, as on the rest of 1 December.
+- **The home page's "Go today" and "Go this week"** are still the hand-picked 2019 lectures in `home_highlights.json`. Emptying `today` and `this_week` there would let the page choose by date, which would now pick current lectures.
+- **"Recent lectures" on the home page and the browse page** sort latest date first, so the lecture furthest in the future comes first, not the next one to happen.
+- **The site still describes itself as an archive of 2003 to 2018** in `_config.yml` and on the about page.
+- **`source` is stamped on live records only.** Niminim records still have none, and there is no filter by source.
+- **Keeping it current.** Nothing re-gathers the listings. They will go stale unless that is done regularly.
+- **The scrape was partial.** The Royal Society returned nothing, and LSE, Gresham and the Royal Institution were only partly read. The brief sets out how to do better.
+- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Nine `CHECK:` notes in the source files are still open.
 
 ## Publication status
 
@@ -248,7 +282,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 ## Designed but not built
 
 - **The contact page and "report a problem" links.** Wording and behaviour are set out in [complaints-and-redaction.md](complaints-and-redaction.md) under "The contact block". Until this is built, the site still offers no way to complain.
-- **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field, one folder per source, and the filter by source.
+- **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above), and the first new source has its own folder (see "Current listings" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field on niminim records, moving the niminim files into a folder of their own, the filter by source, and `same_as.json`.
 - **Near-duplicate institutions, and duplicate speakers.** Only exact institution matches are merged (see "Duplicate institutions" above). The merge file can take more lines by hand.
 
 ## Known and left for now

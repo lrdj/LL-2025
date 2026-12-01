@@ -1,6 +1,8 @@
 # Live listings and meeting at lectures: ideas and first experiment
 
-Status: ideas under discussion, with one small experiment done. Nothing here is built into the site. Written 30 November 2026.
+Status: ideas under discussion, with one small experiment done. Written 30 November 2026.
+
+Update, 1 December 2026: current listings from four organisers were gathered from their websites and added to the site. See "Current listings" in [../system/status-and-next-steps.md](../system/status-and-next-steps.md) and the brief in [live-listings-scrape-brief.md](live-listings-scrape-brief.md). The rest of this note is as written the day before.
 
 Read alongside [Dating-overlay-briefing-notes.md](Dating-overlay-briefing-notes.md), the earlier brief for the same idea.
 

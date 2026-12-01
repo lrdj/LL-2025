@@ -35,6 +35,7 @@ Text from the original Lecture List service, kept for reference.
 | Document | What it is |
 |---|---|
 | [live-listings-and-meeting-experiments.md](design/live-listings-and-meeting-experiments.md) | Ideas for current listings and for meeting at lectures, with the first experiment |
+| [live-listings-scrape-brief.md](design/live-listings-scrape-brief.md) | Brief for the agent that gathers current listings, including the file format the import script reads |
 | [Codex-plan-backlog.md](design/Codex-plan-backlog.md) | Backlog of planned work |
 | [Dating-overlay-briefing-notes.md](design/Dating-overlay-briefing-notes.md) | Briefing notes for the dating overlay |
 | [2014/](design/2014) | Visual designs from 2014: page images and a design PDF |

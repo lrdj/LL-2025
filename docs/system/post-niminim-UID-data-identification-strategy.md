@@ -212,9 +212,13 @@ The proposal is a small file maintained by hand, `same_as.json`, mapping each du
 
 - Venues and organisers stay as one type, `org`. See [data-model-2003-vs-archive.md](data-model-2003-vs-archive.md).
 
+- The first new source went onto the site on 1 December 2026: `live-listings`, code `liv`, for listings gathered from organisers' websites. A source is a way of gathering data, so every organiser and every later run belongs to it. It is registered in `data/sources.json` and its files are in `data/sources/live-listings/`. See "Current listings" in [status-and-next-steps.md](status-and-next-steps.md). Three things differ from what is written above:
+  - Its lectures are numbered (`lec-liv-14`), not given identifiers built from the date as in the Gresham experiment. Three of the first 25 lectures had already changed date or title.
+  - A lecture's number is looked up by the address of its page on the organiser's site, saved in `ids.json` in the source folder. New speakers and venues are looked up by name, which means two new speakers with the same name would share a record until one is told apart by hand.
+  - The niminim files have not moved. They are still the numbered chunk files in `assets/data`, and the new source's records sit beside them as `lectures_live.json` and so on.
+
 ## Open questions
 
-- What are the ids and codes of the first new sources?
 - Do topics and supercategories need UIDs, or does the niminim topic list stay as the single shared one?
 - What format should the overrides file for corrections take?
 - Which record should a duplicated slug resolve to?
