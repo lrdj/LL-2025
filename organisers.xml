@@ -6,13 +6,13 @@
     <atom:link href="https://lrdj.github.io/LL-2025/organisers.xml" rel="self" type="application/rss+xml"/>
     <description>Every institution that organised a talk in the archive, with its number of talks and its website. "none" means we hold no website.</description>
     <language>en-GB</language>
-    <lastBuildDate>Thu, 13 Dec 2018 13:31:05 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>London School of Economics &amp; Political Science</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1287</link>
       <guid isPermaLink="false">org-nim-1287</guid>
-      <description>Talks: 1891. Website: http://www.lse.ac.uk/events</description>
-      <ll:talks>1891</ll:talks>
+      <description>Talks: 1903. Website: http://www.lse.ac.uk/events</description>
+      <ll:talks>1903</ll:talks>
       <ll:website>http://www.lse.ac.uk/events</ll:website>
     </item>
     <item>
@@ -27,8 +27,8 @@
       <title>Gresham College</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-20</link>
       <guid isPermaLink="false">org-nim-20</guid>
-      <description>Talks: 393. Website: http://www.gresham.ac.uk/</description>
-      <ll:talks>393</ll:talks>
+      <description>Talks: 402. Website: http://www.gresham.ac.uk/</description>
+      <ll:talks>402</ll:talks>
       <ll:website>http://www.gresham.ac.uk/</ll:website>
     </item>
     <item>
@@ -59,8 +59,8 @@
       <title>Conway Hall</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-704</link>
       <guid isPermaLink="false">org-nim-704</guid>
-      <description>Talks: 295. Website: http://www.conwayhall.org.uk/</description>
-      <ll:talks>295</ll:talks>
+      <description>Talks: 297. Website: http://www.conwayhall.org.uk/</description>
+      <ll:talks>297</ll:talks>
       <ll:website>http://www.conwayhall.org.uk/</ll:website>
     </item>
     <item>
@@ -83,8 +83,8 @@
       <title>The Royal Institution of Great Britain</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2</link>
       <guid isPermaLink="false">org-nim-2</guid>
-      <description>Talks: 276. Website: http://www.rigb.org/</description>
-      <ll:talks>276</ll:talks>
+      <description>Talks: 277. Website: http://www.rigb.org/</description>
+      <ll:talks>277</ll:talks>
       <ll:website>http://www.rigb.org/</ll:website>
     </item>
     <item>

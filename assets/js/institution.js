@@ -69,7 +69,7 @@
     (lectures || []).sort((a, b) => new Date(b.date) - new Date(a.date));
 
     const speakersMap = new Map();
-    (lectures || []).forEach(l => (l.speakers || []).forEach(s => { if (!s.placeholder && !speakersMap.has(s.id)) speakersMap.set(s.id, s); }));
+    (lectures || []).forEach(l => (l.speakers || []).forEach(s => { const key = s.uid || s.id; if (!s.placeholder && !speakersMap.has(key)) speakersMap.set(key, s); }));
     const uniqueSpeakers = Array.from(speakersMap.values());
 
     const topicsMap = new Map();

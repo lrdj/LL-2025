@@ -1,0 +1,16 @@
+[
+  {
+    "id": "niminim",
+    "code": "nim",
+    "label": "Niminim archive",
+    "acquired": "2025-10-12",
+    "notes": "Original data set. Its records are the numbered chunk files in assets/data."
+  },
+  {
+    "id": "live-listings",
+    "code": "liv",
+    "label": "Current listings gathered from organisers' websites",
+    "acquired": "2026-12-01",
+    "notes": "One file per organiser in data/sources/live-listings. Brought into assets/data by scripts/import_live_listings.js."
+  }
+]

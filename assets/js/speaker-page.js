@@ -65,7 +65,7 @@
     const uniqueTopics = Array.from(topicsMap.values());
 
     const venuesMap = new Map();
-    (lectures || []).forEach(l => { const v = l.venue; if (v && !venuesMap.has(v.id)) venuesMap.set(v.id, v); });
+    (lectures || []).forEach(l => { const v = l.venue; const key = v && (v.uid || v.id); if (v && !venuesMap.has(key)) venuesMap.set(key, v); });
     const uniqueVenues = Array.from(venuesMap.values());
 
     const categoryCount = {};

@@ -61,6 +61,7 @@ exclude:
   - Design_briefing_docs
   - docs      # repo-only notes; not published on the site
   - scripts
+  - data      # source files for scripts/import_live_listings.js; not published
   - package.json
 
 # Include

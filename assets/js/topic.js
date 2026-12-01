@@ -69,12 +69,12 @@
 
     const speakersMap = new Map();
     (lectures || []).forEach(lecture => {
-      (lecture.speakers || []).forEach(s => { if (!s.placeholder && !speakersMap.has(s.id)) speakersMap.set(s.id, s); });
+      (lecture.speakers || []).forEach(s => { const key = s.uid || s.id; if (!s.placeholder && !speakersMap.has(key)) speakersMap.set(key, s); });
     });
     const uniqueSpeakers = Array.from(speakersMap.values());
 
     const venuesMap = new Map();
-    (lectures || []).forEach(lecture => { const v = lecture.venue; if (v && !venuesMap.has(v.id)) venuesMap.set(v.id, v); });
+    (lectures || []).forEach(lecture => { const v = lecture.venue; const key = v && (v.uid || v.id); if (v && !venuesMap.has(key)) venuesMap.set(key, v); });
     const uniqueVenues = Array.from(venuesMap.values());
 
     container.innerHTML = `

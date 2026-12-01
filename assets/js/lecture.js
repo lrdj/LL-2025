@@ -71,6 +71,17 @@
         </div>`;
     }
 
+    // Start time of the first date. A few archive records hold a faulty time, so only a plain HH:MM is shown.
+    const firstTime = lecture.dates && lecture.dates[0] && lecture.dates[0].time;
+    const timeStr = (typeof firstTime === 'string' && /^\d\d:\d\d/.test(firstTime) && !firstTime.startsWith('00:00')) ? firstTime.substring(0, 5) : '';
+
+    // Current listings gathered from an organiser's website link back to it (see scripts/import_live_listings.js).
+    let sourceHTML = '';
+    if (typeof lecture.source_url === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(lecture.source_url)) {
+      const gathered = lecture.source_retrieved ? new Date(lecture.source_retrieved).toLocaleDateString('en-GB', { year:'numeric', month:'long', day:'numeric' }) : '';
+      sourceHTML = `<div class="info-item listing-source"><strong>Listing source:</strong><div><a href="${lecture.source_url}" target="_blank" rel="noopener">The organiser's own page</a>. ${gathered ? `Details were gathered on ${gathered}. ` : ''}Check with the organiser before you travel.</div></div>`;
+    }
+
     const imageUrl = lecture.image_id ? rel('/assets/images/sm/') + lecture.image_id + '.webp' : rel('/assets/images/supercategories/') + lecture.supercategory + '.webp';
 
     container.innerHTML = `
@@ -97,12 +108,14 @@
           <aside class="lecture-sidebar">
             <div class="info-box">
               <h3>Event Details</h3>
+              ${timeStr ? `<div class="info-item"><strong>Time:</strong><div>${timeStr}</div></div>` : ''}
               <div class="info-item"><strong>Venue:</strong><div>${venueHTML}</div></div>
               ${organizerHTML ? `<div class="info-item"><strong>Organized by:</strong><div>${organizerHTML}</div></div>` : ''}
               ${lecture.duration ? `<div class="info-item"><strong>Duration:</strong><div>${lecture.duration} minutes</div></div>` : ''}
               ${lecture.dates && lecture.dates[0] && lecture.dates[0].ticket_cost ? `<div class="info-item"><strong>Ticket Cost:</strong><div>${lecture.dates[0].ticket_cost}</div></div>` : ''}
               ${lecture.dates && lecture.dates[0] && lecture.dates[0].ticket_info ? `<div class="info-item"><strong>Tickets:</strong><div><a href="${lecture.dates[0].ticket_info}" target="_blank" rel="noopener">Book tickets</a></div></div>` : ''}
               ${lecture.dates && lecture.dates[0] && lecture.dates[0].members_only === 'Yes' ? `<div class="info-item members-only"><strong>Members Only</strong>${lecture.dates[0].members_info ? `<div>${lecture.dates[0].members_info}</div>` : ''}</div>` : ''}
+              ${sourceHTML}
             </div>
             ${lecture.venue && lecture.venue.postcode ? (()=>{
               const parts = [lecture.venue.name, lecture.venue.city, lecture.venue.postcode].filter(Boolean);
