@@ -26,7 +26,7 @@
  * number is saved in ids.json and never changes or gets reused, even if the
  * lecture's title or date changes or the lecture is later dropped. New
  * speakers (spk-liv-<number>) and new venues (org-liv-<number>) are numbered
- * the same way, recognised by name.
+ * the same way. A speaker is recognised by name, a venue by name and town.
  *
  * It does not rebuild the combined files or the derived indexes. Run
  * `npm run live:import`, which follows this script with merge_data.js and the
@@ -345,7 +345,8 @@ function main() {
         if (what === 'venue') { out.city = found.city || ''; out.postcode = found.postcode || ''; }
         return out;
       }
-      const number = numberFor(ids.institutions, ref.name);
+      // Recognised by name and town together, since names such as "Horse & Groom" recur.
+      const number = numberFor(ids.institutions, `${ref.name} | ${ref.city || ''}`);
       const record = {
         uid: uid('org', number), source: SOURCE_ID, source_id: number,
         name: ref.name, url: '', city: ref.city || '', postcode: '', county: '', country: 'United Kingdom',

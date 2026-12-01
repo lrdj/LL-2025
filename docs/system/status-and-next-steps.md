@@ -10,7 +10,7 @@ Last updated 1 December 2026, at the end of a long working session. Start here w
 | Speakers | 16,904 | 15,475 |
 | Institutions | 2,520 | 2,313 |
 
-Later on 1 December 2026 current listings were added on top of the archive in two batches: 32 lectures, 51 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,278 lectures, 15,526 speakers and 2,314 institutions.
+Later on 1 December 2026 current listings were added on top of the archive in three batches: 162 lectures, 232 speakers and 10 venues. See "Current listings" below. The totals the site shows are now 15,408 lectures, 15,707 speakers and 2,323 institutions.
 
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
@@ -85,7 +85,7 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 
 Added on 1 December 2026, after the commit tagged `v1.0.0`, which is the state to go back to if this goes wrong.
 
-The site now holds lectures that did not come from niminim: 32 upcoming lectures at LSE, Gresham College, the Royal Institution, Conway Hall, the Frontline Club and the Grosvenor Museum, gathered from the organisers' websites that day in two batches. Four more organisers were tried and gave nothing: the Royal Society, the Science Museum, Treadwell's Books and Human Givens College, which now runs only paid training. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
+The site now holds lectures that did not come from niminim: 162 upcoming lectures from 35 organisers, gathered from the organisers' websites that day in three batches. The third batch tried 100 organisers and found lectures at 33 of them. Of the 110 organisers tried in all, 75 have nothing on the site: some run no public lectures now, some have closed, many have listings that load by script and could not be read, and for three the only lectures found are held back. Each organiser's file in `data/sources/live-listings/` says which, in its `notes`, and the scraper's own summary of the third batch is in `hand-back.md` inside `lecture-list-run3.zip` in the same folder.
 
 How it works:
 
@@ -96,7 +96,7 @@ How it works:
 - **Speakers** already in the archive are linked by writing their UID in the source file. This is done by hand, on evidence beyond the name. Of eight name matches in the first batch, five were the same person and three were not (a former MP and an art historian, for one). A speaker with `uid: null` gets a new record, with the description from the listing as their biography.
 - **Venues.** A lecture on the organiser's own premises uses the organiser's record, with the room under "Additional Information". Any other venue gets a new record.
 - **Topics** are chosen from the archive's existing list and written in the source file as paths.
-- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. None is at present. Five were held back at first and ruled in on 1 December 2026: four documentary screenings with a Q&A at the Frontline Club (a documentary with a Q&A counts as a lecture) and a game show at the Royal Institution.
+- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. Ten are, all from the third batch: five research seminars whose pages do not say the public may attend, a film where the talk is the smallest part, a film and panel run by an outside body, a lecture filed under the wrong organiser, a postponed talk, and one duplicate (the Women's Library lecture already listed under LSE). Rulings so far, all made on 1 December 2026: a documentary or film with a Q&A or panel counts as a lecture; and a game show, two slide evenings, a masterclass, a family reading and a session for small practices were each let in.
 - **On the lecture page**, a live listing shows a link to the organiser's own page, the date the details were gathered, and advice to check before travelling. Every lecture page now shows its start time.
 
 Not done:
@@ -108,21 +108,38 @@ Not done:
 - **`source` is stamped on live records only.** Niminim records still have none, and there is no filter by source.
 - **Keeping it current.** Nothing re-gathers the listings. They will go stale unless that is done regularly.
 - **The scrape was partial.** The Royal Society returned nothing, and LSE, Gresham and the Royal Institution were only partly read. The brief sets out how to do better. The second batch followed it.
+- **The third batch was capped at 12 lectures an organiser.** That left out about 28 at the Hay Festival, most of the Royal Geographical Society's programme, and 2 each at the National Army Museum and the University of Leeds.
+- **Organisers that bar automated readers.** The British Museum, Benjamin Franklin House and the National Portrait Gallery name Anthropic's crawlers in `robots.txt`. Nothing was taken from the first or third. The one Benjamin Franklin House lecture came from its Eventbrite page.
+- **A speaker listed by one name.** The Leeds lecture on Myanmar (`lec-liv-98`) names its speaker as "Sai" with the surname blacked out on the university's page, which looks deliberate. Only "Sai" is recorded. Nobody should fill in the rest.
+- **Changed names.** The third batch found organisers that have been renamed or closed. Their web addresses have been corrected where that could be confirmed, but no names; see "Corrected web addresses".
+- **Possible speaker matches left unlinked.** Oliver Bullough (`spk-nim-13563`) is probably the Hay Festival speaker of that name, but the page gives him no role.
 - **A possible speaker match left unlinked.** Daniella Peled (`spk-liv-50`) may be the same person as `spk-nim-10773`, but neither record gives a role to confirm it.
-- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Twelve `CHECK:` notes in the source files are still open.
+- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Eighty-five `CHECK:` notes in the source files are still open.
 
 ## Corrected web addresses
 
-The second batch of current listings found two organisers whose address on file no longer worked. Both were corrected on 1 December 2026, after checking that the new address answers:
+The scrapes of 1 December 2026 found organisers whose address on file no longer worked. 39 institution records have been corrected:
 
-| Institution | Was | Now |
-|---|---|---|
-| Grosvenor Museum (`org-nim-331`) | A chester.gov.uk page that no longer answers | `https://grosvenormuseum.westcheshiremuseums.co.uk/` |
-| Human Givens College (`org-nim-2602`) | `humangivenscollege.com`, which redirects | `https://www.humangivens.com/college/` |
+- **29 given a new address.** Each new address was requested once and either answered, or is where the old address now redirects. Three of them (Humanists UK, the Wiener Holocaust Library and Waterstones) refuse automated requests, so they rest on the redirect alone.
+- **7 had `http://` put in front of an address typed without it**, which had made the link fail. Five of the seven answer. Battle of Ideas and Brick Lane Circle do not answer properly, so their links are now well formed but still lead nowhere useful.
+- **3 had their address taken away** (Borders, Own-it and the Enterprise Centre), because the scraper found the address now leads to an unrelated site and found no successor.
 
-- The corrections are listed in `scripts/institution-corrections.json` and applied by `scripts/apply_institution_corrections.js`, a step in `npm run data:tidy`. A corrected record gains a `revised` date.
+How it works:
+
+- The corrections are listed in `scripts/institution-corrections.json`, each with the date it was checked and a note saying why. `scripts/apply_institution_corrections.js` applies them, as a step in `npm run data:tidy`. A corrected record gains a `revised` date.
 - This is the overrides file that [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md) left undecided, in a first form that covers one field, `url`, on institutions. Other fields and record types can be added to it when needed.
-- No other addresses have been checked. The archive holds a web address for most of its 2,313 institutions, and many will have died since 2019.
+
+Not corrected:
+
+| What | Which |
+|---|---|
+| New address found but could not be confirmed | Grant Museum of Zoology and the Centre for Research in Modern European Philosophy (both refuse automated requests, with no redirect from the old address); University Gallery, Northumbria (did not answer) |
+| Successor not confirmed by the organisation's own pages | Institute of Ideas (probably now the Academy of Ideas), MindFields College (probably Human Givens College), inner space Brahma Kumaris (an Eventbrite page only) |
+| Dead address with nothing to replace it | Ottakar's, Big Ideas, EnlightenNext, London Jewish Cultural Centre, and the two De Montfort lecture series |
+| No address on file at all | 12 organisers, including the British Museum, the University of Leeds and Chawton House. Left empty because nothing records why they are empty |
+| Names | No name has been changed. Several organisers have been renamed: Glyndwr University is Wrexham University, the British Humanist Association is Humanists UK, the Wiener Library is the Wiener Holocaust Library, Plymouth City Museum is The Box |
+
+Only the 110 organisers the scrapes visited have been looked at. The archive holds a web address for most of its 2,313 institutions, and many will have died since 2019.
 
 ## Publication status
 

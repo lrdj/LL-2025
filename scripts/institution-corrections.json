@@ -8,5 +8,190 @@
     "url": "https://www.humangivens.com/college/",
     "checked": "2026-12-01",
     "note": "humangivenscollege.com now redirects here."
+  },
+  "org-nim-1074": {
+    "url": "https://www.flemingcollection.com/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here."
+  },
+  "org-nim-1075": {
+    "url": "https://blogs.lse.ac.uk/theforum/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers. Now the Forum for Philosophy at LSE."
+  },
+  "org-nim-709": {
+    "url": "https://blogs.lse.ac.uk/theforum/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers. Now the Forum for Philosophy at LSE."
+  },
+  "org-nim-1220": {
+    "url": "https://www.friendsofimperial.org.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers."
+  },
+  "org-nim-1394": {
+    "url": "https://www.ica.art/",
+    "checked": "2026-12-01",
+    "note": "The ICA has moved from ica.org.uk."
+  },
+  "org-nim-17": {
+    "url": "https://www.ica.art/",
+    "checked": "2026-12-01",
+    "note": "The ICA has moved from ica.org.uk."
+  },
+  "org-nim-1512": {
+    "url": "https://ras.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers. The society has moved from ras.org.uk."
+  },
+  "org-nim-1832": {
+    "url": "https://humanists.uk/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here. Now Humanists UK. The site refuses automated requests, so it was not read directly."
+  },
+  "org-nim-1844": {
+    "url": "https://www.meetup.com/central-london-humanists/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers. The group's programme is now on Meetup."
+  },
+  "org-nim-1886": {
+    "url": "https://wienerholocaustlibrary.org/",
+    "checked": "2026-12-01",
+    "note": "Now The Wiener Holocaust Library. The scraper found that the old address redirects here; the site refuses automated requests, so it was not read directly."
+  },
+  "org-nim-2105": {
+    "url": "https://wrexham.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here. Now Wrexham University."
+  },
+  "org-nim-227": {
+    "url": "https://www.lagb.org.uk/",
+    "checked": "2026-12-01",
+    "note": "The association's site is at lagb.org.uk, not lagb.org."
+  },
+  "org-nim-2279": {
+    "url": "https://mosaicrooms.org/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work."
+  },
+  "org-nim-2297": {
+    "url": "https://www.cambridgeassessment.org.uk/the-network/",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers."
+  },
+  "org-nim-2341": {
+    "url": "https://www.stmartin-in-the-fields.org/",
+    "checked": "2026-12-01",
+    "note": "The church's site has moved from smitf.org."
+  },
+  "org-nim-239": {
+    "url": "https://www.lse.ac.uk/library/twl100",
+    "checked": "2026-12-01",
+    "note": "The address on file no longer answers. The Women's Library is now part of LSE Library."
+  },
+  "org-nim-2684": {
+    "url": "https://www.rcp.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The college has moved from rcplondon.ac.uk."
+  },
+  "org-nim-3065": {
+    "url": "https://www.festival.cam.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects to the Cambridge Festival, which the Festival of Ideas became part of."
+  },
+  "org-nim-405": {
+    "url": "https://scientificandmedical.net/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here."
+  },
+  "org-nim-485": {
+    "url": "https://scienceoxford.com/",
+    "checked": "2026-12-01",
+    "note": "The scraper found the address on file now holds an unrelated blog. The organisation is now Science Oxford."
+  },
+  "org-nim-52": {
+    "url": "https://www.whitechapelgallery.org/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here."
+  },
+  "org-nim-56": {
+    "url": "https://www.waterstones.com/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here. The site refuses automated requests, so it was not read directly."
+  },
+  "org-nim-579": {
+    "url": "https://hunterianmuseum.org/",
+    "checked": "2026-12-01",
+    "note": "The museum now has its own site; the Royal College of Surgeons page on file no longer answers."
+  },
+  "org-nim-632": {
+    "url": "https://www.rmg.co.uk/",
+    "checked": "2026-12-01",
+    "note": "The old address redirects here. The museum is part of Royal Museums Greenwich."
+  },
+  "org-nim-64": {
+    "url": "https://www.riba.org/",
+    "checked": "2026-12-01",
+    "note": "The architecture.com page on file no longer leads to RIBA's programme."
+  },
+  "org-nim-68": {
+    "url": "https://thephotographersgallery.org.uk/",
+    "checked": "2026-12-01",
+    "note": "The gallery has moved from photonet.org.uk."
+  },
+  "org-nim-753": {
+    "url": "https://oldoperatingtheatre.com/",
+    "checked": "2026-12-01",
+    "note": "The scraper found the address on file serves a copy of the site from 2016."
+  },
+  "org-nim-130": {
+    "url": "",
+    "checked": "2026-12-01",
+    "note": "Cleared. The scraper found the address on file (borders.co.uk) is now an unrelated directory for the Scottish Borders. The chain closed in 2009."
+  },
+  "org-nim-781": {
+    "url": "",
+    "checked": "2026-12-01",
+    "note": "Cleared. The scraper found the address on file (own-it.org) now redirects to an unrelated hotel site, and found no successor."
+  },
+  "org-nim-557": {
+    "url": "",
+    "checked": "2026-12-01",
+    "note": "Cleared. Same address as Own-it (org-nim-781), which now redirects to an unrelated hotel site."
+  },
+  "org-nim-3274": {
+    "url": "https://www.hrp.org.uk/kensington-palace/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work. The site refuses automated requests, so the page itself was not read."
+  },
+  "org-nim-900": {
+    "url": "https://www.winchester.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work."
+  },
+  "org-nim-442": {
+    "url": "https://www.ica.art/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work. Set to the ICA's current address, as on its two other records."
+  },
+  "org-nim-455": {
+    "url": "https://www.leeds.gov.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work."
+  },
+  "org-nim-1188": {
+    "url": "http://www.dpmms.cam.ac.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work."
+  },
+  "org-nim-954": {
+    "url": "http://www.battleofideas.co.uk/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work. The address itself did not answer properly when checked (an error on http, no secure connection). battleofideas.org.uk answers and may be the current site; not confirmed."
+  },
+  "org-nim-1540": {
+    "url": "http://www.bricklanecircle.org/",
+    "checked": "2026-12-01",
+    "note": "The address on file had no http:// in front, so the link did not work. The address itself did not answer properly when checked (an error on http, no secure connection)."
   }
 }

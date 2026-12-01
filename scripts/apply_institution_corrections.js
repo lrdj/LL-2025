@@ -13,7 +13,9 @@
  * values:
  *
  *   "org-nim-331": {
- *     "url": "https://example.org/",   the corrected value
+ *     "url": "https://example.org/",   the corrected value, or "" to take the
+ *                                      address away when it now leads
+ *                                      somewhere unrelated
  *     "checked": "2026-12-01",         the day the new value was checked
  *     "note": "why it changed"         for people; not published
  *   }
@@ -49,7 +51,7 @@ function main() {
 
   for (const [uid, entry] of Object.entries(corrections)) {
     if (!DATE.test(entry.checked || '')) throw new Error(`${uid}: "checked" must be a date in the form 2026-12-31`);
-    if ('url' in entry && !WEB.test(entry.url)) throw new Error(`${uid}: "url" is not a web address`);
+    if ('url' in entry && entry.url !== '' && !WEB.test(entry.url)) throw new Error(`${uid}: "url" is neither a web address nor empty`);
     if (!CORRECTABLE.some((field) => field in entry)) throw new Error(`${uid}: no correctable field given (${CORRECTABLE.join(', ')})`);
   }
 

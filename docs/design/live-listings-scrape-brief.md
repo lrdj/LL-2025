@@ -138,7 +138,7 @@ Field by field:
 | `ticket_cost` | A short phrase such as `Free` or `£16 / £10`. `null` when the page states no price. Fuller price detail goes under **Details**. |
 | `members_only` | `true` or `false`. |
 | `speakers` | One line each. Leave `uid: null`; matching to people already in the archive is done on our side. The name must be spelt identically in the **Speakers** list. Chairs and hosts go under **Details**, not here. |
-| `venue` | If the lecture is on the organiser's own premises, repeat the organiser and put the room under **Details**. Anywhere else: `{ uid: null, name: "St John's College, Durham", city: "Durham" }`, again with the room under **Details**. |
+| `venue` | For a lecture that is online only: `{ uid: null, name: "Online" }`, with no city. If the lecture is on the organiser's own premises, repeat the organiser and put the room under **Details**. Anywhere else: `{ uid: null, name: "St John's College, Durham", city: "Durham" }`, again with the room under **Details**. |
 | `topics` | Leave as `[]`. Topics are chosen on our side from the archive's own list. |
 | `source_url` | The lecture's own page. Required, and unique in the batch. A lecture with no page of its own cannot be listed. |
 | `cancelled` | Add `cancelled: true` if the page says so. Keep the lecture in the file. |

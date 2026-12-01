@@ -91,9 +91,9 @@
       <title>The Wiener Library for the Study of the Holocaust and Genocide</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1886</link>
       <guid isPermaLink="false">org-nim-1886</guid>
-      <description>Talks: 258. Website: http://www.wienerlibrary.co.uk/</description>
-      <ll:talks>258</ll:talks>
-      <ll:website>http://www.wienerlibrary.co.uk/</ll:website>
+      <description>Talks: 263. Website: https://wienerholocaustlibrary.org/</description>
+      <ll:talks>263</ll:talks>
+      <ll:website>https://wienerholocaustlibrary.org/</ll:website>
     </item>
     <item>
       <title>The Royal Society</title>
@@ -107,9 +107,9 @@
       <title>Old Operating Theatre, Museum &amp; Herb Garret</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-753</link>
       <guid isPermaLink="false">org-nim-753</guid>
-      <description>Talks: 184. Website: http://www.thegarret.org.uk/</description>
+      <description>Talks: 184. Website: https://oldoperatingtheatre.com/</description>
       <ll:talks>184</ll:talks>
-      <ll:website>http://www.thegarret.org.uk/</ll:website>
+      <ll:website>https://oldoperatingtheatre.com/</ll:website>
     </item>
     <item>
       <title>The Natural History Museum</title>
@@ -123,8 +123,8 @@
       <title>Housmans Bookshop</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2783</link>
       <guid isPermaLink="false">org-nim-2783</guid>
-      <description>Talks: 156. Website: http://www.housmans.com/</description>
-      <ll:talks>156</ll:talks>
+      <description>Talks: 161. Website: http://www.housmans.com/</description>
+      <ll:talks>161</ll:talks>
       <ll:website>http://www.housmans.com/</ll:website>
     </item>
     <item>
@@ -163,41 +163,41 @@
       <title>The Guardian Hay Festival</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-305</link>
       <guid isPermaLink="false">org-nim-305</guid>
-      <description>Talks: 129. Website: http://www.hayfestival.com/</description>
-      <ll:talks>129</ll:talks>
+      <description>Talks: 141. Website: http://www.hayfestival.com/</description>
+      <ll:talks>141</ll:talks>
       <ll:website>http://www.hayfestival.com/</ll:website>
     </item>
     <item>
       <title>ICA</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1394</link>
       <guid isPermaLink="false">org-nim-1394</guid>
-      <description>Talks: 122. Website: http://www.ica.org.uk/</description>
-      <ll:talks>122</ll:talks>
-      <ll:website>http://www.ica.org.uk/</ll:website>
+      <description>Talks: 128. Website: https://www.ica.art/</description>
+      <ll:talks>128</ll:talks>
+      <ll:website>https://www.ica.art/</ll:website>
     </item>
     <item>
       <title>Institute of Contemporary Arts (ICA)</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-17</link>
       <guid isPermaLink="false">org-nim-17</guid>
-      <description>Talks: 120. Website: http://www.ica.org.uk/</description>
+      <description>Talks: 120. Website: https://www.ica.art/</description>
       <ll:talks>120</ll:talks>
-      <ll:website>http://www.ica.org.uk/</ll:website>
+      <ll:website>https://www.ica.art/</ll:website>
     </item>
     <item>
       <title>Science Oxford Live</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-485</link>
       <guid isPermaLink="false">org-nim-485</guid>
-      <description>Talks: 119. Website: http://www.scienceoxfordlive.com/</description>
+      <description>Talks: 119. Website: https://scienceoxford.com/</description>
       <ll:talks>119</ll:talks>
-      <ll:website>http://www.scienceoxfordlive.com/</ll:website>
+      <ll:website>https://scienceoxford.com/</ll:website>
     </item>
     <item>
       <title>Cambridge Assessment Network</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2297</link>
       <guid isPermaLink="false">org-nim-2297</guid>
-      <description>Talks: 108. Website: http://www.assessnet.org.uk/</description>
+      <description>Talks: 108. Website: https://www.cambridgeassessment.org.uk/the-network/</description>
       <ll:talks>108</ll:talks>
-      <ll:website>http://www.assessnet.org.uk/</ll:website>
+      <ll:website>https://www.cambridgeassessment.org.uk/the-network/</ll:website>
     </item>
     <item>
       <title>British Library</title>
@@ -216,6 +216,14 @@
       <ll:website>http://www.instituteofideas.com/</ll:website>
     </item>
     <item>
+      <title>Bishopsgate Institute</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1487</link>
+      <guid isPermaLink="false">org-nim-1487</guid>
+      <description>Talks: 100. Website: http://www.bishopsgate.org.uk/</description>
+      <ll:talks>100</ll:talks>
+      <ll:website>http://www.bishopsgate.org.uk/</ll:website>
+    </item>
+    <item>
       <title>British Museum</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1890</link>
       <guid isPermaLink="false">org-nim-1890</guid>
@@ -224,28 +232,20 @@
       <ll:website>none</ll:website>
     </item>
     <item>
-      <title>Bishopsgate Institute</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1487</link>
-      <guid isPermaLink="false">org-nim-1487</guid>
-      <description>Talks: 99. Website: http://www.bishopsgate.org.uk/</description>
-      <ll:talks>99</ll:talks>
-      <ll:website>http://www.bishopsgate.org.uk/</ll:website>
+      <title>Victoria and Albert Museum (learning)</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-177</link>
+      <guid isPermaLink="false">org-nim-177</guid>
+      <description>Talks: 89. Website: http://www.vam.ac.uk/</description>
+      <ll:talks>89</ll:talks>
+      <ll:website>http://www.vam.ac.uk/</ll:website>
     </item>
     <item>
       <title>Benjamin Franklin House</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1409</link>
       <guid isPermaLink="false">org-nim-1409</guid>
-      <description>Talks: 87. Website: none</description>
-      <ll:talks>87</ll:talks>
+      <description>Talks: 88. Website: none</description>
+      <ll:talks>88</ll:talks>
       <ll:website>none</ll:website>
-    </item>
-    <item>
-      <title>Victoria and Albert Museum (learning)</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-177</link>
-      <guid isPermaLink="false">org-nim-177</guid>
-      <description>Talks: 83. Website: http://www.vam.ac.uk/</description>
-      <ll:talks>83</ll:talks>
-      <ll:website>http://www.vam.ac.uk/</ll:website>
     </item>
     <item>
       <title>The Zoological Society of London</title>
@@ -259,25 +259,33 @@
       <title>Borders UK Ltd</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-130</link>
       <guid isPermaLink="false">org-nim-130</guid>
-      <description>Talks: 81. Website: http://www.borders.co.uk/</description>
+      <description>Talks: 81. Website: none</description>
       <ll:talks>81</ll:talks>
-      <ll:website>http://www.borders.co.uk/</ll:website>
+      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Own-it</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-781</link>
       <guid isPermaLink="false">org-nim-781</guid>
-      <description>Talks: 80. Website: http://www.own-it.org/</description>
+      <description>Talks: 80. Website: none</description>
       <ll:talks>80</ll:talks>
-      <ll:website>http://www.own-it.org/</ll:website>
+      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Institut Francais</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-262</link>
       <guid isPermaLink="false">org-nim-262</guid>
-      <description>Talks: 77. Website: http://www.institut-francais.org.uk/</description>
-      <ll:talks>77</ll:talks>
+      <description>Talks: 79. Website: http://www.institut-francais.org.uk/</description>
+      <ll:talks>79</ll:talks>
       <ll:website>http://www.institut-francais.org.uk/</ll:website>
+    </item>
+    <item>
+      <title>National Army Museum</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2552</link>
+      <guid isPermaLink="false">org-nim-2552</guid>
+      <description>Talks: 77. Website: http://www.nam.ac.uk/</description>
+      <ll:talks>77</ll:talks>
+      <ll:website>http://www.nam.ac.uk/</ll:website>
     </item>
     <item>
       <title>The Royal Institution</title>
@@ -296,28 +304,28 @@
       <ll:website>http://www.independentdance.co.uk/</ll:website>
     </item>
     <item>
+      <title>National Maritime Museum</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-632</link>
+      <guid isPermaLink="false">org-nim-632</guid>
+      <description>Talks: 71. Website: https://www.rmg.co.uk/</description>
+      <ll:talks>71</ll:talks>
+      <ll:website>https://www.rmg.co.uk/</ll:website>
+    </item>
+    <item>
+      <title>Friends of Imperial College</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1220</link>
+      <guid isPermaLink="false">org-nim-1220</guid>
+      <description>Talks: 68. Website: https://www.friendsofimperial.org.uk/</description>
+      <ll:talks>68</ll:talks>
+      <ll:website>https://www.friendsofimperial.org.uk/</ll:website>
+    </item>
+    <item>
       <title>Grant Museum of Zoology, UCL</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1181</link>
       <guid isPermaLink="false">org-nim-1181</guid>
       <description>Talks: 66. Website: http://www.grant.museum.ucl.ac.uk/</description>
       <ll:talks>66</ll:talks>
       <ll:website>http://www.grant.museum.ucl.ac.uk/</ll:website>
-    </item>
-    <item>
-      <title>National Maritime Museum</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-632</link>
-      <guid isPermaLink="false">org-nim-632</guid>
-      <description>Talks: 66. Website: http://www.nmm.ac.uk/</description>
-      <ll:talks>66</ll:talks>
-      <ll:website>http://www.nmm.ac.uk/</ll:website>
-    </item>
-    <item>
-      <title>National Army Museum</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2552</link>
-      <guid isPermaLink="false">org-nim-2552</guid>
-      <description>Talks: 65. Website: http://www.nam.ac.uk/</description>
-      <ll:talks>65</ll:talks>
-      <ll:website>http://www.nam.ac.uk/</ll:website>
     </item>
     <item>
       <title>UCL</title>
@@ -336,20 +344,20 @@
       <ll:website>http://www.leicestersecularsociety.org.uk/</ll:website>
     </item>
     <item>
+      <title>Royal Institute of British Architects (RIBA)</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-64</link>
+      <guid isPermaLink="false">org-nim-64</guid>
+      <description>Talks: 63. Website: https://www.riba.org/</description>
+      <ll:talks>63</ll:talks>
+      <ll:website>https://www.riba.org/</ll:website>
+    </item>
+    <item>
       <title>Dulwich Picture Gallery</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-30</link>
       <guid isPermaLink="false">org-nim-30</guid>
       <description>Talks: 61. Website: http://www.dulwichpicturegallery.org.uk/</description>
       <ll:talks>61</ll:talks>
       <ll:website>http://www.dulwichpicturegallery.org.uk/</ll:website>
-    </item>
-    <item>
-      <title>Friends of Imperial College</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1220</link>
-      <guid isPermaLink="false">org-nim-1220</guid>
-      <description>Talks: 61. Website: http://www.friendsofimperialcollege.org.uk/</description>
-      <ll:talks>61</ll:talks>
-      <ll:website>http://www.friendsofimperialcollege.org.uk/</ll:website>
     </item>
     <item>
       <title>Royal Academy of Arts</title>
@@ -363,25 +371,17 @@
       <title>The Mosaic Rooms</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2279</link>
       <guid isPermaLink="false">org-nim-2279</guid>
-      <description>Talks: 58. Website: http://www.mosaicrooms.org/</description>
+      <description>Talks: 58. Website: https://mosaicrooms.org/</description>
       <ll:talks>58</ll:talks>
-      <ll:website>http://www.mosaicrooms.org/</ll:website>
+      <ll:website>https://mosaicrooms.org/</ll:website>
     </item>
     <item>
       <title>Forum for European Philosophy, LSE</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1075</link>
       <guid isPermaLink="false">org-nim-1075</guid>
-      <description>Talks: 57. Website: http://www.philosophy-forum.org/</description>
+      <description>Talks: 57. Website: https://blogs.lse.ac.uk/theforum/</description>
       <ll:talks>57</ll:talks>
-      <ll:website>http://www.philosophy-forum.org/</ll:website>
-    </item>
-    <item>
-      <title>Royal Institute of British Architects (RIBA)</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-64</link>
-      <guid isPermaLink="false">org-nim-64</guid>
-      <description>Talks: 57. Website: http://www.architecture.com/programmes</description>
-      <ll:talks>57</ll:talks>
-      <ll:website>http://www.architecture.com/programmes</ll:website>
+      <ll:website>https://blogs.lse.ac.uk/theforum/</ll:website>
     </item>
     <item>
       <title>EnlightenNext</title>
@@ -390,6 +390,14 @@
       <description>Talks: 56. Website: http://www.enlightennext.org.uk/</description>
       <ll:talks>56</ll:talks>
       <ll:website>http://www.enlightennext.org.uk/</ll:website>
+    </item>
+    <item>
+      <title>Scientific and Medical Network</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-405</link>
+      <guid isPermaLink="false">org-nim-405</guid>
+      <description>Talks: 56. Website: https://scientificandmedical.net/</description>
+      <ll:talks>56</ll:talks>
+      <ll:website>https://scientificandmedical.net/</ll:website>
     </item>
     <item>
       <title>London Fortean Society</title>
@@ -408,12 +416,20 @@
       <ll:website>https://www.rcn.org.uk/library/exhibitions-and-events/library-events</ll:website>
     </item>
     <item>
+      <title>Sohemian Society</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2149</link>
+      <guid isPermaLink="false">org-nim-2149</guid>
+      <description>Talks: 54. Website: none</description>
+      <ll:talks>54</ll:talks>
+      <ll:website>none</ll:website>
+    </item>
+    <item>
       <title>Waterstone's Booksellers</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-56</link>
       <guid isPermaLink="false">org-nim-56</guid>
-      <description>Talks: 54. Website: http://www.waterstones.co.uk/</description>
+      <description>Talks: 54. Website: https://www.waterstones.com/</description>
       <ll:talks>54</ll:talks>
-      <ll:website>http://www.waterstones.co.uk/</ll:website>
+      <ll:website>https://www.waterstones.com/</ll:website>
     </item>
     <item>
       <title>RSA</title>
@@ -432,20 +448,20 @@
       <ll:website>http://www.mdx.ac.uk/</ll:website>
     </item>
     <item>
-      <title>Sohemian Society</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2149</link>
-      <guid isPermaLink="false">org-nim-2149</guid>
-      <description>Talks: 51. Website: none</description>
+      <title>Glyndwr University</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2105</link>
+      <guid isPermaLink="false">org-nim-2105</guid>
+      <description>Talks: 51. Website: https://wrexham.ac.uk/</description>
       <ll:talks>51</ll:talks>
-      <ll:website>none</ll:website>
+      <ll:website>https://wrexham.ac.uk/</ll:website>
     </item>
     <item>
       <title>St Martin-in-the-Fields</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2341</link>
       <guid isPermaLink="false">org-nim-2341</guid>
-      <description>Talks: 51. Website: http://www.smitf.org/</description>
+      <description>Talks: 51. Website: https://www.stmartin-in-the-fields.org/</description>
       <ll:talks>51</ll:talks>
-      <ll:website>http://www.smitf.org/</ll:website>
+      <ll:website>https://www.stmartin-in-the-fields.org/</ll:website>
     </item>
     <item>
       <title>Victoria and Albert Museum</title>
@@ -467,25 +483,17 @@
       <title>Cambridge Festival of Ideas</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3065</link>
       <guid isPermaLink="false">org-nim-3065</guid>
-      <description>Talks: 50. Website: http://www.festivalofideas.cam.ac.uk/</description>
+      <description>Talks: 50. Website: https://www.festival.cam.ac.uk/</description>
       <ll:talks>50</ll:talks>
-      <ll:website>http://www.festivalofideas.cam.ac.uk/</ll:website>
+      <ll:website>https://www.festival.cam.ac.uk/</ll:website>
     </item>
     <item>
       <title>Hunterian Museum, London</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-579</link>
       <guid isPermaLink="false">org-nim-579</guid>
-      <description>Talks: 50. Website: http://www.rcseng.ac.uk/museums</description>
+      <description>Talks: 50. Website: https://hunterianmuseum.org/</description>
       <ll:talks>50</ll:talks>
-      <ll:website>http://www.rcseng.ac.uk/museums</ll:website>
-    </item>
-    <item>
-      <title>Scientific and Medical Network</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-405</link>
-      <guid isPermaLink="false">org-nim-405</guid>
-      <description>Talks: 49. Website: http://www.scimednet.org/</description>
-      <ll:talks>49</ll:talks>
-      <ll:website>http://www.scimednet.org/</ll:website>
+      <ll:website>https://hunterianmuseum.org/</ll:website>
     </item>
     <item>
       <title>The School of Life</title>
@@ -499,17 +507,9 @@
       <title>The Women's Library</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-239</link>
       <guid isPermaLink="false">org-nim-239</guid>
-      <description>Talks: 47. Website: http://www.thewomenslibrary.ac.uk/</description>
+      <description>Talks: 47. Website: https://www.lse.ac.uk/library/twl100</description>
       <ll:talks>47</ll:talks>
-      <ll:website>http://www.thewomenslibrary.ac.uk/</ll:website>
-    </item>
-    <item>
-      <title>Glyndwr University</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2105</link>
-      <guid isPermaLink="false">org-nim-2105</guid>
-      <description>Talks: 46. Website: http://www.glyndwr.ac.uk/</description>
-      <ll:talks>46</ll:talks>
-      <ll:website>http://www.glyndwr.ac.uk/</ll:website>
+      <ll:website>https://www.lse.ac.uk/library/twl100</ll:website>
     </item>
     <item>
       <title>Heritage Services</title>
@@ -547,8 +547,8 @@
       <title>Tate Britain</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-55</link>
       <guid isPermaLink="false">org-nim-55</guid>
-      <description>Talks: 44. Website: http://www.tate.org.uk/</description>
-      <ll:talks>44</ll:talks>
+      <description>Talks: 45. Website: http://www.tate.org.uk/</description>
+      <ll:talks>45</ll:talks>
       <ll:website>http://www.tate.org.uk/</ll:website>
     </item>
     <item>
@@ -568,12 +568,28 @@
       <ll:website>http://www.ottakars.co.uk/Internet/home/welcome.jsp</ll:website>
     </item>
     <item>
+      <title>Royal Geographical Society (with IBG)</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1828</link>
+      <guid isPermaLink="false">org-nim-1828</guid>
+      <description>Talks: 42. Website: http://www.rgs.org/whatson</description>
+      <ll:talks>42</ll:talks>
+      <ll:website>http://www.rgs.org/whatson</ll:website>
+    </item>
+    <item>
       <title>The October Gallery</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-449</link>
       <guid isPermaLink="false">org-nim-449</guid>
       <description>Talks: 42. Website: http://www.octobergallery.co.uk/</description>
       <ll:talks>42</ll:talks>
       <ll:website>http://www.octobergallery.co.uk/</ll:website>
+    </item>
+    <item>
+      <title>The Photographers' Gallery</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-68</link>
+      <guid isPermaLink="false">org-nim-68</guid>
+      <description>Talks: 42. Website: https://thephotographersgallery.org.uk/</description>
+      <ll:talks>42</ll:talks>
+      <ll:website>https://thephotographersgallery.org.uk/</ll:website>
     </item>
     <item>
       <title>Shoe Lane Library</title>
@@ -587,8 +603,8 @@
       <title>Events, University of Dundee</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2712</link>
       <guid isPermaLink="false">org-nim-2712</guid>
-      <description>Talks: 39. Website: none</description>
-      <ll:talks>39</ll:talks>
+      <description>Talks: 40. Website: none</description>
+      <ll:talks>40</ll:talks>
       <ll:website>none</ll:website>
     </item>
     <item>
@@ -600,12 +616,20 @@
       <ll:website>http://www.florence-nightingale.co.uk/</ll:website>
     </item>
     <item>
-      <title>The Photographers' Gallery</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-68</link>
-      <guid isPermaLink="false">org-nim-68</guid>
-      <description>Talks: 38. Website: http://www.photonet.org.uk/</description>
+      <title>University of Leeds</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2109</link>
+      <guid isPermaLink="false">org-nim-2109</guid>
+      <description>Talks: 39. Website: none</description>
+      <ll:talks>39</ll:talks>
+      <ll:website>none</ll:website>
+    </item>
+    <item>
+      <title>Twentieth Century Society</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1788</link>
+      <guid isPermaLink="false">org-nim-1788</guid>
+      <description>Talks: 38. Website: http://www.c20society.org.uk/</description>
       <ll:talks>38</ll:talks>
-      <ll:website>http://www.photonet.org.uk/</ll:website>
+      <ll:website>http://www.c20society.org.uk/</ll:website>
     </item>
     <item>
       <title>Chawton House Library</title>
@@ -635,9 +659,9 @@
       <title>British Humanist Association</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1832</link>
       <guid isPermaLink="false">org-nim-1832</guid>
-      <description>Talks: 36. Website: http://www.humanism.org.uk/</description>
+      <description>Talks: 36. Website: https://humanists.uk/</description>
       <ll:talks>36</ll:talks>
-      <ll:website>http://www.humanism.org.uk/</ll:website>
+      <ll:website>https://humanists.uk/</ll:website>
     </item>
     <item>
       <title>Fabrica</title>
@@ -656,6 +680,14 @@
       <ll:website>http://www.foundlingmuseum.org.uk/</ll:website>
     </item>
     <item>
+      <title>Royal Astronomical Society</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1512</link>
+      <guid isPermaLink="false">org-nim-1512</guid>
+      <description>Talks: 34. Website: https://ras.ac.uk/</description>
+      <ll:talks>34</ll:talks>
+      <ll:website>https://ras.ac.uk/</ll:website>
+    </item>
+    <item>
       <title>The Economist</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-520</link>
       <guid isPermaLink="false">org-nim-520</guid>
@@ -664,20 +696,20 @@
       <ll:website>none</ll:website>
     </item>
     <item>
-      <title>Twentieth Century Society</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1788</link>
-      <guid isPermaLink="false">org-nim-1788</guid>
-      <description>Talks: 33. Website: http://www.c20society.org.uk/</description>
-      <ll:talks>33</ll:talks>
-      <ll:website>http://www.c20society.org.uk/</ll:website>
-    </item>
-    <item>
       <title>Whitechapel Gallery</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-52</link>
       <guid isPermaLink="false">org-nim-52</guid>
-      <description>Talks: 33. Website: http://www.whitechapel.org/</description>
+      <description>Talks: 33. Website: https://www.whitechapelgallery.org/</description>
       <ll:talks>33</ll:talks>
-      <ll:website>http://www.whitechapel.org/</ll:website>
+      <ll:website>https://www.whitechapelgallery.org/</ll:website>
+    </item>
+    <item>
+      <title>London Natural History Society</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2655</link>
+      <guid isPermaLink="false">org-nim-2655</guid>
+      <description>Talks: 32. Website: none</description>
+      <ll:talks>32</ll:talks>
+      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Nature Live in the Attenborough Studio</title>
@@ -688,12 +720,20 @@
       <ll:website>http://www.nhm.ac.uk/nature-live</ll:website>
     </item>
     <item>
+      <title>Royal Northern College of Music</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-332</link>
+      <guid isPermaLink="false">org-nim-332</guid>
+      <description>Talks: 32. Website: http://www.rncm.ac.uk/</description>
+      <ll:talks>32</ll:talks>
+      <ll:website>http://www.rncm.ac.uk/</ll:website>
+    </item>
+    <item>
       <title>Linguistics Association of Great Britain (LAGB)</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-227</link>
       <guid isPermaLink="false">org-nim-227</guid>
-      <description>Talks: 31. Website: http://www.lagb.org/</description>
+      <description>Talks: 31. Website: https://www.lagb.org.uk/</description>
       <ll:talks>31</ll:talks>
-      <ll:website>http://www.lagb.org/</ll:website>
+      <ll:website>https://www.lagb.org.uk/</ll:website>
     </item>
     <item>
       <title>Psychology Seminar Series, Goldsmiths' College</title>
@@ -704,20 +744,20 @@
       <ll:website>http://www.goldsmiths.ac.uk/apru</ll:website>
     </item>
     <item>
-      <title>Royal Geographical Society (with IBG)</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1828</link>
-      <guid isPermaLink="false">org-nim-1828</guid>
-      <description>Talks: 31. Website: http://www.rgs.org/whatson</description>
-      <ll:talks>31</ll:talks>
-      <ll:website>http://www.rgs.org/whatson</ll:website>
-    </item>
-    <item>
       <title>The Fleming Collection</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1074</link>
       <guid isPermaLink="false">org-nim-1074</guid>
-      <description>Talks: 31. Website: http://www.flemingcollection.co.uk/</description>
+      <description>Talks: 31. Website: https://www.flemingcollection.com/</description>
       <ll:talks>31</ll:talks>
-      <ll:website>http://www.flemingcollection.co.uk/</ll:website>
+      <ll:website>https://www.flemingcollection.com/</ll:website>
+    </item>
+    <item>
+      <title>Bethlem Museum of the Mind</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2609</link>
+      <guid isPermaLink="false">org-nim-2609</guid>
+      <description>Talks: 30. Website: http://museumofthemind.org.uk/</description>
+      <ll:talks>30</ll:talks>
+      <ll:website>http://museumofthemind.org.uk/</ll:website>
     </item>
     <item>
       <title>Distinguished Lecture Series</title>
@@ -728,44 +768,12 @@
       <ll:website>http://www.dmu.ac.uk/news_events/events/listofevents.jsp</ll:website>
     </item>
     <item>
-      <title>Royal Astronomical Society</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1512</link>
-      <guid isPermaLink="false">org-nim-1512</guid>
-      <description>Talks: 30. Website: http://www.ras.org.uk/</description>
-      <ll:talks>30</ll:talks>
-      <ll:website>http://www.ras.org.uk/</ll:website>
-    </item>
-    <item>
-      <title>Royal Northern College of Music</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-332</link>
-      <guid isPermaLink="false">org-nim-332</guid>
-      <description>Talks: 30. Website: http://www.rncm.ac.uk/</description>
-      <ll:talks>30</ll:talks>
-      <ll:website>http://www.rncm.ac.uk/</ll:website>
-    </item>
-    <item>
-      <title>Bethlem Museum of the Mind</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2609</link>
-      <guid isPermaLink="false">org-nim-2609</guid>
-      <description>Talks: 29. Website: http://museumofthemind.org.uk/</description>
-      <ll:talks>29</ll:talks>
-      <ll:website>http://museumofthemind.org.uk/</ll:website>
-    </item>
-    <item>
       <title>inner space Brahma Kumaris</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2767</link>
       <guid isPermaLink="false">org-nim-2767</guid>
       <description>Talks: 29. Website: http://www.bkwsu.org/uk/manchester</description>
       <ll:talks>29</ll:talks>
       <ll:website>http://www.bkwsu.org/uk/manchester</ll:website>
-    </item>
-    <item>
-      <title>London Natural History Society</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2655</link>
-      <guid isPermaLink="false">org-nim-2655</guid>
-      <description>Talks: 29. Website: none</description>
-      <ll:talks>29</ll:talks>
-      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Professorial Lecture Series</title>
@@ -792,12 +800,28 @@
       <ll:website>http://www.mdx.ac.uk/www/crmep/events/</ll:website>
     </item>
     <item>
+      <title>Events Office, Queen Mary University of London</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3213</link>
+      <guid isPermaLink="false">org-nim-3213</guid>
+      <description>Talks: 28. Website: http://qmul.ac.uk/events</description>
+      <ll:talks>28</ll:talks>
+      <ll:website>http://qmul.ac.uk/events</ll:website>
+    </item>
+    <item>
       <title>Louise T Blouin Institute</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1185</link>
       <guid isPermaLink="false">org-nim-1185</guid>
       <description>Talks: 28. Website: http://www.ltbfoundation.org/</description>
       <ll:talks>28</ll:talks>
       <ll:website>http://www.ltbfoundation.org/</ll:website>
+    </item>
+    <item>
+      <title>Plymouth City Museum &amp; Art Gallery</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-605</link>
+      <guid isPermaLink="false">org-nim-605</guid>
+      <description>Talks: 28. Website: none</description>
+      <ll:talks>28</ll:talks>
+      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Royal Geographical Society</title>
@@ -824,28 +848,12 @@
       <ll:website>http://www.dundee.ac.uk/</ll:website>
     </item>
     <item>
-      <title>University of Leeds</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2109</link>
-      <guid isPermaLink="false">org-nim-2109</guid>
-      <description>Talks: 28. Website: none</description>
-      <ll:talks>28</ll:talks>
-      <ll:website>none</ll:website>
-    </item>
-    <item>
-      <title>Events Office, Queen Mary University of London</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3213</link>
-      <guid isPermaLink="false">org-nim-3213</guid>
-      <description>Talks: 27. Website: http://qmul.ac.uk/events</description>
+      <title>Serpentine Galleries</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-166</link>
+      <guid isPermaLink="false">org-nim-166</guid>
+      <description>Talks: 27. Website: http://www.serpentinegalleries.org/</description>
       <ll:talks>27</ll:talks>
-      <ll:website>http://qmul.ac.uk/events</ll:website>
-    </item>
-    <item>
-      <title>Plymouth City Museum &amp; Art Gallery</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-605</link>
-      <guid isPermaLink="false">org-nim-605</guid>
-      <description>Talks: 27. Website: none</description>
-      <ll:talks>27</ll:talks>
-      <ll:website>none</ll:website>
+      <ll:website>http://www.serpentinegalleries.org/</ll:website>
     </item>
     <item>
       <title>Westminster Abbey</title>
@@ -859,33 +867,33 @@
       <title>Central London Humanist Group</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1844</link>
       <guid isPermaLink="false">org-nim-1844</guid>
-      <description>Talks: 26. Website: http://www.centrallondonhumanists.org/</description>
+      <description>Talks: 26. Website: https://www.meetup.com/central-london-humanists/</description>
       <ll:talks>26</ll:talks>
-      <ll:website>http://www.centrallondonhumanists.org/</ll:website>
+      <ll:website>https://www.meetup.com/central-london-humanists/</ll:website>
     </item>
     <item>
       <title>Enterprise Centre</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-557</link>
       <guid isPermaLink="false">org-nim-557</guid>
-      <description>Talks: 26. Website: http://www.own-it.org/</description>
+      <description>Talks: 26. Website: none</description>
       <ll:talks>26</ll:talks>
-      <ll:website>http://www.own-it.org/</ll:website>
+      <ll:website>none</ll:website>
     </item>
     <item>
-      <title>Serpentine Galleries</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-166</link>
-      <guid isPermaLink="false">org-nim-166</guid>
-      <description>Talks: 26. Website: http://www.serpentinegalleries.org/</description>
+      <title>Royal College of Physicians</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2684</link>
+      <guid isPermaLink="false">org-nim-2684</guid>
+      <description>Talks: 26. Website: https://www.rcp.ac.uk/</description>
       <ll:talks>26</ll:talks>
-      <ll:website>http://www.serpentinegalleries.org/</ll:website>
+      <ll:website>https://www.rcp.ac.uk/</ll:website>
     </item>
     <item>
       <title>Forum for European Philosophy</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-709</link>
       <guid isPermaLink="false">org-nim-709</guid>
-      <description>Talks: 25. Website: http://www.philosophy-forum.org/</description>
+      <description>Talks: 25. Website: https://blogs.lse.ac.uk/theforum/</description>
       <ll:talks>25</ll:talks>
-      <ll:website>http://www.philosophy-forum.org/</ll:website>
+      <ll:website>https://blogs.lse.ac.uk/theforum/</ll:website>
     </item>
     <item>
       <title>Queen Mary, University of London</title>
@@ -894,14 +902,6 @@
       <description>Talks: 25. Website: none</description>
       <ll:talks>25</ll:talks>
       <ll:website>none</ll:website>
-    </item>
-    <item>
-      <title>Royal College of Physicians</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2684</link>
-      <guid isPermaLink="false">org-nim-2684</guid>
-      <description>Talks: 25. Website: http://www.rcplondon.ac.uk/</description>
-      <ll:talks>25</ll:talks>
-      <ll:website>http://www.rcplondon.ac.uk/</ll:website>
     </item>
     <item>
       <title>University Gallery and Baring Wing</title>
@@ -1947,9 +1947,9 @@
       <title>Historic Royal Palaces</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3274</link>
       <guid isPermaLink="false">org-nim-3274</guid>
-      <description>Talks: 9. Website: http://www.hrp.org.uk/kensington-palace/</description>
+      <description>Talks: 9. Website: https://www.hrp.org.uk/kensington-palace/</description>
       <ll:talks>9</ll:talks>
-      <ll:website>http://www.hrp.org.uk/kensington-palace/</ll:website>
+      <ll:website>https://www.hrp.org.uk/kensington-palace/</ll:website>
     </item>
     <item>
       <title>Intelligence Squared</title>
@@ -2075,9 +2075,9 @@
       <title>Institute of Contemporary Arts</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-442</link>
       <guid isPermaLink="false">org-nim-442</guid>
-      <description>Talks: 8. Website: http://www.ica.org.uk/</description>
+      <description>Talks: 8. Website: https://www.ica.art/</description>
       <ll:talks>8</ll:talks>
-      <ll:website>http://www.ica.org.uk/</ll:website>
+      <ll:website>https://www.ica.art/</ll:website>
     </item>
     <item>
       <title>Jamyang Buddhist Centre</title>
@@ -3731,9 +3731,9 @@
       <title>Leeds City Council</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-455</link>
       <guid isPermaLink="false">org-nim-455</guid>
-      <description>Talks: 3. Website: http://www.leeds.gov.uk/</description>
+      <description>Talks: 3. Website: https://www.leeds.gov.uk/</description>
       <ll:talks>3</ll:talks>
-      <ll:website>http://www.leeds.gov.uk/</ll:website>
+      <ll:website>https://www.leeds.gov.uk/</ll:website>
     </item>
     <item>
       <title>London Art Salon</title>
@@ -4011,9 +4011,9 @@
       <title>University of Winchester</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-900</link>
       <guid isPermaLink="false">org-nim-900</guid>
-      <description>Talks: 3. Website: http://www.winchester.ac.uk/</description>
+      <description>Talks: 3. Website: https://www.winchester.ac.uk/</description>
       <ll:talks>3</ll:talks>
-      <ll:website>http://www.winchester.ac.uk/</ll:website>
+      <ll:website>https://www.winchester.ac.uk/</ll:website>
     </item>
     <item>
       <title>Voluntary Action History Society</title>
