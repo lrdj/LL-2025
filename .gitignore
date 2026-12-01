@@ -13,3 +13,6 @@ _redacted/
 
 # Design working files for the new version; large, kept out of the repo
 _new-skin/
+
+# Original MySQL database archive; kept out of the repo
+_mysql-archive/
