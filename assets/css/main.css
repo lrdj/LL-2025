@@ -765,3 +765,43 @@ a:hover {
   margin: 0.5em 0;
   border-radius: 4px;
 }
+
+/* Search results: when and where, and the list of dates for a talk given more than once */
+.search-result-count {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.search-result-when {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.search-result-occasions {
+  list-style: none;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.search-result-occasions li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-result-occasions li:last-child {
+  border-bottom: 0;
+}
+
+.search-result-occasions a {
+  text-decoration: underline;
+}
+
+.search-result-more summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+  color: var(--color-text);
+  text-decoration: underline;
+}

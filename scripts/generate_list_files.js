@@ -5,7 +5,7 @@
  *
  * - lectures_list.json   every lecture, with only what the browse and search
  *                        pages show or search: title, date, category, synopsis,
- *                        keywords, speakers, venue. No descriptions.
+ *                        keywords, speakers, venue and its city. No descriptions.
  * - home_lectures.json   the few lectures the home page highlights can pick
  *                        from: the three most recent for each day of the year,
  *                        the hand-picked ones in home_highlights.json, and the
@@ -61,7 +61,7 @@ function listRecord(l) {
     image_id: l.image_id,
     cancelled: l.cancelled === true,
     speakers: (l.speakers || []).map(speakerRef),
-    venue: l.venue ? compact({ uid: l.venue.uid, name: l.venue.name }) : null,
+    venue: l.venue ? compact({ uid: l.venue.uid, name: l.venue.name, city: l.venue.city }) : null,
   });
 }
 
