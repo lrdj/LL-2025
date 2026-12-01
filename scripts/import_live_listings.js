@@ -28,6 +28,11 @@
  * speakers (spk-liv-<number>) and new venues (org-liv-<number>) are numbered
  * the same way. A speaker is recognised by name, a venue by name and town.
  *
+ * An organiser the archive does not hold is written with "uid: null", its name
+ * and its town, at the top of the file and in each lecture. It is numbered like
+ * a new venue (org-liv-<number>) and takes its web address from "website".
+ * Such a file is named org-new-<short-name>.md.
+ *
  * It does not rebuild the combined files or the derived indexes. Run
  * `npm run live:import`, which follows this script with merge_data.js and the
  * generate scripts. To take every live listing back out, run
@@ -329,8 +334,14 @@ function main() {
     const { front } = parsed;
     const fileProblem = (text) => errors.push(`${name}: ${text}`);
 
+    // The organiser is either a record in the archive or, with "uid: null", one new to it.
+    const institutionKey = (ref) => `${ref.name} | ${ref.city || ''}`;
+    const newOrganiser = !!(front.organizer && front.organizer.uid == null && front.organizer.name);
     const organiser = front.organizer && institutions.get(front.organizer.uid);
-    if (!organiser) fileProblem(`organizer ${JSON.stringify(front.organizer && front.organizer.uid)} is not an institution in the archive`);
+    if (!organiser && !newOrganiser) fileProblem(`organizer ${JSON.stringify(front.organizer && front.organizer.uid)} is not an institution in the archive`);
+    if (newOrganiser && name.startsWith('org-nim-')) fileProblem('the file is named for an organiser in the archive but the organizer has no uid');
+    const ownKey = newOrganiser ? institutionKey(front.organizer) : null;
+    const ownWebsite = WEB.test(front.website || '') ? front.website : '';
     if (!realDate(front.retrieved)) fileProblem('"retrieved" is not a date in the form 2026-12-31');
     if (front.lecture_count !== parsed.lectures.length) fileProblem(`lecture_count says ${front.lecture_count} but the file holds ${parsed.lectures.length} lectures`);
 
@@ -346,11 +357,14 @@ function main() {
         return out;
       }
       // Recognised by name and town together, since names such as "Horse & Groom" recur.
-      const number = numberFor(ids.institutions, `${ref.name} | ${ref.city || ''}`);
-      const record = {
+      const key = institutionKey(ref);
+      const number = numberFor(ids.institutions, key);
+      const record = newInstitutions.get(uid('org', number)) || {
         uid: uid('org', number), source: SOURCE_ID, source_id: number,
         name: ref.name, url: '', city: ref.city || '', postcode: '', county: '', country: 'United Kingdom',
       };
+      // A new organiser's record carries the web address given at the top of its file.
+      if (key === ownKey && ownWebsite) record.url = ownWebsite;
       newInstitutions.set(record.uid, record);
       return { uid: record.uid, name: record.name, city: record.city, postcode: '' };
     };
@@ -375,6 +389,7 @@ function main() {
       const when = performances(facts, problem);
       const organiserRef = institutionRef(facts.organizer, 'organizer', problem);
       if (organiser && facts.organizer && facts.organizer.uid !== organiser.uid) problem('organizer differs from the organiser named at the top of the file');
+      if (newOrganiser && facts.organizer && (facts.organizer.uid != null || institutionKey(facts.organizer) !== ownKey)) problem('organizer differs from the organiser named at the top of the file (name and city must match exactly)');
       const venueRef = institutionRef(facts.venue, 'venue', problem);
 
       // The number is given even to a lecture that is held back, so that it keeps
@@ -481,7 +496,7 @@ function main() {
   if (!DRY_RUN) fs.writeFileSync(IDS_FILE, JSON.stringify(ids, null, 2) + '\n');
 
   for (const line of perFile) console.log(`${label} ${line}`);
-  console.log(`${label} ${lectureRecords.length} lectures, ${speakerRecords.length} new speakers and ${institutionRecords.length} new venues written as "${CHUNK}" files`);
+  console.log(`${label} ${lectureRecords.length} lectures, ${speakerRecords.length} new speakers and ${institutionRecords.length} new venues or organisers written as "${CHUNK}" files`);
   if (heldBack) console.log(`${label} ${heldBack} lecture(s) held back with "publish: false"`);
   if (checkCount) console.log(`${label} ${checkCount} CHECK note(s) in the source files; they are not published`);
   for (const w of warnings) console.log(`[warn] ${w}`);

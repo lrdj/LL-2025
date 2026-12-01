@@ -1,0 +1,330 @@
+---
+layout: page
+title: Tile lab
+permalink: /tile-lab/
+description: A test of one lecture tile at three sizes, with the lecture row that goes with it.
+sitemap: false
+---
+
+<!--
+  A test page, not linked from the site. It tries the tile described in
+  docs/design/cards-rows-and-the-newspaper-idea.md: a picture filling the tile,
+  a translucent grey band across the bottom, and in the band an emphasised
+  value, a rule in the supercategory's colour, a label and the title.
+
+  The styles are kept here, not in main.css, until a treatment is chosen.
+  No fonts are loaded for this test: it uses whatever the device already has.
+-->
+
+<section class="tl-intro">
+  <p>One tile at three sizes (lead, standard and mini) and the lecture row that matches it. Every lecture shown is real and keeps its own date. Use the controls to compare treatments.</p>
+</section>
+
+<form class="tl-controls" id="tl-controls">
+  <label>Pictures
+    <select name="picture">
+      <option value="colour" selected>Colour</option>
+      <option value="mono">Black and white</option>
+    </select>
+  </label>
+  <label>Headlines
+    <select name="type">
+      <option value="sans">Sans serif throughout</option>
+      <option value="lead" selected>Serif on the lead tile only</option>
+      <option value="serif">Serif on every title</option>
+    </select>
+  </label>
+  <label>Weight
+    <select name="weight">
+      <option value="regular" selected>Regular</option>
+      <option value="light">Light</option>
+    </select>
+  </label>
+  <label>Band
+    <select name="band">
+      <option value="light">Lighter</option>
+      <option value="medium" selected>Medium</option>
+      <option value="dark">Darker</option>
+    </select>
+  </label>
+  <label>Lectures
+    <select name="sample">
+      <option value="mixed" selected>Upcoming and archive</option>
+      <option value="live">Upcoming only (supercategory pictures)</option>
+      <option value="archive">Archive only (organisers' pictures)</option>
+    </select>
+  </label>
+  <label>Emphasise
+    <select name="slot">
+      <option value="date" selected>Date</option>
+      <option value="price">Price</option>
+      <option value="time">Start time</option>
+    </select>
+  </label>
+  <label>Tiles on a phone
+    <select name="phone">
+      <option value="1">One, then rows</option>
+      <option value="3" selected>Three, then rows</option>
+      <option value="6">All six</option>
+    </select>
+  </label>
+</form>
+
+<div id="tl-root" class="tl-root" data-picture="colour" data-type="lead" data-weight="regular" data-band="medium">
+  <p>Loading lectures…</p>
+  <noscript>This page needs JavaScript.</noscript>
+</div>
+
+<script>
+  window.__BASEURL__ = "{{ site.baseurl }}";
+</script>
+<script src="{{ '/assets/js/format-text.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/tile-lab.js' | relative_url }}"></script>
+
+<style>
+  /* ---------- Proportion ----------
+
+     Every size on this page comes from one scale and one unit.
+
+     Type scale: each step is the one below multiplied by 1.272, the square
+     root of the golden mean. Two steps up is therefore the golden mean (1.618).
+
+       step -1   0.786rem   labels, small print
+       step  0   1rem       text
+       step  1   1.272rem   standard tile title
+       step  2   1.618rem   emphasised value in a row
+       step  3   2.058rem   lead tile title; emphasised value on a tile
+       step  4   2.618rem
+       step  5   3.330rem   emphasised value on the lead tile
+
+     Space: multiples of one unit, 0.5rem, in the series 1, 2, 3, 5 (each the
+     sum of the two before, which tends to the golden mean).
+
+     Shape: a standard tile is 1.618 wide to 1 high. A mini is 2.618 to 1.
+     Widths are fractions of a six-column grid: the lead is four sixths, a
+     standard tile and a mini two sixths. Two standard tiles stack to the lead's
+     height, so the lead is the same golden rectangle at twice the size.
+  */
+  .tl-root {
+    --s-1: 0.786rem;
+    --s0: 1rem;
+    --s1: 1.272rem;
+    --s2: 1.618rem;
+    --s3: 2.058rem;
+    --s4: 2.618rem;
+    --s5: 3.33rem;
+
+    --u1: 0.5rem;
+    --u2: 1rem;
+    --u3: 1.5rem;
+    --u5: 2.5rem;
+
+    --tl-sans: system-ui, sans-serif;
+    --tl-serif: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
+    --tl-headline: var(--tl-sans);
+    --tl-headline-lead: var(--tl-sans);
+    --tl-weight: 400;        /* titles and small print on the dark band */
+    --tl-weight-row: 600;    /* row titles, on white */
+    --tl-band: rgba(34, 34, 34, 0.74);
+    --tl-ground: #111111;
+
+    font-family: var(--tl-sans);
+    /* The page layout sets text at 1.8, which is right for prose and far too open for tiles and rows. */
+    line-height: 1.3;
+  }
+  /* The test page uses the full width of the site's container, not the narrower column for text pages. */
+  .page-container:has(.tl-root) { max-width: var(--container-width); }
+  .tl-root[data-type="lead"] { --tl-headline-lead: var(--tl-serif); }
+  .tl-root[data-type="serif"] { --tl-headline: var(--tl-serif); --tl-headline-lead: var(--tl-serif); }
+  .tl-root[data-weight="light"] { --tl-weight: 200; }
+  /* A serif has no light weight on most devices, so it is always set at 400. */
+  .tl-root[data-type="serif"] .tl-tile-title,
+  .tl-root[data-type="lead"] .tl-tile--lead .tl-tile-title { font-weight: 400; }
+  .tl-root[data-band="light"] { --tl-band: rgba(34, 34, 34, 0.58); }
+  .tl-root[data-band="dark"] { --tl-band: rgba(24, 24, 24, 0.88); }
+  .tl-root[data-picture="mono"] .tl-tile-picture,
+  .tl-root[data-picture="mono"] .tl-row-picture { filter: grayscale(1) contrast(1.08); }
+
+  /* ---------- Page furniture ---------- */
+
+  .tl-intro { max-width: 46rem; margin-bottom: 1.5rem; }
+
+  .tl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    padding: 1rem 0;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .tl-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; color: var(--color-text-light); }
+  .tl-controls select { font: inherit; color: var(--color-text); padding: 0.35rem 0.5rem; }
+
+  .tl-section { margin-bottom: 4rem; }
+  .tl-section-title { font-size: var(--s1); font-weight: 600; margin-bottom: 0.25rem; }
+  .tl-section-note { color: var(--color-text-light); font-size: var(--s0); margin-bottom: var(--u2); max-width: 46rem; }
+
+  /* ---------- The tile ---------- */
+
+  /* Tiles sit flush against each other on a dark ground: no gaps, corners or shadows. */
+  .tl-tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--tl-ground);
+  }
+
+  .tl-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    grid-column: span 2;
+    aspect-ratio: 1.618 / 1;
+    color: #ffffff;
+    text-decoration: none;
+    background: var(--tl-ground);
+  }
+  /* The picture is clipped by its own frame, so the tile itself can grow if a title needs room. */
+  .tl-tile-frame { position: absolute; inset: 0; overflow: hidden; }
+  .tl-tile-picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* The band holds all the text and grows with it. */
+  .tl-tile-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--u2);
+    align-items: start;
+    padding: var(--u2);
+    background: var(--tl-band);
+  }
+
+  /* The emphasised slot: the value the list is sorted by. */
+  .tl-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    /* A fixed width, whatever the value, so the coloured rules line up from tile to tile. */
+    box-sizing: border-box;
+    width: 5.5rem;
+    padding-right: var(--u2);
+    text-align: center;
+    border-right: 3px solid var(--tl-cat, #ffffff);
+    line-height: 1;
+  }
+  .tl-slot-value { font-size: var(--s3); font-weight: var(--tl-weight); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tl-slot-unit { margin-top: 0.25rem; font-size: var(--s-1); font-weight: var(--tl-weight); white-space: nowrap; }
+  .tl-slot--word .tl-slot-value { font-size: var(--s0); line-height: 1.2; white-space: normal; padding: 0.4rem 0 0.2rem; }
+  /* Longer values, such as "£12.50" or "19:00", step down so they fit the fixed width. */
+  .tl-slot--long .tl-slot-value { font-size: var(--s1); padding: 0.4rem 0 0.2rem; }
+
+  .tl-tile-label { display: block; font-size: var(--s-1); font-weight: var(--tl-weight); color: #e6e6e6; margin-bottom: 0.25rem; }
+  .tl-tile-title {
+    font-family: var(--tl-headline);
+    font-weight: var(--tl-weight);
+    font-size: var(--s1);
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .tl-tile-meta {
+    display: block;
+    margin-top: var(--u1);
+    font-size: var(--s-1);
+    font-weight: var(--tl-weight);
+    color: #e6e6e6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tl-tile:hover .tl-tile-title,
+  .tl-tile:focus-visible .tl-tile-title { text-decoration: underline; text-underline-offset: 0.15em; }
+  .tl-tile:focus-visible { outline: 3px solid #ffdd00; outline-offset: -3px; }
+
+  /* Lead: four of the six columns, as tall as the two standard tiles beside it. */
+  .tl-tile--lead { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
+  .tl-tile--lead .tl-tile-band { padding: var(--u3) var(--u5) var(--u5) var(--u3); column-gap: var(--u3); }
+  .tl-tile--lead .tl-slot { width: auto; min-width: 4.5rem; padding-right: var(--u3); }
+  .tl-tile--lead .tl-slot-value { font-size: var(--s5); }
+  .tl-tile--lead .tl-slot-unit { font-size: var(--s1); }
+  .tl-tile--lead .tl-slot--word .tl-slot-value { font-size: var(--s3); white-space: nowrap; }
+  .tl-tile--lead .tl-slot--long .tl-slot-value { font-size: var(--s4); }
+  .tl-tile--lead .tl-tile-label { font-size: var(--s0); }
+  .tl-tile--lead .tl-tile-title { font-family: var(--tl-headline-lead); font-size: var(--s3); line-height: 1.2; }
+  .tl-tile--lead .tl-tile-meta { font-size: var(--s0); }
+
+  /* Mini: two columns wide, a quarter of the lead's height. */
+  .tl-tile--mini { grid-column: span 2; aspect-ratio: 2.618 / 1; }
+  .tl-tile--mini .tl-tile-band { padding: var(--u1) var(--u2); column-gap: var(--u2); }
+  .tl-tile--mini .tl-slot { width: 4.5rem; }
+  .tl-tile--mini .tl-slot-value { font-size: var(--s2); }
+  .tl-tile--mini .tl-slot--word .tl-slot-value,
+  .tl-tile--mini .tl-slot--long .tl-slot-value { font-size: var(--s0); }
+  .tl-tile--mini .tl-tile-title { font-size: var(--s0); -webkit-line-clamp: 2; }
+  .tl-tile--mini .tl-tile-meta { display: none; }
+
+  /* ---------- The lecture row ---------- */
+
+  /* The same parts as the tile, laid out as one row of a table. */
+  .tl-rows { border-top: 2px solid var(--color-text); }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 5rem 4.85rem minmax(0, 1fr) minmax(0, 14rem) 4.5rem 6.5rem;
+    column-gap: var(--u2);
+    align-items: center;
+    padding: var(--u2) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .tl-row:hover { background: var(--color-background-alt); }
+  .tl-row:hover .tl-row-title { text-decoration: underline; text-underline-offset: 0.15em; }
+  .tl-row:focus-visible { outline: 3px solid #ffdd00; outline-offset: 0; }
+
+  .tl-row .tl-slot { border-right-width: 4px; width: auto; justify-content: center; }
+  .tl-row .tl-slot-value { font-size: var(--s2); font-weight: 600; }
+  .tl-row .tl-slot--word .tl-slot-value,
+  .tl-row .tl-slot--long .tl-slot-value { font-size: var(--s0); padding: 0; }
+  .tl-row .tl-slot-unit { color: var(--color-text-light); }
+
+  .tl-row-picture { width: 4.85rem; height: 3rem; object-fit: cover; display: block; } /* 1.618 to 1 */
+  .tl-row-label { display: block; font-size: var(--s-1); color: var(--color-text-light); }
+  .tl-row-title { display: block; font-family: var(--tl-headline); font-weight: var(--tl-weight-row); font-size: var(--s0); line-height: 1.3; }
+  .tl-root[data-type="serif"] .tl-row-title { font-size: 1.125rem; font-weight: 400; }
+  .tl-row-speakers { display: block; margin-top: 0.125rem; font-size: var(--s-1); color: var(--color-text-light); }
+  .tl-row-cell { font-size: var(--s-1); color: var(--color-text-light); }
+  .tl-row-cell strong { display: block; color: var(--color-text); font-weight: 500; }
+  .tl-row-cell--figure { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Narrow screens ---------- */
+
+  /* Lectures that are tiles on a wide screen and rows on a phone are drawn both ways; one is hidden. */
+  .tl-phone-only { display: none; }
+
+  @media (max-width: 900px) {
+    /* The lead stays on top; the others stack beneath it. */
+    .tl-tile--lead { grid-column: span 6; grid-row: auto; aspect-ratio: 1.272 / 1; }
+    .tl-tile--lead .tl-tile-band { padding: var(--u3); }
+    .tl-tile--lead .tl-tile-title { font-size: var(--s2); }
+    .tl-tile--lead .tl-slot-value { font-size: var(--s4); }
+    .tl-tile, .tl-tile--mini { grid-column: span 3; }
+    .tl-row { grid-template-columns: 4.5rem minmax(0, 1fr) 6rem; }
+    .tl-row-picture, .tl-row-cell--venue, .tl-row-cell--time { display: none; }
+  }
+  @media (max-width: 600px) {
+    .tl-wide-only { display: none; }
+    .tl-row.tl-phone-only { display: grid; }
+    .tl-tile, .tl-tile--mini { grid-column: span 6; }
+    .tl-tile--lead { aspect-ratio: 1 / 1; }
+    .tl-tile--lead .tl-tile-band { padding: var(--u2); column-gap: var(--u2); }
+    .tl-tile--lead .tl-slot { width: 5.5rem; padding-right: var(--u2); }
+    .tl-tile--lead .tl-slot-value { font-size: var(--s3); }
+    .tl-tile--lead .tl-slot-unit { font-size: var(--s-1); }
+  }
+</style>

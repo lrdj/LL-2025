@@ -84,7 +84,7 @@ notes: "What was read, what was not, what was left out, and anything a person ne
 ---
 ```
 
-- `organizer.uid` is given to you. Do not invent one.
+- `organizer.uid` is given to you. Do not invent one. For an organiser you were not given a uid for, write `organizer: { uid: null, name: "Dovecot Studios", city: "Edinburgh" }`, with the town where the organiser is based, repeat it exactly in every lecture's `organizer` line, and name the file `org-new-<short-name>.md`. The site then gives the organiser a record of its own. Before doing so, say in `notes` if the organiser may already be in the archive under another name.
 - `coverage` is `full` (every upcoming lecture on the site), `partial` (a known part, with the gap described in `notes`), `minimal` (only what a homepage or similar showed) or `none`.
 - `lecture_count` must equal the number of `## ` headings in the file.
 - A file with no lectures is valid and useful. Write it, with `coverage: none` and the reason.
@@ -138,7 +138,7 @@ Field by field:
 | `ticket_cost` | A short phrase such as `Free` or `£16 / £10`. `null` when the page states no price. Fuller price detail goes under **Details**. |
 | `members_only` | `true` or `false`. |
 | `speakers` | One line each. Leave `uid: null`; matching to people already in the archive is done on our side. The name must be spelt identically in the **Speakers** list. Chairs and hosts go under **Details**, not here. |
-| `venue` | For a lecture that is online only: `{ uid: null, name: "Online" }`, with no city. If the lecture is on the organiser's own premises, repeat the organiser and put the room under **Details**. Anywhere else: `{ uid: null, name: "St John's College, Durham", city: "Durham" }`, again with the room under **Details**. |
+| `venue` | The name of the place only, with no street (`"The Tryst"`, not `"The Tryst, Church of Scotland, Church Road"`); the street goes under **Details** as `Location`. A room or building inside a larger institution is not a venue of its own: for Appleton Tower, the venue is the University of Edinburgh and the room line says `Lecture Theatre 3, Appleton Tower`. For a lecture that is online only: `{ uid: null, name: "Online" }`, with no city. If the lecture is on the organiser's own premises, repeat the organiser and put the room under **Details**. Anywhere else: `{ uid: null, name: "St John's College, Durham", city: "Durham" }`, again with the room under **Details**. |
 | `topics` | Leave as `[]`. Topics are chosen on our side from the archive's own list. |
 | `source_url` | The lecture's own page. Required, and unique in the batch. A lecture with no page of its own cannot be listed. |
 | `cancelled` | Add `cancelled: true` if the page says so. Keep the lecture in the file. |
@@ -163,7 +163,8 @@ Put double quotes round any text that contains a colon, a comma, a bracket, a br
 - **Angle brackets** (`<` or `>`) in names or prices.
 - **The organiser's own descriptive text** copied at length.
 - **Guesses presented as facts.** If the page does not say, use `null` or leave it out, and say so in `notes` or a `CHECK:` line.
-- **"Not stated" written into the listing.** Everything under **Speakers** and **Details** is published as it stands. If the page does not give a speaker's role, write the name alone (`- Arkady Ostrovsky`), not "role not stated". If it gives no room, leave the Room line out. The second batch had 3 such rooms and 7 such roles, which had to be taken out by hand.
+- **"Not stated" written into the listing.** Everything under **Speakers** and **Details** is published as it stands. If the page does not give a speaker's role, write the name alone (`- Arkady Ostrovsky`), not "role not stated". If it gives no room, leave the Room line out. The second batch had 3 such rooms and 7 such roles, the third more, and the fourth about 110 lines, all of which had to be taken out by hand. The same goes for "Not applicable", "None", "as stated on the page" and "not named". When the page gives an address but no room, write `- Location: 41 George IV Bridge`.
+- **A summary about the page instead of the lecture.** Do not write "the event page gives no abstract" or "nothing more can be said". If only the title is known, write one sentence saying what the lecture is about and stop, and put the gap in a `CHECK:` line.
 
 ## `CHECK:` lines
 

@@ -10,7 +10,7 @@ Last updated 1 December 2026, at the end of a long working session. Start here w
 | Speakers | 16,904 | 15,475 |
 | Institutions | 2,520 | 2,313 |
 
-Later on 1 December 2026 current listings were added on top of the archive in three batches: 162 lectures, 232 speakers and 10 venues. See "Current listings" below. The totals the site shows are now 15,408 lectures, 15,707 speakers and 2,323 institutions.
+Later on 1 December 2026 current listings were added on top of the archive in four batches: 269 lectures, 352 speakers and 38 venues and organisers. See "Current listings" below. The totals the site shows are now 15,515 lectures, 15,827 speakers and 2,351 institutions.
 
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
@@ -85,7 +85,7 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 
 Added on 1 December 2026, after the commit tagged `v1.0.0`, which is the state to go back to if this goes wrong.
 
-The site now holds lectures that did not come from niminim: 162 upcoming lectures from 35 organisers, gathered from the organisers' websites that day in three batches. The third batch tried 100 organisers and found lectures at 33 of them. Of the 110 organisers tried in all, 75 have nothing on the site: some run no public lectures now, some have closed, many have listings that load by script and could not be read, and for three the only lectures found are held back. Each organiser's file in `data/sources/live-listings/` says which, in its `notes`, and the scraper's own summary of the third batch is in `hand-back.md` inside `lecture-list-run3.zip` in the same folder.
+The site now holds lectures that did not come from niminim: 269 upcoming lectures from 58 organisers, gathered from the organisers' websites that day in four batches. The counts in the rest of this paragraph are for the first three batches; the fourth is described under "The fourth batch: Edinburgh, Glasgow and Pitlochry" below. The third batch tried 100 organisers and found lectures at 33 of them. Of the 110 organisers tried in all, 75 have nothing on the site: some run no public lectures now, some have closed, many have listings that load by script and could not be read, and for three the only lectures found are held back. Each organiser's file in `data/sources/live-listings/` says which, in its `notes`, and the scraper's own summary of the third batch is in `hand-back.md` inside `lecture-list-run3.zip` in the same folder.
 
 How it works:
 
@@ -98,6 +98,20 @@ How it works:
 - **Topics** are chosen from the archive's existing list and written in the source file as paths.
 - **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. Ten are, all from the third batch: five research seminars whose pages do not say the public may attend, a film where the talk is the smallest part, a film and panel run by an outside body, a lecture filed under the wrong organiser, a postponed talk, and one duplicate (the Women's Library lecture already listed under LSE). Rulings so far, all made on 1 December 2026: a documentary or film with a Q&A or panel counts as a lecture; and a game show, two slide evenings, a masterclass, a family reading and a session for small practices were each let in.
 - **On the lecture page**, a live listing shows a link to the organiser's own page, the date the details were gathered, and advice to check before travelling. Every lecture page now shows its start time.
+
+### The fourth batch: Edinburgh, Glasgow and Pitlochry
+
+Added later on 1 December 2026. The scraper tried 63 organisers in the three places and found lectures at 26 of them: 118 lectures, of which 107 are published and 11 held back. The scraper's own account of each organiser is `hand-back.md` inside `data/sources/live-listings/lecture-list-run4.zip`.
+
+- **Organisers new to the archive.** Most of these organisers were never in niminim. The import script now accepts an organiser written with `uid: null`, a name and a town, gives it a record numbered like a new venue (`org-liv-13` and so on) and takes its web address from the file's `website`. Such a file is named `org-new-<name>.md`. Sixteen organisers were added this way; a seventeenth, the Royal College of Physicians of Edinburgh, has only a held-back lecture and so has no record yet. Three that the scraper marked as new were already in the archive and were linked to their records: the National Library of Scotland (`org-nim-3453`), the University of Edinburgh (`org-nim-2683`) and the University of Glasgow (`org-nim-1873`).
+- **Venues matched to the archive:** Augustine United Church in Edinburgh (`org-nim-599`, 14 lectures) and the Gallery of Modern Art in Glasgow (`org-nim-100`). Twelve other venues are new records.
+- **A venue left unmatched on purpose.** The Renfield Centre in Glasgow (`org-liv-14`) is very likely the building the archive holds as "Renfield St. Stephen's Church" (`org-nim-600`, 260 Bath Street), since renamed. They were not joined, because a lecture would then show the old name.
+- **The Royal Scottish Geographical Society** gives each talk twice, in Glasgow and in Edinburgh, as two pages. They are two lectures here, as the archive always treated repeats. Its town is recorded as Perth, where the society is based; this came from memory, not from its file, and should be checked.
+- **Speakers linked to archive records,** on evidence beyond the name: Val McDermid, Andrew Feinstein, Anne Pia, Hollie McNish, Sonia Corrêa and Maria Alvarez. Four other name matches were different people (an astronomer and an architectural historian both called Colin Cunningham, for one).
+- **Wording taken out by hand.** The scraper again wrote "Not stated" for rooms, formats and speakers' roles (about 110 lines), and ten summaries said what the organiser's page did not say instead of describing the lecture. These were removed or reworded, and the brief now says so more firmly.
+- **Held back (11):** four work-in-progress research seminars and a publication launch at the University of Edinburgh; a clinicians' webinar; a pre-recorded online talk; a live podcast; a baker's Christmas show; a gallery late opening; and an author talk followed by workshops. The Institut français film with a Q&A was published under the earlier ruling.
+- **Not captured.** National Museums Scotland, the National Galleries of Scotland, the Royal Botanic Garden, Heriot-Watt, Strathclyde and several societies have programmes that could not be read, or list talks with no page of their own. The Royal Philosophical Society of Glasgow and Glasgow Women's Library bar Anthropic's crawlers in `robots.txt` and nothing was taken from them. Pitlochry Festival Theatre and the Royal Scottish Geographical Society were capped at 12 each.
+- **48 of the 118 lectures state no price.**
 
 Not done:
 
@@ -114,7 +128,7 @@ Not done:
 - **Changed names.** The third batch found organisers that have been renamed or closed. Their web addresses have been corrected where that could be confirmed, but no names; see "Corrected web addresses".
 - **Possible speaker matches left unlinked.** Oliver Bullough (`spk-nim-13563`) is probably the Hay Festival speaker of that name, but the page gives him no role.
 - **A possible speaker match left unlinked.** Daniella Peled (`spk-liv-50`) may be the same person as `spk-nim-10773`, but neither record gives a role to confirm it.
-- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Eighty-five `CHECK:` notes in the source files are still open.
+- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. There are 148 `CHECK:` notes in the source files still open.
 
 ## Corrected web addresses
 

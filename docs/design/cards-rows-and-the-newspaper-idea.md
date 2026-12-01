@@ -46,7 +46,7 @@ A place is reserved next to the venue for a count of people planning to meet at 
 
 ### Lecture card
 
-For a lecture that is being highlighted. It carries a picture with a gradient over it and the text on top. One design at three sizes, the size set by how many columns it spans:
+For a lecture that is being highlighted. It carries a picture that fills the tile, with a translucent grey band across the bottom holding the text (see "The reference for the tile" below). One design at three sizes, the size set by how many columns it spans:
 
 - **Lead:** the editor's pick. A one-off, and may carry extra graphic elements.
 - **Standard:** the cards at the top of a listing.
@@ -62,11 +62,29 @@ Describes a supercategory, using its abstract picture.
 
 One style of topic tag and one style of number box.
 
+## The reference for the tile
+
+The home page of the Centre de recherches sur les arts et le langage (cral.ehess.fr), screenshots of which are in `_experiments/tile-examples/`. What it does:
+
+- A photograph fills the whole tile. A translucent dark grey band sits across the bottom and all the text is in it, so any picture, light or dark, gets the same legible strip.
+- In the band: the date as a large day number over a small month, a thin vertical rule, a small label for the kind of event, then the title.
+- Tiles sit flush against each other on a dark ground: no gaps, rounded corners, shadows or borders.
+- One full-width tile leads, then tiles two across. Same tile, bigger.
+- A second form for a person: portrait on one half, a dark panel with label, name and dates on the other.
+
+What is taken from it: the band in place of a gradient; flush tiles; the date block as the emphasised slot; the supercategory's colour on the vertical rule; and the same parts in the same order for the lecture row, so row and tile read as one object at different sizes.
+
+Where care is needed: a long title must make the band grow or be cut to a few lines (theirs spills out); pale pictures can leave light text too faint, so the band is more opaque here; and dark supercategory colours (academic, business) may not show on a dark band.
+
+A test page, `/tile-lab/` (`pages/tile-lab.html` and `assets/js/tile-lab.js`), draws the tile at its three sizes and the matching row from real lectures, with controls for colour or black and white pictures, sans or serif headlines, the band's strength and the emphasised value. It is not linked from the site.
+
+Decided from the test page on 1 December 2026: the headline on the lead tile is set in the system serif, and every other title stays sans serif. Colour or black and white pictures, the band's strength and the weight are still open. The emphasised slot has a fixed width on tiles, as it already had on rows, so the coloured rules line up down the page whatever the value; longer values such as "£12.50" are set a size smaller to fit.
+
 ## Pictures and colour
 
 - The organisers' small images have been enlarged. They are rough, but work as textured backgrounds under a gradient with text over the top.
 - A lecture with no image uses its supercategory's abstract picture. Those pictures were made to be reused: as the fallback, as backgrounds, and in other ways still to be found.
-- Pictures are shown in black and white, done in CSS so no image is reprocessed. This hides the roughness and makes mismatched pictures look like one set.
+- Black and white pictures, done in CSS so no image is reprocessed, are an option being tested. The reference shows the band alone can make mismatched colour pictures look like one set.
 - Colour means supercategory, as a tint over the picture or as a rule, applied the same way on every card and row.
 
 About half the lectures have an image (8,186 of 15,408).
@@ -75,17 +93,18 @@ About half the lectures have an image (8,186 of 15,408).
 
 - **Grid:** six columns underneath, since six divides into halves and thirds. Smaller things are halves or thirds of bigger things. It collapses to one column on a phone.
 - **Proportion:** simple fractions for widths; the golden mean for the shape of cards and for the scale of type sizes.
-- **Type:** Bodoni for headlines and card titles. Its thin strokes break up at small sizes and over pictures, so rows and small print use a plain sans serif. The site uses Inter today. Bodoni Moda has an open licence and can be kept in the repository.
+- **Type:** the reference to Bodoni is to his method, not his typeface: sizes and spaces set by arithmetic, each a fixed proportion of the next. Use the fonts the device already has, with no font files loaded. The site loads Inter from Google today; whether to keep it is undecided.
+- **Scale being tested:** each type size is the one below multiplied by 1.272 (the square root of the golden mean), so two steps up is the golden mean. Spaces are multiples of one unit in the series 1, 2, 3, 5. A standard tile is 1.618 wide to 1 high and a mini 2.618 to 1.
 
 ## The master loop
 
 Every listing is one sorted list drawn two ways: the first items as cards, the rest as rows.
 
-- Items 1 to 9 are cards and items 10 onwards are rows, 25 to a page. Both numbers are set in `_config.yml` and each page may set its own number of cards, including none.
+- Items 1 to 6 are cards and items 7 onwards are rows, 25 to a page. (Six, not the nine first proposed: on the test page nine dark tiles overwhelmed the rows beneath them.) Both numbers are set in `_config.yml` and each page may set its own number of cards, including none.
 - On a phone fewer items are cards (three), so the rows are reached sooner. The loop is the same; only the switch point moves.
 - A lecture is never shown twice: the rows start after the cards.
 - Pages are numbered, with the page number in the address. Cards appear on the first page only.
-- When there are few lectures the layout shrinks: nine or more gives cards then rows; three to eight gives one lead card then rows; one or two gives rows only.
+- When there are few lectures the layout shrinks: six or more gives cards then rows; three to five gives one lead card then rows; one or two gives rows only.
 
 ### Showing the order
 
@@ -124,8 +143,8 @@ Browse today offers newest first, oldest first and title in both directions, wit
 
 From top to bottom:
 
-1. **The editor's pick**, as the lead card, with "today" and "this week" beside it, each showing two mini cards. The pick spans four of the six columns; the minis share the other two. On a phone the pick stays on top and the minis stack beneath.
-2. **Recently added:** nine lecture cards, then lecture rows.
+1. **The editor's pick**, as the lead card, with "today" and "this week" beside it, each showing one lecture as a standard card. The pick spans four of the six columns and the two cards share the other two, so the pick is the same shape as they are at twice the size. On a phone the pick stays on top and the two stack beneath. (Changed on 1 December 2026 from two mini cards each: four were too many beside the pick, which is where the editor puts forward three talks worth seeing.)
+2. **Recently added:** six lecture cards, then lecture rows.
 3. **Recommendations pages**, as a row of links, if wanted.
 4. **Supercategory cards.**
 5. Footer.
@@ -147,7 +166,7 @@ title: Things to go to after work
 standfirst: Out of the office by half five, in a seat by six.
 filter: { upcoming: true, starts_after: "17:30" }
 sort: soonest
-cards: 9
+cards: 6
 minimum: 9
 pinned: []
 ```

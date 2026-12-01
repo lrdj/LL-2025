@@ -214,6 +214,7 @@ The proposal is a small file maintained by hand, `same_as.json`, mapping each du
 
 - The first new source went onto the site on 1 December 2026: `live-listings`, code `liv`, for listings gathered from organisers' websites. A source is a way of gathering data, so every organiser and every later run belongs to it. It is registered in `data/sources.json` and its files are in `data/sources/live-listings/`. See "Current listings" in [status-and-next-steps.md](status-and-next-steps.md). Three things differ from what is written above:
   - Its lectures are numbered (`lec-liv-14`), not given identifiers built from the date as in the Gresham experiment. Three of the first 25 lectures had already changed date or title.
+  - An organiser the archive did not hold is numbered in the same series as a new venue (`org-liv-16` is Dovecot Studios), recognised by its name and town together. This was added for the fourth batch, the first to bring organisers that were never in niminim. An organiser that hosts its own lectures is therefore one record, used as both organiser and venue.
   - A lecture's number is looked up by the address of its page on the organiser's site, saved in `ids.json` in the source folder. New speakers and venues are looked up by name, which means two new speakers with the same name would share a record until one is told apart by hand.
   - The niminim files have not moved. They are still the numbered chunk files in `assets/data`, and the new source's records sit beside them as `lectures_live.json` and so on.
 

@@ -896,6 +896,14 @@
       <ll:website>https://blogs.lse.ac.uk/theforum/</ll:website>
     </item>
     <item>
+      <title>Glasgow City Council</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-35</link>
+      <guid isPermaLink="false">org-nim-35</guid>
+      <description>Talks: 25. Website: none</description>
+      <ll:talks>25</ll:talks>
+      <ll:website>none</ll:website>
+    </item>
+    <item>
       <title>Queen Mary, University of London</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-964</link>
       <guid isPermaLink="false">org-nim-964</guid>
@@ -926,14 +934,6 @@
       <description>Talks: 24. Website: http://www.royalasiaticsociety.org/</description>
       <ll:talks>24</ll:talks>
       <ll:website>http://www.royalasiaticsociety.org/</ll:website>
-    </item>
-    <item>
-      <title>Glasgow City Council</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-35</link>
-      <guid isPermaLink="false">org-nim-35</guid>
-      <description>Talks: 23. Website: none</description>
-      <ll:talks>23</ll:talks>
-      <ll:website>none</ll:website>
     </item>
     <item>
       <title>Guildhall School</title>
@@ -1624,6 +1624,14 @@
       <ll:website>http://www.philosophycafe.org.uk/</ll:website>
     </item>
     <item>
+      <title>Royal Scottish Geographical Society</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-30</link>
+      <guid isPermaLink="false">org-liv-30</guid>
+      <description>Talks: 12. Website: https://www.rsgs.org/</description>
+      <ll:talks>12</ll:talks>
+      <ll:website>https://www.rsgs.org/</ll:website>
+    </item>
+    <item>
       <title>Sia Academy</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1413</link>
       <guid isPermaLink="false">org-nim-1413</guid>
@@ -1686,6 +1694,14 @@
       <description>Talks: 11. Website: http://www.llas.ac.uk/</description>
       <ll:talks>11</ll:talks>
       <ll:website>http://www.llas.ac.uk/</ll:website>
+    </item>
+    <item>
+      <title>Dovecot Studios</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-16</link>
+      <guid isPermaLink="false">org-liv-16</guid>
+      <description>Talks: 11. Website: https://dovecotstudios.com/</description>
+      <ll:talks>11</ll:talks>
+      <ll:website>https://dovecotstudios.com/</ll:website>
     </item>
     <item>
       <title>Dr Johnson's House</title>
@@ -1840,6 +1856,14 @@
       <ll:website>http://www.moda.mdx.ac.uk/</ll:website>
     </item>
     <item>
+      <title>Pitlochry Festival Theatre</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-27</link>
+      <guid isPermaLink="false">org-liv-27</guid>
+      <description>Talks: 10. Website: https://www.pitlochryfestivaltheatre.com/</description>
+      <ll:talks>10</ll:talks>
+      <ll:website>https://www.pitlochryfestivaltheatre.com/</ll:website>
+    </item>
+    <item>
       <title>Richard III Society</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1324</link>
       <guid isPermaLink="false">org-nim-1324</guid>
@@ -1968,6 +1992,14 @@
       <ll:website>http://lrbshop.co.uk/</ll:website>
     </item>
     <item>
+      <title>National Library of Scotland</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3453</link>
+      <guid isPermaLink="false">org-nim-3453</guid>
+      <description>Talks: 9. Website: none</description>
+      <ll:talks>9</ll:talks>
+      <ll:website>none</ll:website>
+    </item>
+    <item>
       <title>PEALS</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-32</link>
       <guid isPermaLink="false">org-nim-32</guid>
@@ -2014,6 +2046,14 @@
       <description>Talks: 9. Website: http://www.jpf.org.uk/</description>
       <ll:talks>9</ll:talks>
       <ll:website>http://www.jpf.org.uk/</ll:website>
+    </item>
+    <item>
+      <title>University of Glasgow</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1873</link>
+      <guid isPermaLink="false">org-nim-1873</guid>
+      <description>Talks: 9. Website: none</description>
+      <ll:talks>9</ll:talks>
+      <ll:website>none</ll:website>
     </item>
     <item>
       <title>University of Greenwich</title>
@@ -2352,6 +2392,14 @@
       <ll:website>http://www.moda.mdx.ac.uk/</ll:website>
     </item>
     <item>
+      <title>Pints of Knowledge</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-24</link>
+      <guid isPermaLink="false">org-liv-24</guid>
+      <description>Talks: 7. Website: https://www.tickettailor.com/events/pintsofknowledge</description>
+      <ll:talks>7</ll:talks>
+      <ll:website>https://www.tickettailor.com/events/pintsofknowledge</ll:website>
+    </item>
+    <item>
       <title>ResCen</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-104</link>
       <guid isPermaLink="false">org-nim-104</guid>
@@ -2480,6 +2528,14 @@
       <ll:website>none</ll:website>
     </item>
     <item>
+      <title>Glasgow Science Centre</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-58</link>
+      <guid isPermaLink="false">org-nim-58</guid>
+      <description>Talks: 6. Website: none</description>
+      <ll:talks>6</ll:talks>
+      <ll:website>none</ll:website>
+    </item>
+    <item>
       <title>Guildford Museum</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1114</link>
       <guid isPermaLink="false">org-nim-1114</guid>
@@ -2598,6 +2654,14 @@
       <description>Talks: 5. Website: http://www.tfl.gov.uk/art</description>
       <ll:talks>5</ll:talks>
       <ll:website>http://www.tfl.gov.uk/art</ll:website>
+    </item>
+    <item>
+      <title>Astronomical Society of Edinburgh</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-15</link>
+      <guid isPermaLink="false">org-liv-15</guid>
+      <description>Talks: 5. Website: https://www.astronomyedinburgh.org/</description>
+      <ll:talks>5</ll:talks>
+      <ll:website>https://www.astronomyedinburgh.org/</ll:website>
     </item>
     <item>
       <title>At-Bristol</title>
@@ -2928,6 +2992,14 @@
       <ll:website>http://www.thelighthouse.co.uk/</ll:website>
     </item>
     <item>
+      <title>Topping &amp; Company Booksellers of Edinburgh</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-36</link>
+      <guid isPermaLink="false">org-liv-36</guid>
+      <description>Talks: 5. Website: https://www.toppingbooks.co.uk/</description>
+      <ll:talks>5</ll:talks>
+      <ll:website>https://www.toppingbooks.co.uk/</ll:website>
+    </item>
+    <item>
       <title>UCL Department of Phonetics and Linguistics</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-204</link>
       <guid isPermaLink="false">org-nim-204</guid>
@@ -3048,6 +3120,14 @@
       <ll:website>none</ll:website>
     </item>
     <item>
+      <title>Historical Association, Glasgow &amp; West of Scotland Branch</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-19</link>
+      <guid isPermaLink="false">org-liv-19</guid>
+      <description>Talks: 4. Website: https://www.history.org.uk/</description>
+      <ll:talks>4</ll:talks>
+      <ll:website>https://www.history.org.uk/</ll:website>
+    </item>
+    <item>
       <title>ideas-matter-sphere</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2629</link>
       <guid isPermaLink="false">org-nim-2629</guid>
@@ -3062,6 +3142,14 @@
       <description>Talks: 4. Website: http://www.innerspace.org.uk/</description>
       <ll:talks>4</ll:talks>
       <ll:website>http://www.innerspace.org.uk/</ll:website>
+    </item>
+    <item>
+      <title>Institut français d'Écosse</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-21</link>
+      <guid isPermaLink="false">org-liv-21</guid>
+      <description>Talks: 4. Website: https://www.ifecosse.org.uk/</description>
+      <ll:talks>4</ll:talks>
+      <ll:website>https://www.ifecosse.org.uk/</ll:website>
     </item>
     <item>
       <title>Institution of Engineering and Technology</title>
@@ -3120,6 +3208,14 @@
       <ll:website>http://www.newphilsoc.org.uk/</ll:website>
     </item>
     <item>
+      <title>Old Edinburgh Club</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-23</link>
+      <guid isPermaLink="false">org-liv-23</guid>
+      <description>Talks: 4. Website: https://oldedinburghclub.org.uk/</description>
+      <ll:talks>4</ll:talks>
+      <ll:website>https://oldedinburghclub.org.uk/</ll:website>
+    </item>
+    <item>
       <title>Openhand Openspace</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-258</link>
       <guid isPermaLink="false">org-nim-258</guid>
@@ -3174,6 +3270,14 @@
       <description>Talks: 4. Website: http://www.rochdaleonline.co.uk/Faith/Unitarian/default.asp</description>
       <ll:talks>4</ll:talks>
       <ll:website>http://www.rochdaleonline.co.uk/Faith/Unitarian/default.asp</ll:website>
+    </item>
+    <item>
+      <title>Royal Scottish Society of Arts</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-32</link>
+      <guid isPermaLink="false">org-liv-32</guid>
+      <description>Talks: 4. Website: https://www.rssa.org.uk/</description>
+      <ll:talks>4</ll:talks>
+      <ll:website>https://www.rssa.org.uk/</ll:website>
     </item>
     <item>
       <title>Saïd Business School, Marketing and Communications</title>
@@ -3344,6 +3448,14 @@
       <ll:website>http://www.rcr.ac.uk/content.aspx?PageID=1947</ll:website>
     </item>
     <item>
+      <title>The Royal Society of Edinburgh</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-373</link>
+      <guid isPermaLink="false">org-nim-373</guid>
+      <description>Talks: 4. Website: http://www.royalsoced.org.uk/</description>
+      <ll:talks>4</ll:talks>
+      <ll:website>http://www.royalsoced.org.uk/</ll:website>
+    </item>
+    <item>
       <title>The Sia Academy For Ancient Egyptian Studies</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1076</link>
       <guid isPermaLink="false">org-nim-1076</guid>
@@ -3438,6 +3550,14 @@
       <description>Talks: 3. Website: http://www.goldsmiths.ac.uk/apru</description>
       <ll:talks>3</ll:talks>
       <ll:website>http://www.goldsmiths.ac.uk/apru</ll:website>
+    </item>
+    <item>
+      <title>Architectural Heritage Society of Scotland, Strathclyde Group</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-13</link>
+      <guid isPermaLink="false">org-liv-13</guid>
+      <description>Talks: 3. Website: https://www.ahss.org.uk/</description>
+      <ll:talks>3</ll:talks>
+      <ll:website>https://www.ahss.org.uk/</ll:website>
     </item>
     <item>
       <title>Art Monthly</title>
@@ -3656,14 +3776,6 @@
       <ll:website>http://galleryelenashchukina.com/</ll:website>
     </item>
     <item>
-      <title>Glasgow Science Centre</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-58</link>
-      <guid isPermaLink="false">org-nim-58</guid>
-      <description>Talks: 3. Website: none</description>
-      <ll:talks>3</ll:talks>
-      <ll:website>none</ll:website>
-    </item>
-    <item>
       <title>Heritage Crafts Association</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2420</link>
       <guid isPermaLink="false">org-nim-2420</guid>
@@ -3734,6 +3846,14 @@
       <description>Talks: 3. Website: https://www.leeds.gov.uk/</description>
       <ll:talks>3</ll:talks>
       <ll:website>https://www.leeds.gov.uk/</ll:website>
+    </item>
+    <item>
+      <title>Lighthouse Bookshop</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-22</link>
+      <guid isPermaLink="false">org-liv-22</guid>
+      <description>Talks: 3. Website: https://www.lighthousebookshop.com/</description>
+      <ll:talks>3</ll:talks>
+      <ll:website>https://www.lighthousebookshop.com/</ll:website>
     </item>
     <item>
       <title>London Art Salon</title>
@@ -3880,6 +4000,14 @@
       <ll:website>http://www.royalcourttheatre.com/</ll:website>
     </item>
     <item>
+      <title>Society of Antiquaries of Scotland</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-35</link>
+      <guid isPermaLink="false">org-liv-35</guid>
+      <description>Talks: 3. Website: https://www.socantscot.org/</description>
+      <ll:talks>3</ll:talks>
+      <ll:website>https://www.socantscot.org/</ll:website>
+    </item>
+    <item>
       <title>SoundCamp</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-3352</link>
       <guid isPermaLink="false">org-nim-3352</guid>
@@ -3934,14 +4062,6 @@
       <description>Talks: 3. Website: http://www.londonconsortium.org/</description>
       <ll:talks>3</ll:talks>
       <ll:website>http://www.londonconsortium.org/</ll:website>
-    </item>
-    <item>
-      <title>The Royal Society of Edinburgh</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-373</link>
-      <guid isPermaLink="false">org-nim-373</guid>
-      <description>Talks: 3. Website: http://www.royalsoced.org.uk/</description>
-      <ll:talks>3</ll:talks>
-      <ll:website>http://www.royalsoced.org.uk/</ll:website>
     </item>
     <item>
       <title>The Royal Society of Literature</title>
@@ -4488,6 +4608,14 @@
       <ll:website>http://www.gwtrainingandconsultancy.com/</ll:website>
     </item>
     <item>
+      <title>Geological Society of Glasgow</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-17</link>
+      <guid isPermaLink="false">org-liv-17</guid>
+      <description>Talks: 2. Website: https://geologyglasgow.org.uk/</description>
+      <ll:talks>2</ll:talks>
+      <ll:website>https://geologyglasgow.org.uk/</ll:website>
+    </item>
+    <item>
       <title>Giving What We Can: London</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2641</link>
       <guid isPermaLink="false">org-nim-2641</guid>
@@ -4558,6 +4686,14 @@
       <description>Talks: 2. Website: none</description>
       <ll:talks>2</ll:talks>
       <ll:website>none</ll:website>
+    </item>
+    <item>
+      <title>Humanist Society of Scotland</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-180</link>
+      <guid isPermaLink="false">org-nim-180</guid>
+      <description>Talks: 2. Website: http://www.humanism-scotland.org.uk/</description>
+      <ll:talks>2</ll:talks>
+      <ll:website>http://www.humanism-scotland.org.uk/</ll:website>
     </item>
     <item>
       <title>Information Systems Research Forum, LSE</title>
@@ -4944,6 +5080,14 @@
       <ll:website>none</ll:website>
     </item>
     <item>
+      <title>Royal Observatory Edinburgh</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-29</link>
+      <guid isPermaLink="false">org-liv-29</guid>
+      <description>Talks: 2. Website: https://visit.roe.ac.uk/</description>
+      <ll:talks>2</ll:talks>
+      <ll:website>https://visit.roe.ac.uk/</ll:website>
+    </item>
+    <item>
       <title>Royal Observatory, Greenwich</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2275</link>
       <guid isPermaLink="false">org-nim-2275</guid>
@@ -5206,6 +5350,14 @@
       <description>Talks: 2. Website: http://www.admin.cam.ac.uk/univ/disability</description>
       <ll:talks>2</ll:talks>
       <ll:website>http://www.admin.cam.ac.uk/univ/disability</ll:website>
+    </item>
+    <item>
+      <title>University of Edinburgh</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-2683</link>
+      <guid isPermaLink="false">org-nim-2683</guid>
+      <description>Talks: 2. Website: http://www.edinburghfirst.co.uk/venues/john-mcintyre-conference-centre</description>
+      <ll:talks>2</ll:talks>
+      <ll:website>http://www.edinburghfirst.co.uk/venues/john-mcintyre-conference-centre</ll:website>
     </item>
     <item>
       <title>University of Wales, Bangor</title>
@@ -6456,14 +6608,6 @@
       <ll:website>none</ll:website>
     </item>
     <item>
-      <title>Humanist Society of Scotland</title>
-      <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-180</link>
-      <guid isPermaLink="false">org-nim-180</guid>
-      <description>Talks: 1. Website: http://www.humanism-scotland.org.uk/</description>
-      <ll:talks>1</ll:talks>
-      <ll:website>http://www.humanism-scotland.org.uk/</ll:website>
-    </item>
-    <item>
       <title>Iain Forsyth and Jane Pollard</title>
       <link>https://lrdj.github.io/LL-2025/institution/?id=org-nim-1965</link>
       <guid isPermaLink="false">org-nim-1965</guid>
@@ -7662,6 +7806,14 @@
       <description>Talks: 1. Website: http://www.sgr.org.uk/</description>
       <ll:talks>1</ll:talks>
       <ll:website>http://www.sgr.org.uk/</ll:website>
+    </item>
+    <item>
+      <title>Scottish Wildlife Trust Pitlochry and Highland Perthshire Group</title>
+      <link>https://lrdj.github.io/LL-2025/institution/?id=org-liv-33</link>
+      <guid isPermaLink="false">org-liv-33</guid>
+      <description>Talks: 1. Website: https://scottishwildlifetrust.org.uk/</description>
+      <ll:talks>1</ll:talks>
+      <ll:website>https://scottishwildlifetrust.org.uk/</ll:website>
     </item>
     <item>
       <title>Screen On The Green</title>
