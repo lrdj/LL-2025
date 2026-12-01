@@ -104,12 +104,45 @@ None of these is personal data when taken in aggregate.
 | What | Where | Possible use |
 |---|---|---|
 | Image descriptions, for 2,177 of 2,403 images | `image` | Alt text for lecture images |
-| A map from county to region | `region`, `regionmap` | Browsing by region; it covers nearly all institutions |
+| A map from county to region | `region`, `regionmap` | Browsing by region, with care: see "A closer look at the leftovers" below |
 | Lecture "picks" (2,241) and counts of subscriptions to topics, speakers and institutions | `subscribe` | A measure of popularity |
-| Thirty editorial pieces, including editor's letters and the original terms | `content` | The reference texts in `docs/content` |
+| Thirty rows of site copy, about nine of them real prose | `content` | History pages; see "A closer look at the leftovers" below |
 | Full postcodes and addresses | `institution` | Matching duplicates offline. The published data shortens the postcode of anything not clearly public premises: 1,074 of the institutions. Only 187 never had a full postcode. |
 
 Not to be brought back: user accounts, organisers' roles, comments, and anything that says which person subscribed to what.
+
+## A closer look at the leftovers
+
+Looked at on 1 December 2026, so the dump need not be read again for these. Nothing was built from them.
+
+### Site copy (`content`)
+
+- Most of the 30 rows are template slots, not writing: six placeholders called "Box B1" to "Box B6", the advertising and donation code, and two survey replies.
+- **There is no back catalogue of editor's letters.** There are three rows, one for each version of the site (the Guardian, Amex and the main site). Each was overwritten in place, so only the last text survives. The main site's is from February 2013 and is one line linking to a talk by Steven Pinker.
+- The real prose is: About this site; Your first time at the Lecture List; Do you organise talks?; We need your help (2005, after the NESTA grant ended); Contacting the Lecture List (2009); Terms and conditions; Privacy policy; Using Textile formatting; and System news, a launch diary from March and April 2004.
+- The `added` column changes whenever a row is edited, so it gives the date of the last edit, not of first publication.
+- Several pieces contain email addresses, and one has a named auction winner in a commented-out line. These must come out before anything is published.
+- The dump's other blog databases (`chris`, `movabletypeopensource`) are personal blogs with no Lecture List content.
+
+Idea not yet acted on: publish the prose as pages marked as historical, the terms and privacy policy especially, and keep Jekyll posts for new news.
+
+### Regions and counties
+
+- There are 15 regions and 128 counties. The map is not a clean division: 32 counties are in more than one region (Essex is in four: Anglia, Eastern, Southern and South East). It looks built for email alerts, where overlap was wanted.
+- No region is given for Fife, Stirlingshire, Inverness-shire, Brecknockshire, Carnarvonshire, Merioneth, Sligo or plain "Sussex".
+- County is already in the published data for 2,313 of 2,323 institutions; 41 say "Other county, or outside UK/Eire".
+- About 77% of lectures are at London venues (11,789 of 15,408), so any regional view needs London split further. By postcode area: WC 4,361, SW 2,116, W 1,923, EC 906, SE 825, NW 812, N 568, E 298.
+
+Idea parked on 1 December 2026: a schematic view of place in the manner of Harry Beck's Underground map, where the country is a simple grid of boxes ("Scotland", "North", "London") and the boundaries are whatever suits the lectures, not real geography. Worth trying one day; not now.
+
+### Postcodes
+
+The published data has a full postcode for 1,103 institutions, the district only for 1,026, none for 162 and a malformed one for 32, covering 486 districts. The district is enough for browsing by area, so nothing shortened needs restoring.
+
+### Images and subscriptions
+
+- 2,177 of 2,403 images have a description, but many are file labels such as "RHUL logo". They are only sometimes better alt text than the lecture's title.
+- `subscribe` has 7,256 rows: 3,375 to topics, 2,241 lecture picks, 631 other lecture rows, 566 to institutions and 443 to speakers.
 
 ## Corrections to earlier documents
 

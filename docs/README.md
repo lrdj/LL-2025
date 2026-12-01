@@ -29,6 +29,7 @@ Text from the original Lecture List service, kept for reference.
 | [about.md](content/about.md) | The original "about this site" page |
 | [contact.md](content/contact.md) | The original contact page, with personal contact details removed |
 | [closure.md](content/closure.md) | The announcement that the service was closing |
+| [original-site-copy.txt](content/original-site-copy.txt) | All 30 rows of site copy from the original database in one text file, with contact details removed. For reference; not built into the site |
 
 ## Design
 

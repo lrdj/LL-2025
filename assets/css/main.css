@@ -49,7 +49,7 @@
   --spacing-xxl: 4rem;
   
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1280px;
   --border-radius: 8px;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
@@ -146,11 +146,11 @@ a:hover {
 /* The lectern from the original logo, set between "Lecture" and "List".
    It takes the colour of the title text and stands a little below the baseline. */
 .site-title-lectern {
-  height: 1.55em;
+  height: 1.35em;
   width: auto;
   fill: currentColor;
   flex-shrink: 0;
-  transform: translateY(0.28em);
+  transform: translateY(0.24em);
 }
 
 .site-tagline {

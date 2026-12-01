@@ -1,0 +1,870 @@
+SITE COPY FROM THE ORIGINAL LECTURE LIST DATABASE
+==============================================================================
+
+For reference only. This file is not built into the website (the docs folder
+is excluded in _config.yml).
+
+Made on 1 December 2026 from the "content" table of the July 2020 database
+dump: all 30 rows. The text is as stored, in Textile markup with some HTML.
+
+Changed on the way out:
+- email addresses are replaced with "[email address removed]"
+- a commented-out line naming an auction winner is left out
+- the encrypted PayPal button code and two advertising and analytics account
+  numbers are left out
+
+"Last edited" is the date the row was last changed, not when the piece was
+first published. The three editor's letters were overwritten in place, so
+each holds only its final text.
+
+Part 1 holds the pieces that are real writing. Part 2 holds the template
+slots, code and placeholders, for completeness.
+
+
+PART 1: WRITING
+
+==============================================================================
+About this site
+==============================================================================
+Number 6 | Information | shown to: All Users | last edited 2004-04-01
+
+--- Summary ---
+Who we are and what we do
+
+--- Body ---
+Until now it has been surprisingly difficult to keep up to date with the huge number of challenging and stimulating discussions and debates that take place in this part of the world every day. _The Lecture List_ is designed to make it much easier to keep track of all of this activity.
+
+_The Lecture List_ provides a moderated listing service for lectures around the UK, and enables registered users to keep up to date with talks by their favourite speakers, on their favourite subjects, in their favourite venues, and in their geographical area.
+
+Organisers pass on information using online forms, which is then made available for the public to search through.
+
+Members of the public can browse the site or <a href="/register">register </a> for a superior, customised service which makes it easier to pick out the talks that best match their interests. Registered users also receive regular emails keeping them informed abut relevant talks in their area.
+
+Developed and managed by the educator and writer Billy Clark and the designer and internet consultant Dug Falby, _The Lecture List_ will draw attention to the vast range of talks taking place in the country, and make it easier for the public not to miss the talks that most interest them.
+
+==============================================================================
+Your first time at the Lecture List
+==============================================================================
+Number 12 | Introductory Text | shown to: All Users | last edited 2004-09-26
+
+--- Summary ---
+h2. First time here?
+
+Find out "more":/content/article/12 about how The Lecture List works.
+
+--- Body ---
+_The Lecture List_ is a searchable list of public talks taking place in the UK. The list is searchable by speaker, topic, date, institution and region. You can also browse under each of these headings.
+
+<img src="/assets/images/20.jpg" width="192" height="96" align="right" style="border:1px solid #600;margin:1em 0 1em 1em;" />
+
+If you're in a hurry to get started, you can jump straight to the "List all lectures" dropdown list in the top menubar _(picture)_
+
+This will return an unfiltered list of all talks posted in that category with the talks that will occur soonest at the top of the list. You'll want to filter the results once you're familiar with the site. To do that, you'll need to <a href="/register">register</a>
+
+<img src="/assets/images/19.jpg" width="192" height="96" align="left" style="border:1px solid #600;margin:1em 1em 1em 0;" />
+
+For an even better service, register for a customised version of the site, reflecting your interests _(picture)_  and your geographical area.
+
+As a registered user, you will receive regular emails letting you know about the latest talks that will interest you.
+
+Registered users can also comment on speakers, talks and venues, and take part in online discussions.
+
+_The Lecture List_ will make it easier to make sure you don't miss out on talks you really want to hear.
+
+==============================================================================
+Do you organise talks?
+==============================================================================
+Number 14 | Introductory Text | shown to: All Users | last edited 2004-04-27
+
+--- Summary ---
+h2. Do you organise talks?
+
+<a href="/register_org">Register</a> to tell us about them. The Lecture List is a great place to be listed, but it's also an easy place to upload your information to. It's very simple and costs nothing. <a href="/content/article/14">Find out more</a>
+
+--- Body ---
+It's very simple, costs nothing, and once your free account is set up you'll have total control over publishing your talks.
+
+The site is searchable by date, speaker, region, organising institution and topic. Users can also sign up to receive regular email messages about events in particular parts of the country, on particular topics or by particular speakers. The selection of the events for each user's email message is based on an online form completed by users.
+
+Any talk which is open to the public can appear on The Lecture List, from large events in major institutions through to small scale events in local community venues.
+
+To tell us about your talks, you'll need to register as an organiser with us. You'll usually hear back from the moderation team inside 24 hours.
+
+To get started, use the organiser <a href="/register_org">registration form</a>
+
+Please contact <a href="mailto:[email address removed]">Billy</a> if you have any questions about signing up, or if you have any other thoughts or questions.
+
+==============================================================================
+We need your help
+==============================================================================
+Number 7 | Introductory Text | shown to: All Users | last edited 2005-11-03
+
+--- Summary ---
+h2. <a href="/content/article/7">Help!</a>
+
+Find out what you can do to <a href="/content/article/7">keep The Lecture List online</a>
+
+--- Body ---
+The Lecture List was successfully launched with the help of a generous grant from NESTA (The National Endowment for science, Technology and the Arts). Unfortunately, this grant has now run its term and the list is now entirely dependent on the goodwill of a dedicated team of volunteers.
+
+If you share our values—that public speaking should be promoted and supported for the benefit of all, we hope you will want to help. There are many ways you can assist the Lecture List project—here are just a few:
+
+# *Donate your time*
+We are always on the lookout for bright volunteers to help us with talk moderation. If you have more specific skills (Perl programming, CSS or XHTML implementation) "let us know":mailto:[email address removed]
+# *Syndicate the Lecture List*
+We developed the system with syndication in mind. Do you work for the _Times Literary Supplement_? Do you know someone who does? If you are involved in any kind of culture-centric online publishing, we are ready to supply a branded listings service for you to incorporate in your site. Please "contact us":mailto:[email address removed] if you want to get more details.
+# *Buy a page*
+Do you work for Glaxo? Tell your boss you guys should buy our "Science" page. "contact us":mailto:[email address removed] to find out more.
+# *Get yourself your own List*
+Our team is ready to install the Lecture List engine in your club or company. Do you want to list sporting fixtures? Gigs for small record labels? The Lecture List engine provides a self-service community building tool ideally suited to collating similarly structured information from disparate sources.
+# *Donate some money*
+In the left-hand column, under the menu is a "make a donation" Paypal donate button. Use it. All donations will go towards next year's hosting budget. Any excess will go to paying for system upgrades and maintenance.
+# *Donate art*
+The Lecture List is collecting donations of art for the purposes of auctioning them in our print room. If you want to buy a painting today, contact "Robbie Bushe":mailto:[email address removed] and ask to see the works that are on sale for the Lecture List.
+# *Buy art*
+See "works for sale":http://www.asrs94.dsl.pipex.com/2004Hastings2/index.htm all proceeds go to supporting the website.
+
+If you'd like to suggest a way to help that we haven't listed here, please do get in touch. Our primary goal is to keep this service free and online for the benefit of all.
+
+==============================================================================
+Contacting the Lecture List
+==============================================================================
+Number 40 | Main Article | shown to: All Users | last edited 2009-12-14
+
+--- Summary ---
+article summary
+
+--- Body ---
+The Lecture List is operated by two volunteers, Dug Falby and Billy Clark. Both Dug and Billy have day jobs so they spend much less time than they would like to working on The Lecture List.  Most of that time is spent on server maintenance and event listing moderation.
+
+Unfortunately, this means it sometimes takes us a little while to get back to your emails.
+
+Before you pen your request and click "send" there are a few things you need to keep in mind.
+
+# By far, most of the emails we receive are to request contact information. *We do not hold contact information*. Unfortunately, because of the quantity of this type of message, we may not be able to send you a response.
+# Feature requests. Many list users have taken the time to produce helpful, coherent and insightful reports on the performance or interface of the Lecture List system. Unfortunately, we have no development funding, 99% of our resources go into simply feeding the servers. We do appreciate these comments and we retain them just in case Bill Gates does eventually decide to support us.
+# Problems with the accuracy of information. Once again, this is something we simply haven't got the resources to do. The information on The Lecture List is uploaded by organisers and it is their responsibility to maintain it. We don't own, publish or maintain the information, we provide a tool for others to publish their events in one place.
+
+Here's some info in case you are going to send us an email:
+
+h3. Editorial help questions
+
+Contact the site editor, Billy Clark
+<a href="mailto:[email address removed]">[email address removed]</a>
+If you are an organiser with an urgent request, please call Dr Clark on +44 78 99 91 05 28
+
+h3. Production, technical help queries
+
+To report a server failure (server down or reporting a 500 or proxy error) please call Dug on +44 7515 661 655.
+
+Direct other technical or production questions to Dug Falby
+<a href="mailto:[email address removed]">[email address removed]</a>
+
+h3. Press
+
+The Lecture List receives pro bono PR support from Big Saucer Communications.
+
+Contact Nicki Symington
+<a href="mailto:[email address removed]">[email address removed]</a>
+
+h3. Corporate
+
+Contact the site editor, Billy Clark
+<a href="mailto:[email address removed]">[email address removed]</a>
+
+==============================================================================
+Terms and Conditions
+==============================================================================
+Number 10 | Information | shown to: All Users | last edited 2004-04-01
+
+--- Summary ---
+The Lecture List's terms and conditions of use.
+
+--- Body ---
+Welcome to The Lecture List. The Lecture List provides its services to you subject to the following conditions. If you visit The Lecture List, you accept these conditions. Please read them carefully. In addition, when you use any current or future service from The Lecture List (e.g., The Lecture List Video Bank) you will also be subject to the guidelines and conditions applicable to such service or business.
+
+h3. Privacy
+
+Please review our "privacy policy":/content/article/11, which also governs your visit to The Lecture List, to understand our practices.
+
+h3. Electronic Communications
+
+When you visit The Lecture List or send e-mails to us, you are communicating with us electronically. You consent to receive communications from us electronically. We will communicate with you by e-mail or by posting notices on this site. You agree that all agreements, notices, disclosures and other communications that we provide to you electronically satisfy any legal requirement that such communications be in writing.
+
+h3. Copyright
+
+All content included on this site, such as text, graphics, logos, button icons, images, audio clips, video clips, digital downloads, data compilations, and software, is the property of The Lecture List or its content suppliers and is protected by international copyright laws. The compilation of all content on this site is the exclusive property of The Lecture List and protected by international copyright laws. All software used on this site is the property of The Lecture List or its software suppliers and protected by international copyright laws.
+
+h3. Trademarks
+
+The Lecture List logo and other marks indicated on our site are trademarks of Niminim Limited or its affiliates, in the United States and other countries. The Lecture List's trademarks and trade dress may not be used in connection with any product or service that is not The Lecture List's, in any manner that is likely to cause confusion among customers, or in any manner that disparages or discredits The Lecture List. All other trademarks not owned by The Lecture List or its affiliates that appear on this site are the property of their respective owners, who may or may not be affiliated with, connected to, or sponsored by The Lecture List or its affiliates.
+
+h3. License and Site Access
+
+The Lecture List grants you a limited license to access and make personal use of this site and not to download (other than page caching) or modify it, or any portion of it, except with express written consent of The Lecture List. This site or any portion of this site may not be reproduced, duplicated, copied, sold, resold, visited, or otherwise exploited for any commercial purpose without express written consent of The Lecture List. This license does not include any resale or commercial use of this site or its contents or any derivative use of this site or its contents.
+
+h3. Robots and Screen Scraping
+
+You may not use data mining, robots, screen scraping, or similar data gathering and extraction tools on this site, except with our express written consent as noted below.
+
+h3. Framing
+
+You may not frame or use framing techniques to enclose any trademark, logo, or other proprietary information (including images, text, page layout, or form) of The Lecture List and our affiliates without express written consent.
+
+h3. Meta Tags
+
+You may not use any meta tags or any other "hidden text" utilizing The Lecture List's name or trademarks without the express written consent of The Lecture List. Any unauthorized use terminates the permission or license granted by The Lecture List.
+
+h3. Licensing The Lecture List Content; Consent to Use Robots and Crawlers
+
+If you are interested in receiving our express written permission to use The Lecture List content for your non-personal (including commercial) use, please <a href="mailto:[email address removed]?subject=Licensing%20query">contact</a> our Licensing Department.  We do allow the limited use of robots and crawlers, such as those from certain search engines, with our express written consent. If you are interested in receiving our express written permission to use robots or crawlers on our site, please contact our Licensing Department.
+
+h3. Linking to The Lecture List
+
+It's the Internet, you know what to do.
+
+h3. Your Account
+
+If you have registered with The Lecture List or subscribe to The Lecture List newsletters, you are responsible for maintaining the confidentiality of log-in information and for restricting access to your computer, and you agree to accept responsibility for all activities that occur under your account or password.
+
+h3. Reviews, Comments, Communications, and Other Content
+
+Visitors may post reviews, comments, and other content; and submit suggestions, ideas, comments, questions, or other information, so long as the content is not illegal, obscene, threatening, defamatory, invasive of privacy, infringing of intellectual property rights, or otherwise injurious to third parties or objectionable and does not consist of or contain software viruses, political campaigning, commercial solicitation, chain letters, mass mailings, or any form of "spam." You may not use a false e-mail address, impersonate any person or entity, or otherwise mislead as to the origin of your content. The Lecture List reserves the right (but not the obligation) to remove or edit such content, but does not regularly review posted content.
+
+h3. Your License to The Lecture List
+
+If you do post content or submit material, and unless we indicate otherwise, you grant The Lecture List and its affiliates a nonexclusive, royalty-free, perpetual, irrevocable, and fully sublicensable right to use, reproduce, modify, adapt, publish, translate, create derivative works from, distribute, and display such content throughout the world in any media. You grant The Lecture List and its affiliates and sublicensees the right to use the name that you submit in connection with such content, if they choose. You represent and warrant that you own or otherwise control all of the rights to the content that you post; that the content is accurate; that use of the content you supply does not violate this site's policies and will not cause injury to any person or entity; and that you will indemnify The Lecture List or its affiliates for all claims resulting from content you supply. The Lecture List has the right but not the obligation to monitor and edit or remove any activity or content. The Lecture List takes no responsibility and assumes no liability for any content posted by you or any third party. If you would like to learn more about how we handle content that you submit, please review our Privacy Notice.
+
+h3. Copyright Complaints
+
+The Lecture List and its affiliates respect the intellectual property of others. If you believe that your work has been copied in a way that constitutes copyright infringement, please follow our Notice and Procedure for Making Claims of Copyright Infringement.
+
+h3. Disclaimer of Warranties and Limitation of Liability
+
+THIS SITE IS PROVIDED BY THE LECTURE LIST ON AN "AS IS" AND "AS AVAILABLE" BASIS. THE LECTURE LIST MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF THIS SITE OR THE INFORMATION, CONTENT, OR MATERIALS INCLUDED ON THIS SITE. YOU EXPRESSLY AGREE THAT YOUR USE OF THIS SITE IS AT YOUR SOLE RISK.  THE LECTURE LIST RESERVES THE RIGHT TO WITHDRAW OR DELETE ANY INFORMATION FROM THIS SITE AT ANY TIME IN ITS DISCRETION.
+
+TO THE FULL EXTENT PERMISSIBLE BY APPLICABLE LAW, THE LECTURE LIST DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE LECTURE LIST DOES NOT WARRANT THAT THIS SITE, ITS SERVERS, OR E-MAIL SENT FROM THE LECTURE LIST ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS. THE LECTURE LIST WILL NOT BE LIABLE FOR ANY DAMAGES OF ANY KIND ARISING FROM THE USE OF THIS SITE, INCLUDING, BUT NOT LIMITED TO DIRECT, INDIRECT, INCIDENTAL, PUNITIVE, AND CONSEQUENTIAL DAMAGES.
+
+CERTAIN US STATE LAWS DO NOT ALLOW LIMITATIONS ON IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF THESE LAWS APPLY TO YOU, SOME OR ALL OF THE ABOVE DISCLAIMERS, EXCLUSIONS, OR LIMITATIONS MAY NOT APPLY TO YOU, AND YOU MIGHT HAVE ADDITIONAL RIGHTS.
+
+h3. Applicable Law
+
+(TBC)
+
+h3. Disputes
+
+Any dispute relating in any way to your visit to The Lecture List shall be submitted to neutral, confidential arbitrator in the United Kingdom, except that, to the extent you have in any manner violated or threatened to violate The Lecture List's intellectual property rights, The Lecture List may seek injunctive or other appropriate relief in any international or United States court, and you consent to exclusive jurisdiction and venue in such courts. Arbitration under this agreement shall be conducted under the rules then prevailing of the British Arbitration Association. The arbitrator's award shall be binding and may be entered as a judgment in any court of competent jurisdiction. To the fullest extent permitted by applicable law, no arbitration under this Agreement shall be joined to an arbitration involving any other party subject to this Agreement, whether through class arbitration proceedings or otherwise.
+
+h3. Site Policies, Modification, and Severability
+
+Please review our other policies. These policies also govern your visit to The Lecture List. We reserve the right to make changes to our site, policies, and these Conditions of Use at any time. If any of these conditions shall be deemed invalid, void, or for any reason unenforceable, that condition shall be deemed severable and shall not affect the validity and enforceability of any remaining condition.
+
+h3. Our Address
+
+The Lecture List,
+c/o Niminim Limited
+61 Oakfield Road
+London London N4 4LD
+UK
+"lecturelist.org":http://www.lecturelist.org/
+
+h2. General disclaimer
+
+In its ambitious mission of documenting the discussion of all human knowledge, The Lecture List contains many thousands of lectures on a vast array of topics. A relatively small fraction of these topics are frequently censored by educational, governmental, corporate, parental and other filtering schemes.
+
+* Some lectures which appear on The Lecture List discuss words or language that are considered profane, vulgar or offensive by some readers.
+* Many lectures will contain frank discussion of controversial topics. Some subjects that are discussed have criminal applications in some jurisdictions. Others contain information on dangerous or otherwise risky activities
+* It should be noted that as The Lecture List is open to contributions from the public, there may at any time be 'graffiti' present on The Lecture List.
+* There may be medical, legal or other information that is normally also the subject of professional opinions
+
+The Lecture List's current policy is to include such content, provided it breaches neither any of our existing Lecture List policies and guidelines (especially The Lecture List Neutral point of view), nor the law of The District of Columbia in the United States, where the server is hosted.
+
+The Lecture List contains references to lectures on obscure topics that would not be covered in a conventional listing service.
+
+==============================================================================
+Privacy Policy
+==============================================================================
+Number 11 | Information | shown to: All Users | last edited 2004-03-02
+
+--- Summary ---
+This is the statement about the use of visitor data by The Lecture List
+
+--- Body ---
+This Privacy Policy sets out the data processing practices carried out by lecturelist.org. If you have any requests concerning your personal information or any queries with regard to these practices please contact us at <a href="mailto:[email address removed] ?subject=Privacy%20query">[email address removed]</a>
+
+h3. Information collected
+
+We collect personal information from you through the use of online forms and every time you e-mail us your details. We also collect information automatically about your use of lecturelist.org.
+
+h3. Use of personal information
+
+We process personal information collected via lecturelist.org for the purposes of:
+
+* Planning and managing your email notifications
+* Carrying out research (e.g. scientific, social, economic and market research)
+* Maintaining information as a reference tool or general resource
+* Trading in personal information within the limits of this Privacy Policy and
+* Providing you with information about lecturelist.org and related items
+
+Please e-mail us at <a href="mailto:[email address removed] ?subject=Privacy%20query">[email address removed]</a> if you do not wish to receive this information.
+
+h3. Use of cookies
+
+A cookie is a small piece of information sent by a web server to a web browser, which enables the server to collect information from the browser. Find out more about the use of cookies on "cookiecentral":http://www.cookiecentral.com
+
+We use cookies to identify you when you access lecturelist.org and to keep track of your browsing patterns and build up a demographic profile.
+
+h3. Disclosures
+
+We will only disclose personal information to other units within our organisation, organisations engaged in similar operations, our successors in title and selected suppliers we engage to process data on our behalf.
+
+==============================================================================
+Adding your comments to The Lecture List
+==============================================================================
+Number 32 | Information | shown to: All Users | last edited 2004-04-29
+
+--- Summary ---
+This page explains the workings of the comments system
+
+--- Body ---
+Comments allow Textile formatting This page explains the workings of the comments system. Comments allow Textile formatting This page explains the workings of the comments system. Comments allow Textile formatting This page explains the workings of the comments system.
+
+<img src="/foo.gif" width="348" height="5" border="1" />
+
+Comments allow Textile formatting This page explains the workings of the comments system. Comments allow Textile formatting This page explains the workings of the comments system.
+
+h2{color:green}. This is a title
+
+h3. This is a subhead
+
+p{color:red}. This is some text of dubious character. Isn't the use of "quotes" just lazy writing -- and theft of 'intellectual property' besides? I think the time has come to see a block quote.
+
+bq[fr]. This is a block quote. I'll admit it's not the most exciting block quote ever devised.
+
+Simple list:
+
+#{color:blue} one
+# two
+# three
+
+Multi-level list:
+
+# one
+## aye
+## bee
+## see
+# two
+## x
+## y
+# three
+
+Mixed list:
+
+* Point one
+* Point two
+## Step 1
+## Step 2
+## Step 3
+* Point three
+** Sub point 1
+** Sub point 2
+
+Well, that went well. How about we insert an <a href="/" title="watch out">old-fashioned hypertext link</a>? Will the quote marks in the tags get messed up? No!
+
+"This is a link (optional title)":http://www.textism.com
+
+table{border:1px solid black}.
+|_. this|_. is|_. a|_. header|
+<{background:gray}. |\2. this is|{background:red;width:200px}. a|^<>{height:200px}. row|
+|this|<>{padding:10px}. is|^. another|(bob#bob). row|
+
+An image:
+
+!/common/textist.gif(optional alt text)!
+
+# Librarians rule
+# Yes they do
+# But you knew that
+
+Some more text of dubious character. Here is a noisome string of CAPITAL letters. Here is something we want to _emphasize_.
+That was a linebreak. And something to indicate *strength*. Of course I could use <em>my own HTML tags</em> if I <strong>felt</strong> like it.
+
+h3. Coding
+
+This <code>is some code, "isn't it"</code>. Watch those quote marks! Now for some preformatted text:
+
+==
+
+<!--
+<pre>
+<code>
+	$text = str_replace("<p>%::%</p>","",$text);
+	$text = str_replace("%::%</p>","",$text);
+	$text = str_replace("%::%","",$text);
+
+</code>
+</pre>
+-->
+
+This isn't code.
+
+So you see, my friends:
+
+* The time is now
+* The time is not later
+* The time is not yesterday
+* We must act
+
+That was the end of the demo text.
+
+==============================================================================
+Using Textile formatting
+==============================================================================
+Number 34 | Information | shown to: All Users | last edited 2004-06-25
+
+--- Summary ---
+Dean Allen's Textile works like this:
+
+--- Body ---
+p{color:blue}. First line with *bold* text.
+
+h2{color:green}. This is a title
+
+h3. This is a subhead
+
+p{color:red}. This is some text of dubious character. Isn't the use of "quotes" just lazy writing -- and theft of 'intellectual property' besides? I think the time has come to see a block quote.
+
+bq[fr]. This is a block quote. I'll admit it's not the most exciting block quote ever devised.
+
+Simple list:
+
+#{color:blue} one
+# two
+# three
+
+Multi-level list:
+
+# one
+## aye
+## bee
+## see
+# two
+## x
+## y
+# three
+
+Mixed list:
+
+* Point one
+* Point two
+## Step 1
+## Step 2
+## Step 3
+* Point three
+** Sub point 1
+** Sub point 2
+
+Well, that went well. How about we insert an <a href="/" title="watch out">old-fashioned hypertext link</a>? Will the quote marks in the tags get messed up? No!
+
+"This is a link (optional title)":http://www.textism.com
+
+table{border:1px solid black}.
+|_. this|_. is|_. a|_. header|
+<{background:gray}. |\2. this is|{background:red;width:200px}. a|^<>{height:200px}. row|
+|this|<>{padding:10px}. is|^. another|(bob#bob). row|
+
+An image:
+
+!/common/textist.gif(optional alt text)!
+
+# Librarians rule
+# Yes they do
+# But you knew that
+
+Some more text of dubious character. Here is a noisome string of CAPITAL letters. Here is something we want to _emphasize_.
+That was a linebreak. And something to indicate *strength*. Of course I could use <em>my own HTML tags</em> if I <strong>felt</strong> like it.
+
+h3. Coding
+
+This <code>is some code, "isn't it"</code>. Watch those quote marks! Now for some preformatted text:
+
+<pre>
+<code>
+	$text = str_replace("<p>%::%</p>","",$text);
+	$text = str_replace("%::%</p>","",$text);
+	$text = str_replace("%::%","",$text);
+
+</code>
+</pre>
+
+This isn't code.
+
+So you see, my friends:
+
+* The time is now
+* The time is not later
+* The time is not yesterday
+* We must act
+
+==============================================================================
+System News
+==============================================================================
+Number 1 | News | shown to: All Users | last edited 2004-09-26
+
+--- Summary ---
+The editor posts system news here. The page is a rolling progress report with new information appearing at the top of the page
+
+--- Body ---
+h3. 16 April 2004 (Hosting, DNS information)
+
+DNS is fully propagated.
+
+We are keeping the old place-holder content on http://lecturelist.org until the new server is completely built. The new server should be ready by end April, at which point both domains will point to http://www.lecturelist.org/ (this website).
+
+h3. 30 March 2004 (20:00)
+
+We have begun the process of making this site fully public by moving it to the url of our current temporary site: www.lecturelist.org url
+
+We are continuing with population of the site and registering new organisers.
+
+h3. 29 March 2004 (14:15)
+
+Billy will email all users and organisers to announce that the site will soon be made public (moved to www.lecturelist.org) and that their accounts will be made fully operational so that they can edit their own material. This will also mean that they will begin to receive emails from  the system at their real email addresses.
+
+h3. 24 March 2004 (15:00)
+
+Most of the site's functions are working smoothly now. Let us know if you run into any problems.
+
+We're uploading talks and should be making the site public (replacing the 'blog') by Wednesday 31st March.
+
+h3. 6 March 2004 (12:26)
+
+First batch of organisers is fully registered. Information on talks will be added now. Further information is being collected. Bugs are being eradicated and system tweaking is continuing.
+
+h3. 2 March 2004 (15:08)
+
+Editor is editing text on the site now. Tomorrow evening, uploading of data on forthcoming talks will begin.
+
+h3. 1 March 2004 (16:52)
+
+Technicians are amending the registration screens. This will affect moderators on the population project.
+
+==============================================================================
+Usage guide for organisers
+==============================================================================
+Number 19 | Introductory Text | shown to: Registered Users Only | last edited 2004-04-01
+
+--- Summary ---
+h2. Usage guide for organisers
+
+The editor will be posting general news and news of new facilities in the "usage guide":/content/article/19
+
+--- Body ---
+h3. 31 March 2004
+
+Thanks for joining in at the very beginning of The Lecture List.
+
+Our main aim at the moment is to gather as much information as we can about talks and to make sure we iron out any remaining problems.
+
+Please let me know if you have any comments or run into any problems.
+
+<a href="mailto:[email address removed]?subject=Organiser%20contact%20request">[email address removed]</a>
+
+==============================================================================
+Lecture List Editor's letter
+==============================================================================
+Number 36 | Main Article | shown to: All Users | last edited 2013-02-01
+
+--- Summary ---
+The Editor's letter.
+
+This article will appear at the top of the central section on the home page and is designed to tailor the content to a whitelabel and to add interest to the Editor's Pick.
+
+The text in the "Article Text" below is what appears on the site.
+
+--- Body ---
+h2. language as a window into human nature
+
+For a change, here's a link to a great <a href="http://www.youtube.com/watch?v=3-son3EJTrU">talk on language</a> by Steven Pinker
+
+==============================================================================
+Amex Editor's letter
+==============================================================================
+Number 35 | Main Article | shown to: All Users | last edited 2004-06-06
+
+--- Summary ---
+The Editor's letter.
+
+This article will appear at the top of the central section on the home page and is designed to tailor the content to a whitelabel and to add interest to the Editor's Pick.
+
+The text in the "Article Text" below is what appears on the site.
+
+--- Body ---
+h2. Welcome.
+
+Sometimes it takes a person with limitless resources to understand the beauty of something free. The Centurion Blacklist is here to help you feed your inner Renaissance man or woman and enjoy the gift of thought.
+
+==============================================================================
+The Guardian Editor's letter
+==============================================================================
+Number 37 | Main Article | shown to: All Users | last edited 2004-06-05
+
+--- Summary ---
+The Editor's letter.
+
+This article will appear at the top of the central section on the home page and is designed to tailor the content to a whitelabel and to add interest to the Editor's Pick.
+
+The text in the "Article Text" below is what appears on the site.
+
+--- Body ---
+h2. Hello Ben :-)
+
+This block of text is controlled by the editor. Billy has an edit window with which he updates the Editor's letter. Each white label site can have their own editor's letter or can be set to use the text from the main site. This block is Textile formatted.
+
+
+PART 2: TEMPLATE SLOTS, CODE AND PLACEHOLDERS
+
+==============================================================================
+Nesta sponsors
+==============================================================================
+Number 2 | Paid-for Placement | shown to: All Users | last edited 2004-09-27
+
+--- Summary ---
+Nesta's logo and message
+
+--- Body ---
+<!--
+<p style="text-align:center;">
+<img src="http://www.lecturelist.org/assets/images/57.jpg" width="60" height="49" alt="NESTA is the National Endowment for Science Technology and the Arts" /></p>
+
+<p style="text-align:center;font-size:x-small;color:#999;margin-bottom:20px;">This project is partly funded by <a target="melodynelson" href="http://www.nesta.org.uk/">NESTA</a></p>
+-->
+
+==============================================================================
+Google Adsense
+==============================================================================
+Number 4 | Information | shown to: All Users | last edited 2004-09-15
+
+--- Summary ---
+Google adsense inline javascript
+
+--- Body ---
+<!-- (Google ad code here) -->
+
+==
+
+<script type="text/javascript" language="Javascript">
+// <![CDATA[
+
+	google_ad_client = "[publisher id removed]";
+	google_ad_width = 120;
+	google_ad_height = 600;
+	google_ad_format = "120x600_as";
+	google_color_border = "ffffff";
+	google_color_bg = "ffffff";
+	google_color_link = "996699";
+	google_color_url = "996699";
+	google_color_text = "333333";
+
+// ]]>
+</script>
+
+<script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js"></script>
+
+<p style="margin-top:30px;color:#999;text-align:center;font-style:italic;font-size:x-small;">Any ad revenue is entirely reinvested into the Lecture List's operating fund</p>
+
+==============================================================================
+Editing The Lecture List
+==============================================================================
+Number 15 | Introductory Text | shown to: Editors Only | last edited 2004-03-16
+
+--- Summary ---
+h2. Editors:
+
+Information for Billy and the editing team
+
+--- Body ---
+Information for Billy and the editing team: not sure what to put here right now. Let us know if you think of something we should be telling you.
+
+==============================================================================
+Moderator updates
+==============================================================================
+Number 16 | Introductory Text | shown to: All Users | last edited 2004-04-16
+
+--- Summary ---
+h2. Moderator updates
+
+System news posted on "16 April":/content/article/1
+
+--- Body ---
+Moderator updates
+
+==============================================================================
+Organiser updates
+==============================================================================
+Number 17 | Introductory Text | shown to: All Users | last edited 2004-04-17
+
+--- Summary ---
+h2. Organiser updates
+
+System news posted on "16 Apr":/content/article/1
+
+--- Body ---
+Organiser updates
+
+==============================================================================
+Now that you've registered
+==============================================================================
+Number 18 | Introductory Text | shown to: Registered Users Only | last edited 2004-02-28
+
+--- Summary ---
+h2. Welcome
+
+Why not try out our tracking feature?
+
+--- Body ---
+Now that you've registered
+
+==============================================================================
+You've registered, now get your events listed
+==============================================================================
+Number 21 | Introductory Text | shown to: Registered Users Only | last edited 2004-04-01
+
+--- Summary ---
+h2. Do you organise talks? <a href="/register/organiser">List them</a> here...
+
+The Lecture List is a great place to be listed, but it's also an easy place to upload your information to. It's simple and free. <a href="http://lecturelist.chr15.org:8080/lecture/list/register/organiser">Go to the registration form</a>
+
+--- Body ---
+This block of copy is here to support access to the registration form link, hiding the one for non-registered users.
+
+==============================================================================
+Box B1
+==============================================================================
+Number 22 | Information | shown to: Not Displayed | last edited 2004-04-04
+
+--- Summary ---
+<!-- Billy, the template calls this summary into B1 -->
+
+--- Body ---
+<!-- UID 22 -->
+
+==============================================================================
+Box B2
+==============================================================================
+Number 23 | Information | shown to: Not Displayed | last edited 2004-04-04
+
+--- Summary ---
+<!-- Billy, the template calls this summary into B2 -->
+
+--- Body ---
+UID = 23
+
+==============================================================================
+Box B3
+==============================================================================
+Number 24 | Information | shown to: Not Displayed | last edited 2004-05-09
+
+--- Summary ---
+<!-- b3 -->
+
+--- Body ---
+UID = 24
+
+==============================================================================
+Box B4
+==============================================================================
+Number 25 | Information | shown to: Not Displayed | last edited 2004-09-15
+
+--- Summary ---
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post"><input type="hidden" name="cmd" value="_s-xclick" /><input type="submit" value="make a donation" /><input type="hidden" name="encrypted" value="[encrypted PayPal button code removed]
+" /></form>
+
+Help us create and keep for the future a reference to every public talk in the UK. Thank you.
+
+h3. Like-minded folk:
+
+"Neal Ascherson (The Guardian)":http://www.guardian.co.uk/arts/features/story/0,11710,1180477,00.html/
+"24 Hour Museum":http://www.24hourmuseum.org.uk/
+"MySociety.org":http://mysociety.org/
+"Simon Singh":http://www.simonsingh.com/
+
+<!-- teesandcees footer after this - best not edit -->
+
+<p style="margin-top:2em;"><a href="/content/article/6">About this site</a> Who we are and what we do.<br /> </p>
+
+<p align="right"><a href="/content/article/10">T&C</a><br /><a href="/content/article/11">Privacy</a></p>
+
+--- Body ---
+(empty)
+
+==============================================================================
+Box B5
+==============================================================================
+Number 26 | Information | shown to: All Users | last edited 2004-04-16
+
+--- Summary ---
+<!-- Billy, the template calls this summary into B5 -->
+
+--- Body ---
+uid = 26
+
+==============================================================================
+Box B6
+==============================================================================
+Number 27 | Information | shown to: All Users | last edited 2007-11-07
+
+--- Summary ---
+<!-- Billy, the template calls this summary into B6 -->
+
+<script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "[account id removed]";
+urchinTracker();
+</script>
+
+--- Body ---
+uid = 27
+
+==============================================================================
+Paypal donnate button
+==============================================================================
+Number 33 | Paid-for Placement | shown to: All Users | last edited 2004-09-15
+
+--- Summary ---
+code for DUG New Media at paypal (Dug's account)
+
+<form style="background:url(http://www.lecturelist.org/assets/i/skins/LL/dots_999i.gif) repeat-x;margin:1em 0 0 0;padding:1em 0 0 0;" action="https://www.paypal.com/cgi-bin/webscr" method="post"><input type="hidden" name="cmd" value="_s-xclick" /><input type="image" src="http://www.lecturelist.org/assets/images/105.jpg" name="submit" alt="paypal button" style="border:0;" /><input type="hidden" name="encrypted" value="[encrypted PayPal button code removed]
+" /></form>
+
+<p style="text-align:center;font-size:x-small;color:#999;margin-bottom:20px;">Help us create and keep for the future a reference to every public talk in the UK. Thank you.</p>
+
+--- Body ---
+(empty)
+
+==============================================================================
+Yes
+==============================================================================
+Number 38 | Information | shown to: All Users | last edited 2005-02-05
+
+--- Summary ---
+(empty)
+
+--- Body ---
+You have answered "yes", thanks for taking part.
+
+Return to "start page":http://www.lecturelist.org
+
+==============================================================================
+No
+==============================================================================
+Number 39 | Information | shown to: All Users | last edited 2005-02-05
+
+--- Summary ---
+(empty)
+
+--- Body ---
+You have answered "no", thanks for taking part.
+
+Return to "start page":http://www.lecturelist.org
