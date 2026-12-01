@@ -59,18 +59,18 @@ cp -r ~/Downloads/jekyll-site/* .
 cp ~/path/to/midjourney/images/* assets/images/supercategories/
 ```
 
-Make sure the filenames match:
-- `science.jpg`
-- `arts.jpg`
-- `politics.jpg`
-- `business.jpg`
-- `music.jpg`
-- `religion.jpg`
-- `academic.jpg`
-- `sport.jpg`
-- `society.jpg`
-- `children.jpg`
-- `leisure.jpg`
+Make sure the filenames match (the site loads `<slug>.webp`):
+- `science.webp`
+- `arts.webp`
+- `politics.webp`
+- `business.webp`
+- `music.webp`
+- `religion.webp`
+- `academic.webp`
+- `sport.webp`
+- `society.webp`
+- `children.webp`
+- `leisure.webp`
 
 ### 4. Update Configuration (3 min)
 

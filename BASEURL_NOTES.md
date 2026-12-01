@@ -118,7 +118,7 @@ After deploying, verify these URLs work:
 - [ ] https://lrdj.github.io/LL-2025/about/
 - [ ] CSS loads: https://lrdj.github.io/LL-2025/assets/css/main.css
 - [ ] JS loads: https://lrdj.github.io/LL-2025/assets/js/main.js
-- [ ] Images load: https://lrdj.github.io/LL-2025/assets/images/supercategories/science.png
+- [ ] Images load: https://lrdj.github.io/LL-2025/assets/images/supercategories/science.webp
 
 ## Summary
 

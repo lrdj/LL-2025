@@ -49,7 +49,7 @@ A static, client-driven archive of 15,847 public lectures from across the UK (20
 │   ├── css/main.css           # Design system, responsive layout
 │   ├── js/main.js             # Nav, minor UI behaviors
 │   ├── images/
-│   │   ├── supercategories/   # 11 category images (JPG)
+│   │   ├── supercategories/   # 11 category images (WebP, named <slug>.webp)
 │   │   └── sm/                # Per-lecture images (subset)
 │   └── data/                  # Primary data used by pages (JSON)
 │       ├── lectures.json      # Monolithic list of lectures (~28MB)
