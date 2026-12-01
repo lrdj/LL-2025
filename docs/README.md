@@ -12,7 +12,8 @@ How the archive's data is structured and looked after. See also the [system inde
 
 | Document | What it covers |
 |---|---|
-| [status-and-next-steps.md](system/status-and-next-steps.md) | What has been done, what is left, and what is only an idea |
+| [status-and-next-steps.md](system/status-and-next-steps.md) | What has been done, how the published data is prepared, what is left, and what is only an idea |
+| [original-database.md](system/original-database.md) | What the original database shows about how the live service worked, and the decisions that followed |
 | [complaints-and-redaction.md](system/complaints-and-redaction.md) | Who is responsible for the archive's content, how people can complain, what personal data was removed and how |
 | [redaction-report.md](system/redaction-report.md) | Counts from the redaction run of 30 November 2026 |
 | [data-model-2003-vs-archive.md](system/data-model-2003-vs-archive.md) | The original 2003 data model compared with what the archive data holds |

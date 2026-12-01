@@ -1,6 +1,55 @@
 # Where things stand
 
-Last updated 1 December 2026. Start here when picking the project up again.
+Last updated 1 December 2026, at the end of a long working session. Start here when picking the project up again.
+
+## Where the archive stands
+
+| | 30 November 2026 | 1 December 2026 |
+|---|---|---|
+| Lectures | 15,847 | 15,246, of which 203 are marked cancelled |
+| Speakers | 16,904 | 15,475 |
+| Institutions | 2,520 | 2,313 |
+
+The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
+
+**Nothing from 1 December has been seen in a real browser by the person who wrote the code.** Jekyll was not installed on the working computer and headless Chrome crashed there. Every change was tested by running the page scripts against the real data in a stand-in browser. See "To check in a browser" below.
+
+## How the published data is prepared
+
+The files in `assets/data` are made in stages. The first two need the offline originals; the rest run in the repository.
+
+| Stage | Command | Needs |
+|---|---|---|
+| 1. Redact the original export | `npm run redact:data` (see [complaints-and-redaction.md](complaints-and-redaction.md)) | The offline master |
+| 2. Read facts from the original database | `npm run status:extract` and `npm run institutions:find-duplicates` | The MySQL dump in `_mysql-archive/` |
+| 3. Tidy the published data | `npm run data:tidy` | Nothing outside the repository |
+
+Stage 2 only needs repeating if the rules change. Its results are kept in the repository as lists of identifiers.
+
+`npm run data:tidy` runs these in order, and running it again changes nothing:
+
+1. `apply_lecture_status.js` removes unpublished lectures and marks cancelled ones.
+2. `apply_placeholder_speakers.js` takes placeholder speakers out of the speaker list.
+3. `remove_unattached_speakers.js` removes speakers with no lecture.
+4. `assign_uids.js` gives every record a UID and removes slugs.
+5. `apply_institution_merges.js` folds duplicate institutions together.
+6. `merge_data.js` joins the chunk files into the combined files.
+7. `npm run generate:data` builds the recent list, topic counts, reverse indexes and the small list files.
+
+**If the published data is ever rebuilt from the offline master, run stage 3 after the redaction.** Otherwise 601 unpublished lectures and all the other faults come back.
+
+Files a person can edit, all in `scripts/` unless shown:
+
+| File | What it controls | Then run |
+|---|---|---|
+| `lecture-status-overrides.json` | Lectures to keep despite their status | `npm run data:tidy`, against data that still holds them |
+| `placeholder-speakers.json` | Names that are not a person | `npm run data:tidy` |
+| `institution-merges.json` | Which institution records are the same place | `npm run data:tidy` |
+| `redaction-overrides.json` | Which institutions are public or private premises | `npm run redact:data` |
+| `assets/data/home_highlights.json` | The hand-picked lectures on the home page, by UID | `npm run generate:lists` |
+| `_config.yml`, under `navigation` | The links in the header menu | Restart Jekyll |
+
+Checks: `npm run check:text` runs the text formatter over every description; `npm run check:text:sheet` also rebuilds the before-and-after page.
 
 ## Done
 
@@ -20,6 +69,10 @@ Last updated 1 December 2026. Start here when picking the project up again.
 | List pages no longer download the full lecture file (1 December 2026) | "Page weight" below; `scripts/generate_list_files.js` |
 | Lecture text formatted cleanly and safely (1 December 2026) | "Lecture text" below; `assets/js/format-text.js`, `scripts/check_text_formatting.js` |
 | Exact duplicate institutions merged (1 December 2026) | "Duplicate institutions" below; `scripts/institution-merges.json`, `scripts/apply_institution_merges.js` |
+| Small-screen menu fixed, "Search" added to the menu (1 December 2026) | "Header and menu" below |
+| Search results show date and venue and group repeated talks (1 December 2026) | "Search" below |
+| Two low-contrast colours fixed (1 December 2026) | "Colour contrast" below |
+| What the original database shows, written down (1 December 2026) | [original-database.md](original-database.md) |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
 
 ## Publication status
@@ -135,6 +188,54 @@ Left as they are, by decision on 1 December 2026, because each needs a person to
 
 These counts were taken from the published data before the merge and will be a little lower now.
 
+## Header and menu
+
+Below 768px the four header links were hidden behind a menu button that had no size and no colour, so on a phone the links could not be reached.
+
+- The button now shows three bars and the word "Menu", to the right of the title, 44px tall.
+- The links open in a panel under the header. The button reports open or closed to screen readers, and Escape closes the panel.
+- With scripts off, the links are listed under the title. A one-line script in `_layouts/default.html` adds a `js` class that the styles use to collapse the menu only when it can be opened.
+- "Search" was added as the first link, in `_config.yml`. To make room for five links, the space between them was reduced and the header now switches to the button at 900px. The rest of the layout still changes at 768px.
+
+Files: `_includes/header.html`, `_layouts/default.html`, `assets/js/main.js`, `assets/css/main.css`.
+
+Not done: the speakers page lays its list out in columns at least 300px wide, which would overflow on a 320px screen such as the first iPhone SE.
+
+## Search
+
+The search page uses about a hundred lines of plain JavaScript in `assets/js/search.js`. There is no search library. It reads `lectures_list.json` and looks for the typed text, as one phrase, in each lecture's title, synopsis and keywords.
+
+Changed on 1 December 2026:
+
+- Each result shows its date and venue.
+- The same talk given more than once, entered as several lectures, is one tile with a line for each date. Lectures are grouped when the title and the speakers are the same. If the venue changes, each line names the venue and town; if not, the venue is given once. More than ten dates are folded behind a "Show all" line.
+- A count of matching lectures is shown, and up to 20 tiles.
+
+Parked, by decision on 1 December 2026:
+
+- **A search box on the home page or in the header** that passes the typed words to the search page. An alternative home page, `index-rev.html`, has a hero section with a search box (`_includes/home-page-hero.html`), but its button discards what was typed.
+- **Better matching:** each word matched separately, title and speaker matches ranked first, speakers and venues searched, plurals and typing errors allowed for. The next step up would be the MiniSearch library, vendored into the repository.
+- **Removing Pagefind.** The search page asks for two Pagefind files that the build never produces, waits just under a second, then starts the built-in search.
+
+## Colour contrast
+
+A design check on 1 December 2026 flagged three items, all older than that day's work.
+
+- Fixed: the active tab on the topics page and the "Loading lectures..." text on the browse page used `#007bff`, which gave 4.0:1. Both now use `#0062cc`, at 5.8:1.
+- Not fixed: the "Load More" button. White text on the site-wide button blue (`--color-science`, `#4A90E2`) is about 3.3:1. That colour belongs to every primary button and to the science category, so it is a decision for the site's design as a whole.
+
+## To check in a browser
+
+1. **A lecture page with a list and a link**, such as `/lecture/?id=lec-nim-14321`: paragraphs, bullets, no runs of blank lines.
+2. **A lecture with an image set to the left**, such as `/lecture/?id=lec-nim-5425`: the image sits beside the text, and a single "[contact details removed]" appears.
+3. **A cancelled lecture**, such as `/lecture/?id=lec-nim-7823`: the title is struck through with a "Cancelled" label.
+4. **A placeholder speaker**, such as `/lecture/?id=lec-nim-3953`: "Museum Curatorial Staff" is plain text, not a link.
+5. **Old links:** `/lecture/?slug=ucl-lunch-hour-lecture` lists 19 lectures to choose from; `/institution/?slug=conway-hall` opens Conway Hall.
+6. **The home page highlights** appear promptly, with three cards.
+7. **Search for "welsh":** the Cliff Gordon talk is one tile with six dated lines.
+8. **The menu on a phone-width screen** opens and closes, and at about 800px wide the button has taken over from the row of links. The tagline under the title may wrap to two lines; hiding it on small screens is the simple remedy.
+9. **The before-and-after page**, `_experiments/text-formatting/index.html`, opened directly as a file.
+
 ## Loose ends from the redaction
 
 1. **Purge the old history from the working computer.** Done on 30 November 2026: the old commits were expired and deleted from the hidden `.git` folder, which went from 788MB to 433MB. A check found no old commit and no unreachable object left.
@@ -150,6 +251,17 @@ These counts were taken from the published data before the merge and will be a l
 - **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field, one folder per source, and the filter by source.
 - **Near-duplicate institutions, and duplicate speakers.** Only exact institution matches are merged (see "Duplicate institutions" above). The merge file can take more lines by hand.
 
+## Known and left for now
+
+- **Names are put into pages unescaped.** Speaker, institution and topic names go into the page as they are. Nothing harmful was found in them. Lecture titles, descriptions, synopses and keywords are now escaped.
+- **Roles in speaker names.** About 320 speaker records carry "Chair:", "Respondent:" or similar in front of a real name. Left by decision.
+- **One lecture names an institution that has no record** (`org-nim-412`). It was missing from the original export.
+- **One lecture date has a faulty time**, stored as "1 day, 0:30:00" (`lec-nim-16197`). It came from the export.
+- **Topics with the same name in several branches** each have their own page.
+- **Removed lectures are still in the git history** from before 1 December 2026.
+- **The full lecture file is stored twice in the repository,** as chunks and as `lectures.json`.
+- **Not carried over from the original database:** image descriptions for alt text, the county-to-region map, and popularity counts. See [original-database.md](original-database.md).
+
 ## Ideas, not yet designed
 
 - Tidying text artefacts in the data: HTML codes and tags, stray control characters, doubled spaces. Counts are in the session notes below.
@@ -159,7 +271,7 @@ These counts were taken from the published data before the merge and will be a l
 
 ## Notes that are not recorded elsewhere
 
-- **Text artefacts found in the data (not fixed):** HTML codes such as `&amp;` in 51 lecture titles, 17 speaker names, 3 institutions and about 200 descriptions; HTML tags in 7 titles and about 170 descriptions; stray control characters in 2 titles and 2 descriptions; mis-encoded quotation marks in 3 descriptions; doubled or trailing spaces in about 2,600 speaker names and 1,500 titles.
-- **The site cannot be built on the working computer as it stands.** The Jekyll gems listed in the Gemfile were not installed there on 30 November 2026; `bundle install` is needed first.
+- **Text artefacts found in the data.** These are no longer shown on lecture pages or in lists, because the text is cleaned when displayed (see "Lecture text"). The stored text still has them: HTML codes such as `&amp;` in 51 lecture titles, 17 speaker names, 3 institutions and about 200 descriptions; HTML tags in 7 titles and about 170 descriptions; stray control characters in 2 titles and 2 descriptions; mis-encoded quotation marks in 3 descriptions; doubled or trailing spaces in about 2,600 speaker names and 1,500 titles.
+- **The site cannot be built on the working computer as it stands.** The Jekyll gems listed in the Gemfile were not installed there on 30 November or 1 December 2026; `bundle install` is needed first. Headless Chrome also crashed there, so no screenshots were taken.
 - **The redaction script reads `assets/data/` by default,** which now holds the redacted copy. To run it from the originals, point it at the offline master with `--in`.
 - **The card lab and editorial lab pages** (`/card-lab/` and `/editorial-lab/`) are design playgrounds, kept out of the sitemap.

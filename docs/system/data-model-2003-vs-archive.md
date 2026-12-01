@@ -1,6 +1,8 @@
 # The 2003 data model compared with the archive
 
-Status: a record of what was found, with recommendations. Nothing has been changed. Written 29 November 2026.
+Status: a record of what was found, with recommendations. Written 29 November 2026, from memory and from the published data, before the original database was read.
+
+**Since superseded in two places.** The original database does record the responsible organiser and does record cancellation; both were lost only in the export. The counts below are also from before the clean-up of 1 December 2026. See [original-database.md](original-database.md) and [status-and-next-steps.md](status-and-next-steps.md). The recommendations still stand.
 
 ## Summary
 
