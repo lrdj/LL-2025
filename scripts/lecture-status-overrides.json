@@ -1,0 +1,4 @@
+{
+ "note": "Lecture numbers listed under reinstate are kept in the archive even though the original database marked them unsubmitted or rejected. See scripts/apply_lecture_status.js.",
+ "reinstate": []
+}

@@ -83,9 +83,9 @@
       const html = toDisplay.map(lecture => {
         const dateStr = lecture.date ? new Date(lecture.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Date TBA';
         const sp = Array.isArray(lecture.speakers) ? lecture.speakers : [];
-        const speakers = sp.length ? sp.slice(0, 2).map(s => `<a href="${rel('/speaker/')}?slug=${s.slug}" class="speaker-link">${s.name}</a>`).join(', ') : '';
+        const speakers = sp.length ? sp.slice(0, 2).map(s => window.__LL__.speakerLink(s)).join(', ') : '';
         const moreCount = sp.length > 2 ? ` +${sp.length - 2} more` : '';
-        const venue = lecture.venue ? `<a href="${rel('/institution/')}?id=${lecture.venue.id}&slug=${lecture.venue.slug}" class="venue-link">${lecture.venue.name}</a>` : '';
+        const venue = lecture.venue ? `<a href="${window.__LL__.institutionUrl(lecture.venue)}" class="venue-link">${lecture.venue.name}</a>` : '';
         return `
           <article class="lecture-card">
             <div class="lecture-card-header">
@@ -94,7 +94,7 @@
             </div>
             <div class="lecture-card-content">
               <h3 class="lecture-card-title">
-                <a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a>
+                <a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a>
               </h3>
               ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
               ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 150)}${(lecture.synopsis.length > 150) ? '...' : ''}</p>` : ''}

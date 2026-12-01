@@ -34,7 +34,7 @@
         const items = grouped[letter].map(speaker => `
           <div class="speaker-item">
             <h3 class="speaker-name">
-              <a href="${rel('/speaker/')}?slug=${speaker.slug}">${speaker.name}</a>
+              <a href="${window.__LL__.speakerUrl(speaker)}">${speaker.name}</a>
             </h3>
             ${speaker.bio ? `<p class="speaker-bio-preview">${speaker.bio.substring(0, 120)}...</p>` : ''}
           </div>
@@ -63,7 +63,7 @@
         const items = filtered.map(speaker => `
           <div class="speaker-item">
             <h3 class="speaker-name">
-              <a href="${rel('/speaker/')}?slug=${speaker.slug}">${speaker.name}</a>
+              <a href="${window.__LL__.speakerUrl(speaker)}">${speaker.name}</a>
             </h3>
             ${speaker.bio ? `<p class="speaker-bio-preview">${speaker.bio.substring(0, 120)}...</p>` : ''}
           </div>

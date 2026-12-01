@@ -6,10 +6,7 @@
   onReady(() => {
     const container = byId('lecture-container');
     if (!container) return;
-    const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug');
-    if (!slug) { setHTML('lecture-container', '<div class="error">No lecture specified</div>'); return; }
-    loadLecture(slug);
+    loadLecture();
   });
 
   async function ensureLoader() {
@@ -23,11 +20,15 @@
     return false;
   }
 
-  async function loadLecture(slug) {
+  async function loadLecture() {
     try {
       await ensureLoader();
-      const lecture = await DataLoader.loadLecture(slug);
-      if (!lecture) { setHTML('lecture-container', '<div class="error">Lecture not found</div>'); return; }
+      const lecture = await window.__LL__.openRecord({
+        loader: DataLoader, type: 'lectures', containerId: 'lecture-container', noun: 'lecture',
+        urlFor: window.__LL__.lectureUrl,
+        describe: l => `${l.title}${l.date ? ' (' + l.date + ')' : ''}${l.venue ? ', ' + l.venue.name : ''}`
+      });
+      if (!lecture) return;
       renderLecture(lecture);
     } catch (err) {
       console.error('Error loading lecture:', err);
@@ -40,16 +41,16 @@
     if (!container) return;
     const dateStr = lecture.date ? new Date(lecture.date).toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) : 'Date TBA';
     const speakersHTML = (lecture.speakers && lecture.speakers.length)
-      ? lecture.speakers.map(s => `<a href="${rel('/speaker/')}?slug=${s.slug}" class="speaker-link">${s.name}</a>`).join(', ')
+      ? lecture.speakers.map(s => window.__LL__.speakerLink(s)).join(', ')
       : 'Speaker TBA';
     const topicsHTML = (lecture.topics && lecture.topics.length)
       ? lecture.topics.map(t => `<a href="${rel('/topic/')}?id=${t.id}" class="topic-tag">${t.name}</a>`).join(' ')
       : '';
     const venueHTML = lecture.venue
-      ? `<a href="${rel('/institution/')}?id=${lecture.venue.id}&slug=${lecture.venue.slug}" class="venue-link">${lecture.venue.name}</a>${lecture.venue.city ? ', ' + lecture.venue.city : ''}`
+      ? `<a href="${window.__LL__.institutionUrl(lecture.venue)}" class="venue-link">${lecture.venue.name}</a>${lecture.venue.city ? ', ' + lecture.venue.city : ''}`
       : 'Venue TBA';
     const organizerHTML = lecture.organizer
-      ? `<a href="${rel('/institution/')}?id=${lecture.organizer.id}&slug=${lecture.organizer.slug}" class="organizer-link">${lecture.organizer.name}</a>`
+      ? `<a href="${window.__LL__.institutionUrl(lecture.organizer)}" class="organizer-link">${lecture.organizer.name}</a>`
       : '';
 
     let additionalDatesHTML = '';
@@ -77,7 +78,8 @@
             <span class="supercategory-badge" data-category="${lecture.supercategory}">${lecture.supercategory}</span>
             <span class="lecture-date">${dateStr}</span>
           </div>
-          <h1 class="lecture-title">${lecture.title}</h1>
+          <h1 class="lecture-title">${window.__LL__.lectureTitle(lecture)}</h1>
+          ${lecture.cancelled ? `<p class="lecture-cancelled-notice">This lecture was cancelled. The listing is kept as part of the archive.</p>` : ''}
           <div class="lecture-speakers">${speakersHTML}</div>
           ${topicsHTML ? `<div class="lecture-topics">${topicsHTML}</div>` : ''}
         </div>

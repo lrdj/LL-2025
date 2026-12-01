@@ -1,6 +1,6 @@
 # Where things stand
 
-Last updated 30 November 2026, at the end of a long working session. Start here when picking the project up again.
+Last updated 1 December 2026. Start here when picking the project up again.
 
 ## Done
 
@@ -13,7 +13,65 @@ Last updated 30 November 2026, at the end of a long working session. Start here 
 | Design for data sources and unique identifiers | [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md) |
 | Docs made repo-only, with an index | [../README.md](../README.md); `docs` is excluded in `_config.yml` |
 | Lectern icon restored in the site title | `_includes/header.html`, `assets/css/main.css` |
+| Unpublished lectures removed, cancelled lectures marked (1 December 2026) | "Publication status" below; `scripts/extract_lecture_status.js`, `scripts/apply_lecture_status.js` |
+| Placeholder speakers given no page (1 December 2026) | "Placeholder speakers" below; `scripts/placeholder-speakers.json`, `scripts/apply_placeholder_speakers.js` |
+| Speakers with no lecture removed (1 December 2026) | "Speakers with no lecture" below; `scripts/remove_unattached_speakers.js` |
+| Slugs replaced by unique identifiers (1 December 2026) | "Identifiers" below; `scripts/assign_uids.js` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
+
+## Publication status
+
+The export that produced the archive took every lecture in the original database, including ones the live site never showed. The original database (a MySQL dump, kept in `_mysql-archive/`, which git ignores) records each lecture's status.
+
+| Status in the database | Lectures | In the archive |
+|---|---|---|
+| Published | 15,043 | Yes |
+| Published, then cancelled | 203 | Yes, struck through and labelled "Cancelled" |
+| Unsubmitted: created by an organiser, never published | 570 | No |
+| Rejected: sent back by a moderator | 31 | No |
+
+Removing the 601 lectures also removed 228 speakers and 62 institutions that appeared nowhere else, leaving 15,246 lectures, 16,676 speakers and 2,458 institutions.
+
+- `scripts/lecture-status.json` lists the lecture numbers in each group. It holds no personal data.
+- `scripts/lecture-status-overrides.json` can list lecture numbers to keep despite their status.
+- **If the published data is ever regenerated from the offline master, run `npm run data:tidy` after the redaction.** It applies this step and the two below, in order. Otherwise the 601 lectures come back.
+- The removed lectures are still in the git history from before 1 December 2026.
+- `home_highlights.json` names one removed lecture as its "today" pick. The home page falls back to choosing one by date.
+
+## Placeholder speakers
+
+Some speaker records were never a person. There are three kinds:
+
+- stand-ins an organiser typed when the speaker was not known, such as "TBC" and "n/a"
+- descriptions, such as "Museum curatorial staff"
+- markers left by the original team. When someone asked to be removed from the live service and there was no developer to delete the record safely, the name was overwritten with text such as "delete me" so that it could be found and removed later.
+
+Each had its own speaker page and a line in the speakers list. They now have neither. The wording stays on the lecture as plain text with no link.
+
+- 626 speaker records were removed, under 137 different names. 819 mentions on 822 lectures became plain text. The archive now lists 16,050 speakers.
+- `scripts/placeholder-speakers.json` is the list of names. Only an exact match counts, so a real person whose record includes a word such as "curator" is untouched. Edit the list by hand and run `npm run speakers:placeholders`.
+- An overwritten name cannot be recovered from the database, which holds only the final state. Where a person was removed this way, their name may still appear in the text of a lecture. Nothing in the data shows which lectures those are, so the "report a problem" route is the safeguard.
+
+## Speakers with no lecture
+
+575 speaker records were attached to no lecture, so each had a page with nothing on it. They have been removed, leaving 15,475 speakers, every one attached to at least one lecture.
+
+- The original database has no lecture for any of them: 545 have no link at all and 30 are linked only to lectures that were deleted from the database. Nothing was lost in the export.
+- The original system created a speaker record when a name was typed and almost never deleted one (18 deletions in 16,930 records). A record was left behind when its lecture was deleted, when the speaker was taken off a lecture, or when a name was typed a second time.
+- Some will be people taken off a listing at their own request, so they must not be reattached by guesswork.
+- The rule is general: `scripts/remove_unattached_speakers.js` removes any speaker no lecture refers to.
+
+## Identifiers
+
+Slugs were made from titles and names, so they were not unique: 499 lectures and 963 speakers shared one with another record, and a link could only ever reach one of them. The original database never had slugs.
+
+- Every lecture, speaker and institution now has a UID, such as `lec-nim-16341`, `spk-nim-15758` or `org-nim-704`, following [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md). It is worked out from the record's type and number.
+- Page addresses use it: `/lecture/?id=lec-nim-16341`. Every record is now reachable.
+- The `slug` field has been taken out of the data. Topics keep their plain numbers.
+- Old links still work. `legacy_slugs_lectures.json`, `legacy_slugs_speakers.json` and `legacy_slugs_institutions.json` map each old slug to its UID. A page asked for an old slug goes straight to the record. If several records shared the slug (197 lecture slugs, 171 speaker slugs, 177 institution slugs), the page lists them to choose from.
+- A link to a lecture that was removed says it was not found and may have been removed.
+- `home_highlights.json` names its picks by UID. The "today" pick was a removed lecture and is now empty, so the home page chooses one by date.
+- This is the last step of `npm run data:tidy`.
 
 ## Loose ends from the redaction
 
@@ -27,7 +85,7 @@ Last updated 30 November 2026, at the end of a long working session. Start here 
 ## Designed but not built
 
 - **The contact page and "report a problem" links.** Wording and behaviour are set out in [complaints-and-redaction.md](complaints-and-redaction.md) under "The contact block". Until this is built, the site still offers no way to complain.
-- **The identifier scheme.** Records still use niminim's numbers and slugs. Nineteen lectures sharing one slug, and similar cases, remain unreachable until pages look records up by identifier.
+- **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field, one folder per source, and the filter by source.
 - **A `same_as` file** for records that describe the same person or place.
 
 ## Ideas, not yet designed

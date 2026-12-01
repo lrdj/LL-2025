@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Meet-ups prototype r0.1 | The Lecture List</title>
+
+<!-- Inter is the archive's typeface. It is linked from Google Fonts; with no internet the page falls back to the system font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. Tokens and base styles, copied from assets/css/main.css
+   ========================================================================== */
+:root {
+  --color-science: #4A90E2;
+  --color-arts: #D4A574;
+  --color-politics: #8B4C4C;
+  --color-academic: #002147;
+  --color-academic-light: #1A3A5F;
+  --color-society: #A67C52;
+
+  --color-text: #1a1a1a;
+  --color-text-light: #666666;
+  --color-background: #ffffff;
+  --color-background-alt: #f8f9fa;
+  --color-border: #e0e0e0;
+  --color-link: #0058b8; /* the archive uses #007bff, which is too pale for small text on white */
+
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --container-width: 1200px;
+  --border-radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  /* Prototype-only colours */
+  --color-you: #fff3bf;
+  --color-proto: #3d2a00;
+  --color-proto-bg: #fff8e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--color-link); }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+
+.container { max-width: var(--container-width); margin: 0 auto; padding: 0 var(--spacing-md); }
+.main-content { min-height: 60vh; padding: var(--spacing-lg) 0 var(--spacing-xl); }
+
+/* Header and footer */
+.site-header { border-bottom: 1px solid var(--color-border); padding: var(--spacing-md) 0; }
+.header-content { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-lg); flex-wrap: wrap; }
+.site-title {
+  font-size: 1.5rem; font-weight: 700; color: var(--color-academic);
+  display: inline-flex; align-items: baseline; gap: 0.3em;
+}
+.site-title-lectern { height: 1.55em; width: auto; fill: currentColor; flex-shrink: 0; transform: translateY(0.28em); }
+.site-tagline { font-size: 0.875rem; color: var(--color-text-light); margin-top: var(--spacing-xs); }
+.nav-link { font-weight: 500; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--border-radius); }
+.nav-link:hover { background: var(--color-background-alt); }
+.site-footer {
+  background: var(--color-background-alt); border-top: 1px solid var(--color-border);
+  padding: var(--spacing-lg) 0; color: var(--color-text-light); font-size: 0.875rem; text-align: center;
+}
+
+/* Lecture cards (list page) */
+.section-title { font-size: 2rem; margin-bottom: var(--spacing-lg); }
+.lecture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-lg); }
+.lecture-card {
+  background: #fff; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow);
+  transition: all 0.3s ease; display: flex; flex-direction: column;
+}
+.lecture-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); color: inherit; }
+.lecture-card-image { height: 90px; display: flex; align-items: flex-end; padding: var(--spacing-sm); }
+.lecture-card-category {
+  background: rgba(255, 255, 255, 0.95); color: var(--color-text); padding: 0.25rem 0.75rem; border-radius: var(--border-radius);
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.lecture-card-content { padding: var(--spacing-md); flex: 1; display: flex; flex-direction: column; }
+.lecture-card-when { font-size: 0.875rem; font-weight: 600; color: var(--color-academic); margin-bottom: var(--spacing-xs); }
+.lecture-card-title { font-size: 1.125rem; font-weight: 600; line-height: 1.4; margin-bottom: var(--spacing-xs); }
+.lecture-card-speakers { color: var(--color-text-light); font-size: 0.875rem; margin-bottom: var(--spacing-sm); }
+.lecture-card-synopsis { font-size: 0.875rem; line-height: 1.5; margin-bottom: var(--spacing-sm); flex: 1; }
+.lecture-card-meta {
+  display: flex; justify-content: space-between; gap: var(--spacing-sm); font-size: 0.8125rem; color: var(--color-text-light);
+  padding-top: var(--spacing-sm); border-top: 1px solid var(--color-border);
+}
+
+[data-category="science"]  { background: var(--color-science); }
+[data-category="academic"] { background: var(--color-academic); }
+[data-category="arts"]     { background: var(--color-arts); }
+[data-category="society"]  { background: var(--color-society); }
+[data-category="politics"] { background: var(--color-politics); }
+
+/* Lecture page, copied from pages/lecture.html */
+.back-link { display: inline-block; margin-bottom: var(--spacing-sm); color: var(--color-link); font-size: 0.9375rem; }
+.back-link:hover { text-decoration: underline; color: var(--color-link); }
+.lecture-header { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--color-border); }
+.lecture-meta { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
+.supercategory-badge {
+  display: inline-block; padding: 0.25rem 0.75rem; color: #fff; border-radius: 4px;
+  font-size: 0.875rem; text-transform: capitalize;
+}
+.supercategory-badge[data-category="arts"], .supercategory-badge[data-category="society"], .supercategory-badge[data-category="science"] { color: var(--color-text); }
+.lecture-date { color: var(--color-text-light); font-size: 0.875rem; }
+.lecture-title { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+.lecture-speakers { font-size: 1.25rem; margin-bottom: 1rem; color: var(--color-link); }
+.lecture-topics { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.topic-tag { display: inline-block; padding: 0.25rem 0.75rem; background: #f0f0f0; color: #333; border-radius: 4px; font-size: 0.875rem; }
+.lecture-content { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
+.lecture-main { min-width: 0; }
+.lecture-main h2 { margin-bottom: 1rem; }
+.lecture-synopsis, .lecture-body { margin-bottom: 2rem; }
+.lecture-body p { margin-bottom: 1rem; }
+.lecture-sidebar { min-width: 0; }
+.info-box { background: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; }
+.info-box h3 { margin-bottom: 1rem; font-size: 1.25rem; }
+.info-item { margin-bottom: 1rem; }
+.info-item:last-child { margin-bottom: 0; }
+.info-item strong { display: block; margin-bottom: 0.25rem; color: var(--color-text-light); font-size: 0.875rem; }
+
+@media (max-width: 800px) {
+  .lecture-content { grid-template-columns: 1fr; }
+  .lecture-sidebar { order: -1; }
+  .lecture-title { font-size: 1.75rem; }
+  .section-title { font-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   2. New for this prototype: the meet-up box
+   ========================================================================== */
+.mu {
+  background: #fff; border: 1px solid var(--color-border); border-top: 4px solid var(--color-academic);
+  border-radius: var(--border-radius); padding: 1.25rem 1.5rem 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow);
+}
+.mu h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.mu p { margin-bottom: 0.75rem; }
+.mu p:last-child { margin-bottom: 0; }
+.mu-going {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-border);
+}
+.mu-going:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.mu-going p { margin: 0; }
+.mu-small { font-size: 0.875rem; color: var(--color-text-light); }
+.mu-ok { font-weight: 600; color: #1d6b34; }
+
+.mu-btn {
+  display: inline-block; padding: 0.625rem 1.125rem; border-radius: var(--border-radius); font-weight: 600; font-size: 1rem;
+  cursor: pointer; border: 2px solid var(--color-academic); background: var(--color-academic); color: #fff;
+  transition: background 0.2s ease;
+}
+.mu-btn:hover { background: var(--color-academic-light); }
+.mu-btn-secondary { background: #fff; color: var(--color-academic); }
+.mu-btn-secondary:hover { background: var(--color-background-alt); }
+.mu-btn-small { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
+.mu-link { background: none; border: 0; color: var(--color-link); text-decoration: underline; cursor: pointer; padding: 0; font-size: 0.875rem; }
+.mu-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+
+.mu-field { margin: 1rem 0 0; }
+.mu-field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.mu-field .mu-small { display: block; margin-bottom: 0.5rem; }
+.mu-field input[type="text"] {
+  width: 100%; padding: 0.625rem 0.75rem; border: 2px solid var(--color-text); border-radius: 6px; font-size: 1rem;
+}
+.mu-error { color: #b10e1e; font-weight: 600; font-size: 0.875rem; margin-top: 0.375rem; }
+.mu-prefix { display: flex; align-items: center; gap: 0.5rem; }
+.mu-prefix span { white-space: nowrap; font-weight: 500; }
+
+.mu-roster { list-style: none; margin: 0.75rem 0; border-top: 1px solid var(--color-border); }
+.mu-roster li { padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+.mu-name { font-weight: 600; display: block; }
+.mu-note { display: block; font-size: 0.9375rem; color: #333; }
+.mu-muted { color: var(--color-text-light); font-style: italic; }
+.mu-flash { background: #e6f4ea; border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.9375rem; }
+
+.mu-check { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0; font-size: 1.0625rem; }
+.mu-check input { width: 1.375rem; height: 1.375rem; accent-color: var(--color-academic); }
+
+.mu-card {
+  border-radius: var(--border-radius); color: #fff; padding: 1.25rem; text-align: center; margin: 0.75rem 0;
+  font-size: 1.75rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.mu-card small { display: block; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; opacity: 0.9; }
+
+/* "Seen by someone else" views */
+.mu-other { border-top-color: #7a5c00; background: #fffdf5; }
+.mu-seenby {
+  font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #7a5c00; margin-bottom: 0.5rem;
+}
+.is-you { background: var(--color-you); border-radius: 4px; }
+span.is-you { padding: 0 0.25rem; }
+.mu-legend { font-size: 0.8125rem; color: var(--color-text-light); margin-top: 1rem; }
+
+/* Notes that belong to the prototype, not the product */
+.proto-note {
+  border: 1px dashed #b38600; background: var(--color-proto-bg); color: var(--color-proto);
+  border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.8125rem; margin-top: 1rem;
+}
+.proto-note button { font-size: 0.8125rem; }
+
+/* Side-by-side comparison */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; align-items: start; }
+.compare-col h2 { font-size: 1rem; margin-bottom: 0.25rem; }
+.compare-col > p { font-size: 0.8125rem; color: var(--color-text-light); margin-bottom: 0.75rem; min-height: 2.6em; }
+
+/* ==========================================================================
+   3. Prototype controls and banner
+   ========================================================================== */
+.proto-bar {
+  position: sticky; top: 0; z-index: 100; background: #1a1a1a; color: #fff; padding: 0.5rem 0;
+  font-size: 0.8125rem;
+}
+.proto-bar .container { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+.proto-bar strong { font-size: 0.8125rem; }
+.proto-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.proto-group > span { color: #cfcfcf; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid #777; border-radius: 6px; overflow: hidden; }
+.seg button {
+  background: #1a1a1a; color: #fff; border: 0; border-right: 1px solid #777; padding: 0.3125rem 0.625rem;
+  cursor: pointer; font-size: 0.8125rem;
+}
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: #333; }
+.seg button[aria-pressed="true"] { background: #fff; color: #1a1a1a; font-weight: 600; }
+.proto-reset { background: none; border: 1px solid #777; color: #fff; border-radius: 6px; padding: 0.3125rem 0.625rem; cursor: pointer; font-size: 0.8125rem; }
+.proto-reset:hover { background: #333; }
+.proto-banner { background: var(--color-proto-bg); color: var(--color-proto); border-bottom: 1px solid #e6cf8a; padding: 0.5rem 0; font-size: 0.875rem; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar" id="bar"></div>
+<div class="proto-banner">
+  <div class="container"><strong>Prototype.</strong> These lectures are examples from the archive with made-up dates. They are not happening. The other people shown are invented.</div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-content">
+      <div class="site-branding">
+        <a href="#/" class="site-logo">
+          <span class="site-title">
+            <span>The Lecture</span>
+            <svg class="site-title-lectern" viewBox="248 259 69 124" aria-hidden="true" focusable="false"><path d="M 306.7178 326.29 C 308.5578 328.129 311.5758 328.137 313.4258 326.306 L 315.0538 324.694 C 316.9028 322.863 316.9258 319.876 315.1048 318.056 C 313.2838 316.235 311.7808 314.708 311.7648 314.663 C 311.7488 314.616 310.2298 313.073 308.3898 311.233 L 258.2148 261.059 C 256.3748 259.219 253.3638 259.218 251.5238 261.058 L 249.8488 262.731 C 248.0088 264.57 248.0088 267.581 249.8478 269.42 L 272.0738 291.645 C 273.9138 293.485 275.4188 297.12 275.4188 299.721 L 275.4188 368.28 C 275.4188 370.881 273.2898 373.01 270.6888 373.01 L 263.5918 373.01 C 260.9898 373.01 258.8618 375.139 258.8618 377.741 C 258.8618 380.342 260.9898 382.471 263.5918 382.471 L 268.3228 382.471 L 277.7838 382.471 L 282.5148 382.471 L 291.9758 382.471 L 299.0728 382.471 C 301.6748 382.471 303.8028 380.342 303.8028 377.741 C 303.8028 375.139 301.6748 373.01 299.0728 373.01 L 291.9758 373.01 C 289.3748 373.01 287.2458 370.881 287.2458 368.28 L 287.2458 311.553 C 287.2458 308.951 288.7508 308.328 290.5918 310.167 Z"/></svg>
+            <span>List</span>
+          </span>
+        </a>
+        <p class="site-tagline">Public lectures, and someone to talk to afterwards</p>
+      </div>
+      <nav class="site-nav" aria-label="Main"><a class="nav-link" href="#/">Coming up</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="main-content" id="app"></main>
+
+<footer class="site-footer">
+  <div class="container">Meet-ups prototype r0.1. Nothing you type leaves this browser.</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     Content. Lectures are real records from the archive; dates are worked out
+     from today so they always look upcoming. Meeting points, counts, people
+     and notes are invented.
+     ------------------------------------------------------------------------ */
+  var LECTURES = [
+    {
+      slug: 'next-few-days-to-next-few-decades',
+      title: 'Next few days to next few decades',
+      speaker: 'Peter Gibbs', category: 'science',
+      venue: 'Royal Society of Chemistry', city: 'London', postcode: 'W1J 0BA', organiser: 'Royal Society of Chemistry',
+      time: '18:30', duration: 120, cost: 'Free', topics: ['weather'],
+      offset: 2, dow: 4,
+      synopsis: 'BBC Weather presenter and Met Office forecaster Peter Gibbs takes a behind the scenes look at weather prediction.',
+      body: [
+        'Weather forecasting is one of the few areas where scientists are expected to routinely predict the future. Technology such as satellites and supercomputers give meteorologists the firepower to achieve consistently good forecasts over periods of a few hours to a few days using sophisticated simulations, but chaos muddies the waters beyond that.',
+        'Perhaps surprisingly then, similar models are used to make useful predictions about climate decades into the future, while it\'s the intermediate timescale of seasonal forecasts that are currently the most challenging.',
+        'Peter will explain the science behind the forecast and may ask for your help in demonstrating some of the principles!'
+      ],
+      point: 'the entrance hall, by the main doors',
+      going: 14, asked: 5,
+      people: [
+        { n: 'Priya', note: 'why the ten-day forecast still fools me' },
+        { n: 'Tom', note: 'sailing, and the shipping forecast' },
+        { n: 'Aisha', note: '' },
+        { n: 'Ben', note: 'whether chaos is just an excuse' }
+      ],
+      late: { n: 'Hannah', note: 'the summer of 1976' },
+      pair: 'Robin', card: { word: 'Heron', colour: '#1A3A5F' }
+    },
+    {
+      slug: 'marquess-of-queensberry-wildes-nemesis',
+      title: 'Marquess of Queensberry: Wilde\'s Nemesis',
+      speaker: 'Linda Stratmann', category: 'society',
+      venue: 'Conway Hall', city: 'London', postcode: 'WC1R 4RL', organiser: 'Conway Hall',
+      time: '11:00', duration: 90, cost: '£3 / £2', topics: ['biography', 'humanism'],
+      offset: 4, dow: 0,
+      synopsis: 'The man as famous for his role in the downfall of Oscar Wilde as he was for establishing the rules for modern-day boxing.',
+      body: [
+        'The Marquess of Queensberry is perhaps as famous for his role in the downfall of one of our greatest literary geniuses as he was for helping establish the rules for modern-day boxing. The imprisonment of Oscar Wilde following his romantic interest in the marquess\' son left Wilde a broken man and Queensberry labelled a spiteful and villainous bigot.',
+        'In this talk Linda Stratmann paints a more complex picture of a man who suffered tragedies of his own and who at the time was considered a radical thinker and a champion of women\'s rights.'
+      ],
+      point: 'the foyer, by the bookstall',
+      going: 9, asked: 3,
+      people: [
+        { n: 'Marta', note: 'whether a villain can also be a radical' },
+        { n: 'Callum', note: 'Victorian libel trials' },
+        { n: 'Yusuf', note: '' }
+      ],
+      late: { n: 'Ellie', note: 'the boxing, not the scandal' },
+      pair: 'Robin', card: { word: 'Quince', colour: '#7B2D3E' }
+    },
+    {
+      slug: 'the-problem-with-democracy',
+      title: 'The Problem With Democracy',
+      speaker: 'Prof Matthew Flinders', category: 'academic',
+      venue: 'British Library', city: 'London', postcode: 'NW1 2DB', organiser: 'British Library',
+      time: '18:30', duration: 90, cost: '£8, £6 over 60s, £5', topics: ['democracy', 'politics'],
+      offset: 8, dow: 3,
+      synopsis: 'Does the shift from healthy scepticism to corrosive cynicism have more to do with our unrealistic expectations of politics than a failure of democratic politics?',
+      body: [
+        'Do the problems with democracy, if they exist, tell us more about a failure on the part of the public to understand politics rather than a failure of politicians to understand us? Maybe "the problem" with democracy is not that it is in short supply but that we have too much of it?',
+        'Through examining these issues Professor Flinders will suggest new ways of thinking about politics to ensure not the death but the life of democracy.'
+      ],
+      point: 'the entrance hall, by the information desk',
+      going: 22, asked: 8,
+      people: [
+        { n: 'Priya', note: 'whether voters or politicians are the problem' },
+        { n: 'Callum', note: 'citizens\' assemblies' },
+        { n: 'Aisha', note: 'why I stopped watching the news' },
+        { n: 'Ben', note: '' },
+        { n: 'Marta', note: 'local councils, which nobody talks about' }
+      ],
+      late: { n: 'Tom', note: 'compulsory voting' },
+      pair: 'Robin', card: { word: 'Lantern', colour: '#5B3A7D' }
+    },
+    {
+      slug: 'tim-winton-the-island-seen-and-felt',
+      title: 'Tim Winton: The Island Seen and Felt; Some Thoughts about Landscape',
+      speaker: 'Tim Winton', category: 'arts',
+      venue: 'Royal Academy of Arts', city: 'London', postcode: 'W1J 0BD', organiser: 'Royal Academy of Arts',
+      time: '18:30', duration: 60, cost: '£12', topics: ['author talk', 'Australia', 'landscape'],
+      offset: 10, dow: 5,
+      synopsis: 'Author Tim Winton explores his relationship to the Australian landscape.',
+      body: [
+        'Tim Winton explores his belief that "Australia the place is constantly overshadowed by Australia the national idea. Undoubtedly the nation and its projects have shaped my education and my prospects, but the degree to which geography, distance and weather have moulded my sensory palate, my imagination and expectations is substantial. Landscape has exerted a kind of force upon me that is every bit as geological as family."'
+      ],
+      point: 'the courtyard, by the fountains',
+      going: 11, asked: 4,
+      people: [
+        { n: 'Yusuf', note: 'Cloudstreet, obviously' },
+        { n: 'Hannah', note: 'growing up somewhere flat' },
+        { n: 'Ellie', note: '' }
+      ],
+      late: { n: 'Ben', note: 'whether a place can shape how you write' },
+      pair: 'Robin', card: { word: 'Saltbush', colour: '#8B4C4C' }
+    },
+    {
+      slug: 'cracking-the-egyptian-code',
+      title: 'Cracking the Egyptian code: the revolutionary life of Jean-Francois Champollion',
+      speaker: 'Andrew Robinson', category: 'academic',
+      venue: 'British Museum', city: 'London', postcode: '', organiser: 'British Museum',
+      time: '18:30', duration: 60, cost: '£5, members and concessions £3', topics: ['Egyptology', 'biography'],
+      offset: 15, dow: 2,
+      synopsis: 'Andrew Robinson on his biography of the decipherer of Egyptian hieroglyphs, widely considered to be the founder of Egyptology.',
+      body: [
+        'Andrew Robinson, author and former literary editor of The Times Higher Education Supplement, discusses his new book, the first biography in English on Champollion, the decipherer of Egyptian hieroglyphs and the scholar widely considered to be the founder of Egyptology.'
+      ],
+      point: 'the Great Court, by the foot of the stairs',
+      going: 6, asked: 2,
+      people: [
+        { n: 'Tom', note: 'whether Thomas Young was robbed' },
+        { n: 'Marta', note: '' },
+        { n: 'Aisha', note: 'learning a language nobody speaks' }
+      ],
+      late: { n: 'Callum', note: 'the Rosetta Stone being smaller than I expected' },
+      pair: 'Robin', card: { word: 'Ibis', colour: '#002147' }
+    }
+  ];
+
+  var FLAVOURS = [
+    { id: 'count',  n: 1, name: 'Count only',    tests: 'Others see nothing of you. The control.' },
+    { id: 'coffee', n: 2, name: 'Group coffee',  tests: 'Others at the coffee see your first name.' },
+    { id: 'note',   n: 3, name: 'Coffee + note', tests: 'Others at the coffee see your first name and one line.' },
+    { id: 'pair',   n: 4, name: 'Pairing',       tests: 'One person is told your first name.' }
+  ];
+  var MOMENTS = [
+    { id: 'before', name: 'Before the lecture' },
+    { id: 'night',  name: 'As it ends' },
+    { id: 'after',  name: 'The day after' }
+  ];
+  var VIEWS = [
+    { id: 'you',      name: 'You' },
+    { id: 'meetup',   name: 'Someone meeting you' },
+    { id: 'everyone', name: 'Everyone else' }
+  ];
+
+  /* ------------------------------------------------------------------------
+     State. Kept in this browser only. Each version keeps its own answers,
+     so the versions can be compared without one leaking into another.
+     ------------------------------------------------------------------------ */
+  var KEY = 'll-meetups-r0.1';
+  var S = load();
+  var errors = {};      // transient: 'flavour|slug' -> message
+  var lastFocus = null; // data-k of the control to refocus after a redraw
+
+  function fresh() { return { flavour: 'coffee', moment: 'before', view: 'you', name: '', per: {} }; }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) { return Object.assign(fresh(), JSON.parse(raw)); }
+    } catch (e) { /* private browsing or file access blocked: carry on without saving */ }
+    return fresh();
+  }
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* see load() */ }
+  }
+  function st(f, slug) {
+    var k = f + '|' + slug;
+    if (!S.per[k]) { S.per[k] = {}; }
+    return S.per[k];
+  }
+
+  /* ------------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------------ */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function lectureBySlug(slug) {
+    for (var i = 0; i < LECTURES.length; i++) { if (LECTURES[i].slug === slug) { return LECTURES[i]; } }
+    return null;
+  }
+  function dateFor(lec) {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + lec.offset);
+    while (d.getDay() !== lec.dow) { d.setDate(d.getDate() + 1); }
+    return d;
+  }
+  function fmtDate(d) {
+    return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  function fmtTime(hhmm, addMinutes) {
+    var parts = hhmm.split(':');
+    var mins = Number(parts[0]) * 60 + Number(parts[1]) + (addMinutes || 0);
+    var h = Math.floor(mins / 60) % 24, m = mins % 60;
+    var suffix = h >= 12 ? 'pm' : 'am';
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + (m ? '.' + (m < 10 ? '0' + m : m) : '') + suffix;
+  }
+  function endTime(lec) { return fmtTime(lec.time, lec.duration); }
+  function people(n) { return n + (n === 1 ? ' person' : ' people'); }
+  function isAre(n) { return n === 1 ? 'is' : 'are'; }
+  function joinNames(list) {
+    if (list.length <= 1) { return list.join(''); }
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+  function myName() { return S.name ? esc(S.name) : 'your first name'; }
+  function group(lec, s) { return s.late ? lec.people.concat([lec.late]) : lec.people; }
+  function goingCount(lec, s) { return lec.going + (s.going ? 1 : 0); }
+  function act(name, label, cls, k) {
+    return '<button type="button" class="' + (cls || 'mu-btn') + '" data-act="' + name + '" data-k="' + (k || name) + '">' + label + '</button>';
+  }
+  function protoNote(html) { return '<div class="proto-note"><strong>Prototype:</strong> ' + html + '</div>'; }
+
+  /* ------------------------------------------------------------------------
+     The meet-up box, as you see it
+     ------------------------------------------------------------------------ */
+  function goingLine(f, lec, s) {
+    var n = goingCount(lec, s);
+    if (S.moment === 'night') {
+      return '<div class="mu-going"><p><strong>' + people(n) + '</strong> from The Lecture List ' + (n === 1 ? 'was' : 'were') + ' here' + (s.going ? ', including you' : '') + '.</p></div>';
+    }
+    if (S.moment === 'after') { return ''; }
+    var right = s.going
+      ? '<span class="mu-ok">You\'re going</span> ' + act('ungoing', 'Undo', 'mu-link')
+      : act('going', 'I\'m going', 'mu-btn mu-btn-secondary mu-btn-small');
+    var privacy = s.going ? '<p class="mu-small" style="flex-basis:100%">Only The Lecture List knows. Nobody else can see that you\'re going.</p>' : '';
+    return '<div class="mu-going"><p><strong>' + people(n) + '</strong> ' + isAre(n) + ' going</p><div>' + right + '</div>' + privacy + '</div>';
+  }
+
+  function nameField(f, lec, hint) {
+    var k = f + '|' + lec.slug;
+    return '<div class="mu-field">' +
+      '<label for="name-' + k + '">Your first name</label>' +
+      '<span class="mu-small">' + hint + '</span>' +
+      '<input type="text" id="name-' + k + '" data-field="name" data-k="name-' + k + '" maxlength="20" autocomplete="given-name" value="' + esc(S.name) + '">' +
+      (errors[k] ? '<p class="mu-error">' + errors[k] + '</p>' : '') +
+      '</div>';
+  }
+
+  function roster(f, lec, s, opts) {
+    opts = opts || {};
+    var rows = group(lec, s).filter(function (p) { return p.n !== opts.leaveOut; }).map(function (p) {
+      var note = '';
+      if (f === 'note') {
+        note = p.note ? '<span class="mu-note">Ask me about ' + esc(p.note) + '</span>' : '<span class="mu-note mu-muted">No line</span>';
+      }
+      return '<li><span class="mu-name">' + p.n + '</span>' + note + '</li>';
+    });
+    if (s.joined) {
+      var mine = '';
+      if (f === 'note') {
+        mine = s.note ? '<span class="mu-note">Ask me about ' + esc(s.note) + '</span>' : '<span class="mu-note mu-muted">No line</span>';
+      }
+      rows.push('<li' + (opts.markYou ? ' class="is-you"' : '') + '><span class="mu-name">' + myName() + (opts.markYou ? '' : ' (you)') + '</span>' + mine + '</li>');
+    }
+    return '<ul class="mu-roster">' + rows.join('') + '</ul>';
+  }
+
+  function noteForm(f, lec, s) {
+    var k = f + '|' + lec.slug;
+    if (s.note && !s.editing) {
+      return '<p class="mu-small">Your line: "Ask me about ' + esc(s.note) + '". ' + act('editnote', 'Change', 'mu-link') + '</p>';
+    }
+    return '<div class="mu-field">' +
+      '<label for="note-' + k + '">One line about this lecture (optional)</label>' +
+      '<span class="mu-small">Only the others at this coffee see it. It is deleted the day after.</span>' +
+      '<div class="mu-prefix"><span>Ask me about</span>' +
+      '<input type="text" id="note-' + k + '" data-field="note" data-k="note-' + k + '" maxlength="60" value="' + esc(s.note || '') + '"></div>' +
+      '<div class="mu-actions">' + act('savenote', 'Save my line', 'mu-btn mu-btn-small') + '</div>' +
+      '</div>';
+  }
+
+  function coffeeYou(f, lec, s) {
+    var g = group(lec, s);
+    var total = g.length + (s.joined ? 1 : 0);
+    var when = 'at about ' + endTime(lec);
+    var html = '';
+
+    if (S.moment === 'after') {
+      if (!s.joined) {
+        return '<h3>Coffee afterwards</h3><p>This lecture has finished. You didn\'t join the coffee, so there is nothing to follow up and nothing kept about you.</p>';
+      }
+      return followUp(f, lec, s, g.map(function (p) { return p.n; }));
+    }
+
+    html += '<h3>Coffee afterwards</h3>';
+    if (!s.joined) {
+      html += S.moment === 'night'
+        ? '<p><strong>' + people(g.length) + '</strong> ' + isAre(g.length) + ' meeting in ' + lec.point + ' now.</p>'
+        : '<p><strong>' + people(g.length) + '</strong> ' + isAre(g.length) + ' meeting in ' + lec.point + ' after the lecture, ' + when + '.</p>';
+      if (f === 'note') {
+        var withNotes = g.filter(function (p) { return p.note; }).length;
+        html += '<p class="mu-small">' + withNotes + ' of them left a line about what they\'d like to talk about. Join to read them.</p>';
+      }
+      html += '<p class="mu-small">No names are shown until you join.</p>';
+      html += nameField(f, lec, 'Shown only to the others at this coffee, and only for this coffee.');
+      html += '<div class="mu-actions">' + act('join', 'Join the coffee') + '</div>';
+      return html;
+    }
+
+    html += S.moment === 'night'
+      ? '<p><span class="mu-ok">The coffee is on.</span> ' + total + ' of you are meeting in ' + lec.point + ' now. Look for the Lecture List card.</p>'
+      : '<p><span class="mu-ok">You\'re in.</span> ' + total + ' of you are meeting in ' + lec.point + ' after the lecture, ' + when + '.</p>';
+    if (s.late && !s.lateSeen) { html += '<p class="mu-flash">' + lec.late.n + ' has just joined.</p>'; }
+    html += roster(f, lec, s);
+    if (f === 'note' && S.moment === 'before') { html += noteForm(f, lec, s); }
+    html += '<div class="mu-actions">' + act('leave', S.moment === 'night' ? 'I can\'t make it' : 'Leave the coffee', 'mu-btn mu-btn-secondary mu-btn-small') + '</div>';
+    html += '<p class="mu-small" style="margin-top:0.75rem">No messages, no profiles. The list is deleted the day after.</p>';
+    return html;
+  }
+
+  function pairYou(f, lec, s) {
+    var html = '';
+    if (S.moment === 'before') {
+      html += '<h3>Meet one other person</h3>';
+      if (!s.joined) {
+        html += '<p>We can introduce you to one other person who is going. You each get a first name and a place to meet afterwards. Nothing else.</p>';
+        html += '<p class="mu-small">' + people(lec.asked) + ' ' + (lec.asked === 1 ? 'has' : 'have') + ' asked so far. You don\'t choose who, and neither do they.</p>';
+        html += nameField(f, lec, 'The only thing the other person is told about you.');
+        html += '<div class="mu-actions">' + act('join', 'Ask for an introduction') + '</div>';
+        return html;
+      }
+      html += '<p><span class="mu-ok">You\'ve asked for an introduction.</span> We\'ll tell you who by 4pm on the day. Until then nobody knows you asked.</p>';
+      html += '<div class="mu-actions">' + act('leave', 'Withdraw', 'mu-btn mu-btn-secondary mu-btn-small') + '</div>';
+      return html;
+    }
+    if (S.moment === 'night') {
+      if (!s.joined) {
+        return '<h3>Meet one other person</h3><p>Introductions for this lecture closed at 4pm.</p>';
+      }
+      if (s.cancelled) {
+        return '<h3>Meet one other person</h3><p>We\'ve told ' + lec.pair + ' you can\'t make it. No reason was given.</p>' +
+          protoNote(act('uncancel', 'Undo', 'mu-link') + ' to see the introduction again.');
+      }
+      html += '<h3>You\'ve been introduced to ' + lec.pair + '</h3>';
+      html += '<p>Meet in ' + lec.point + ' at about ' + endTime(lec) + '. You\'ll both have this card on your phone:</p>';
+      html += card(lec);
+      html += '<p class="mu-small">' + lec.pair + ' has been told your first name, <strong>' + myName() + '</strong>. Nothing else.</p>';
+      html += '<div class="mu-actions">' + act('cancel', 'I can\'t make it', 'mu-btn mu-btn-secondary mu-btn-small') + '</div>';
+      return html;
+    }
+    if (!s.joined || s.cancelled) {
+      return '<h3>Meet one other person</h3><p>This lecture has finished. ' + (s.cancelled ? 'You didn\'t meet ' + lec.pair + ', so there is nothing to follow up.' : 'You didn\'t ask for an introduction, so nothing is kept about you.') + '</p>';
+    }
+    return followUp(f, lec, s, [lec.pair]);
+  }
+
+  function card(lec) {
+    return '<div class="mu-card" style="background:' + lec.card.colour + '">' + lec.card.word + '<small>Show this to find each other</small></div>';
+  }
+
+  // The step after the coffee: a mutual opt-in to keep talking.
+  function followUp(f, lec, s, names) {
+    var html = '<h3>Keep talking?</h3>';
+    if (!s.sent) {
+      html += names.length === 1
+        ? '<p>You met ' + names[0] + ' after the lecture. Would you like to keep talking?</p>'
+        : '<p>You had coffee with ' + joinNames(names) + '. Tick anyone you\'d like to keep talking to.</p>';
+      html += names.map(function (n) {
+        return '<label class="mu-check"><input type="checkbox" data-keep="' + n + '"> ' + n + '</label>';
+      }).join('');
+      html += '<p class="mu-small">They only find out if they tick you too. If you tick nobody, nobody is told anything.</p>';
+      html += '<div class="mu-actions">' + act('sendkeep', 'Send') + '</div>';
+      return html;
+    }
+    var picked = s.keep || [];
+    var mutual = picked.length && !s.alt ? picked[0] : null;
+    if (mutual) {
+      html += '<p><span class="mu-ok">' + mutual + ' said the same.</span> You can now message each other.</p>';
+      if (picked.length > 1) { html += '<p class="mu-small">Nothing from ' + joinNames(picked.slice(1)) + '. They aren\'t told that you ticked them.</p>'; }
+    } else if (picked.length) {
+      html += '<p>No match this time. ' + joinNames(picked) + ' ' + (picked.length === 1 ? 'isn\'t' : 'aren\'t') + ' told that you ticked them.</p>';
+    } else {
+      html += '<p>You didn\'t tick anyone. Nobody is told anything.</p>';
+    }
+    html += '<p class="mu-small">Everything else from this meet-up has now been deleted.</p>';
+    html += protoNote((picked.length ? act('altoutcome', s.alt ? 'Show a match' : 'Show no match', 'mu-link') + ' or ' : '') + act('unsend', 'answer again', 'mu-link') + '. The prototype stops here: there is no messaging.');
+    return html;
+  }
+
+  function youBox(f, lec) {
+    var s = st(f, lec.slug);
+    var top = goingLine(f, lec, s);
+    if (f === 'count') {
+      if (S.moment === 'after') {
+        return '<h3>Who went</h3><p>This lecture has finished. ' + (s.going ? 'Your "I\'m going" has been forgotten.' : 'Nothing is kept about you.') + '</p>';
+      }
+      return top;
+    }
+    return top + (f === 'pair' ? pairYou(f, lec, s) : coffeeYou(f, lec, s));
+  }
+
+  /* ------------------------------------------------------------------------
+     The same box as someone else sees it
+     ------------------------------------------------------------------------ */
+  function otherBox(f, lec, view) {
+    var s = st(f, lec.slug);
+    var n = goingCount(lec, s);
+    var html = '';
+
+    if (view === 'everyone') {
+      html += '<p class="mu-seenby">What everyone else sees</p>';
+      if (S.moment === 'after') {
+        return html + '<p>Nothing. The lecture has finished and the counts have gone.</p>';
+      }
+      html += '<p><strong>' + people(n) + '</strong> ' + isAre(n) + ' going.</p>';
+      if (f === 'coffee' || f === 'note') {
+        var total = group(lec, s).length + (s.joined ? 1 : 0);
+        html += '<p><strong>' + people(total) + '</strong> ' + isAre(total) + ' meeting in ' + lec.point + ' afterwards.</p>';
+      }
+      if (f === 'pair') { html += '<p>We can introduce you to one other person who is going.</p>'; }
+      html += '<p class="mu-legend">' + (s.going || s.joined
+        ? 'You are counted in ' + (s.joined && f !== 'pair' ? 'those numbers' : 'that number') + '. No name, no line, nothing else.'
+        : 'You aren\'t in these numbers. You haven\'t done anything on this lecture yet.') + '</p>';
+      return html;
+    }
+
+    // view === 'meetup'
+    if (f === 'count') {
+      return '<p class="mu-seenby">What someone meeting you sees</p><p>There is no meet-up in this version, so nobody is in this position. Other people only ever see the count.</p>';
+    }
+
+    if (f === 'pair') {
+      html += '<p class="mu-seenby">What ' + lec.pair + ' sees</p>';
+      if (!s.joined) {
+        return html + '<p>Nothing about you. You haven\'t asked for an introduction.</p>';
+      }
+      if (S.moment === 'before') {
+        return html + '<h3>Meet one other person</h3><p>You\'ve asked for an introduction. We\'ll tell you who by 4pm on the day.</p>' +
+          '<p class="mu-legend">' + lec.pair + ' doesn\'t know it will be you. Nothing of yours is shown yet.</p>';
+      }
+      if (s.cancelled) {
+        return html + '<h3>Meet one other person</h3><p><span class="is-you">' + myName() + '</span> can\'t make it. We\'re sorry. It\'s too late to introduce you to someone else for this lecture.</p>' + legend();
+      }
+      if (S.moment === 'night') {
+        return html + '<h3>You\'ve been introduced to <span class="is-you">' + myName() + '</span></h3>' +
+          '<p>Meet in ' + lec.point + ' at about ' + endTime(lec) + '. You\'ll both have this card on your phone:</p>' + card(lec) + legend();
+      }
+      return html + '<h3>Keep talking?</h3><p>You met <span class="is-you">' + myName() + '</span> after the lecture. Would you like to keep talking?</p>' +
+        '<label class="mu-check"><input type="checkbox" disabled> <span class="is-you">' + myName() + '</span></label>' +
+        '<p class="mu-legend">' + lec.pair + ' is asked the same question as you, and can\'t see your answer unless both of you say yes.</p>';
+    }
+
+    // Group coffee and coffee + note: seen by the first person on the list.
+    var persona = lec.people[0].n;
+    html += '<p class="mu-seenby">What ' + persona + ' sees</p>';
+    if (!s.joined) {
+      html += '<h3>Coffee afterwards</h3>' + roster(f, lec, s, { leaveOut: persona });
+      return html + '<p class="mu-legend">' + persona + ' has joined the coffee. You don\'t appear, because you haven\'t.</p>';
+    }
+    if (S.moment === 'after') {
+      var others = group(lec, s).map(function (p) { return p.n; }).filter(function (x) { return x !== persona; });
+      html += '<h3>Keep talking?</h3><p>Tick anyone you\'d like to keep talking to.</p>';
+      html += others.map(function (x) { return '<label class="mu-check"><input type="checkbox" disabled> ' + x + '</label>'; }).join('');
+      html += '<label class="mu-check"><input type="checkbox" disabled> <span class="is-you">' + myName() + '</span></label>';
+      return html + '<p class="mu-legend">' + persona + ' is asked the same question as you, and can\'t see who you ticked.</p>';
+    }
+    html += '<h3>Coffee afterwards</h3><p>' + (S.moment === 'night' ? 'Meeting in ' + lec.point + ' now.' : 'Meeting in ' + lec.point + ' after the lecture, at about ' + endTime(lec) + '.') + '</p>';
+    html += roster(f, lec, s, { leaveOut: persona, markYou: true });
+    return html + legend();
+  }
+  function legend() { return '<p class="mu-legend"><span class="is-you">Highlighted</span> is everything of yours that this person can see.</p>'; }
+
+  function box(f, lec) {
+    var inner = S.view === 'you' ? youBox(f, lec) : otherBox(f, lec, S.view);
+    if (!inner) { return ''; }
+    return '<section class="mu' + (S.view === 'you' ? '' : ' mu-other') + '" data-f="' + f + '" data-slug="' + lec.slug + '" aria-label="Meeting up">' + inner + '</section>';
+  }
+
+  /* ------------------------------------------------------------------------
+     Pages
+     ------------------------------------------------------------------------ */
+  function sorted() {
+    return LECTURES.slice().sort(function (a, b) { return dateFor(a) - dateFor(b); });
+  }
+
+  function listPage() {
+    var cards = sorted().map(function (lec) {
+      var f = S.flavour === 'all' ? 'coffee' : S.flavour;
+      var n = goingCount(lec, st(f, lec.slug));
+      return '<a class="lecture-card" href="#/lecture/' + lec.slug + '">' +
+        '<div class="lecture-card-image" data-category="' + lec.category + '"><span class="lecture-card-category">' + lec.category + '</span></div>' +
+        '<div class="lecture-card-content">' +
+          '<p class="lecture-card-when">' + fmtDate(dateFor(lec)) + ', ' + fmtTime(lec.time) + '</p>' +
+          '<h2 class="lecture-card-title">' + esc(lec.title) + '</h2>' +
+          '<p class="lecture-card-speakers">' + esc(lec.speaker) + '</p>' +
+          '<p class="lecture-card-synopsis">' + esc(lec.synopsis) + '</p>' +
+          '<div class="lecture-card-meta"><span>' + esc(lec.venue) + '</span><span>' + n + ' going</span></div>' +
+        '</div></a>';
+    }).join('');
+    return '<div class="container"><h1 class="section-title">Coming up</h1><div class="lecture-grid">' + cards + '</div></div>';
+  }
+
+  function lecturePage(lec) {
+    var d = dateFor(lec);
+    var header = '<a class="back-link" href="#/">Back to all lectures</a>' +
+      '<div class="lecture-header">' +
+        '<div class="lecture-meta"><span class="supercategory-badge" data-category="' + lec.category + '">' + lec.category + '</span>' +
+        '<span class="lecture-date">' + fmtDate(d) + ', ' + fmtTime(lec.time) + ' to ' + endTime(lec) + '</span></div>' +
+        '<h1 class="lecture-title">' + esc(lec.title) + '</h1>' +
+        '<div class="lecture-speakers">' + esc(lec.speaker) + '</div>' +
+        '<div class="lecture-topics">' + lec.topics.map(function (t) { return '<span class="topic-tag">' + esc(t) + '</span>'; }).join(' ') + '</div>' +
+      '</div>';
+
+    if (S.flavour === 'all') {
+      var cols = FLAVOURS.map(function (fl) {
+        return '<div class="compare-col"><h2>' + fl.n + '. ' + fl.name + '</h2><p>' + fl.tests + '</p>' +
+          (box(fl.id, lec) || '<section class="mu"><p class="mu-small">Nothing is shown at this point.</p></section>') + '</div>';
+      }).join('');
+      return '<div class="container">' + header + '<div class="compare">' + cols + '</div></div>';
+    }
+
+    var details = '<div class="info-box"><h3>Event details</h3>' +
+      '<div class="info-item"><strong>Venue</strong><div>' + esc(lec.venue) + ', ' + esc(lec.city) + (lec.postcode ? ' ' + lec.postcode : '') + '</div></div>' +
+      '<div class="info-item"><strong>Organised by</strong><div>' + esc(lec.organiser) + '</div></div>' +
+      '<div class="info-item"><strong>Duration</strong><div>' + lec.duration + ' minutes</div></div>' +
+      '<div class="info-item"><strong>Ticket cost</strong><div>' + esc(lec.cost) + '</div></div>' +
+      '</div>';
+
+    return '<div class="container">' + header +
+      '<div class="lecture-content">' +
+        '<div class="lecture-main">' +
+          '<div class="lecture-synopsis"><h2>Synopsis</h2><p>' + esc(lec.synopsis) + '</p></div>' +
+          '<div class="lecture-body"><h2>Description</h2>' + lec.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '</div>' +
+        '<aside class="lecture-sidebar">' + box(S.flavour, lec) + details + '</aside>' +
+      '</div></div>';
+  }
+
+  function seg(label, key, options, current) {
+    return '<div class="proto-group"><span>' + label + '</span><div class="seg" role="group" aria-label="' + label + '">' +
+      options.map(function (o) {
+        return '<button type="button" data-set="' + key + '" data-val="' + o.id + '" data-k="' + key + '-' + o.id + '" aria-pressed="' + (current === o.id) + '">' + (o.n ? o.n + '. ' : '') + o.name + '</button>';
+      }).join('') + '</div></div>';
+  }
+
+  function renderBar() {
+    var flavours = FLAVOURS.concat([{ id: 'all', name: 'All four side by side' }]);
+    document.getElementById('bar').innerHTML = '<div class="container">' +
+      '<strong>Prototype controls</strong>' +
+      seg('Version', 'flavour', flavours, S.flavour) +
+      seg('Pretend it is', 'moment', MOMENTS, S.moment) +
+      seg('Seen by', 'view', VIEWS, S.view) +
+      '<button type="button" class="proto-reset" data-act="reset" data-k="reset">Start again</button>' +
+      '</div>';
+  }
+
+  function render() {
+    renderBar();
+    var hash = window.location.hash || '#/';
+    var m = hash.match(/^#\/lecture\/(.+)$/);
+    var lec = m ? lectureBySlug(m[1]) : null;
+    document.getElementById('app').innerHTML = lec ? lecturePage(lec) : listPage();
+    document.title = (lec ? lec.title + ' | ' : '') + 'Meet-ups prototype r0.1 | The Lecture List';
+    if (lastFocus) {
+      var el = document.querySelector('[data-k="' + lastFocus + '"]');
+      if (el) { el.focus(); }
+      lastFocus = null;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Actions
+     ------------------------------------------------------------------------ */
+  function typing() {
+    var el = document.activeElement;
+    return el && el.tagName === 'INPUT' && el.type === 'text';
+  }
+
+  function scheduleLateJoiner(f, slug) {
+    window.setTimeout(function () {
+      var s = st(f, slug);
+      if (!s.joined || s.late || S.moment !== 'before') { return; }
+      s.late = true;
+      save();
+      if (!typing()) { render(); }
+    }, 6000);
+  }
+
+  function handle(action, boxEl) {
+    if (action === 'reset') {
+      S = fresh(); errors = {}; save(); window.location.hash = '#/'; render(); window.scrollTo(0, 0);
+      return;
+    }
+    if (!boxEl) { return; }
+    var f = boxEl.getAttribute('data-f'), slug = boxEl.getAttribute('data-slug');
+    var s = st(f, slug), k = f + '|' + slug;
+    var field = function (name) { var el = boxEl.querySelector('[data-field="' + name + '"]'); return el ? el.value.trim() : ''; };
+
+    switch (action) {
+      case 'going': s.going = true; lastFocus = 'ungoing'; break;
+      case 'ungoing':
+        s.going = false; lastFocus = 'going';
+        break;
+      case 'join':
+        var name = field('name');
+        if (!name) { errors[k] = 'Enter a first name'; lastFocus = 'name-' + k; break; }
+        delete errors[k];
+        S.name = name; s.joined = true; s.going = true; s.cancelled = false;
+        if (f !== 'pair') { scheduleLateJoiner(f, slug); }
+        lastFocus = f === 'note' ? 'note-' + k : 'leave';
+        break;
+      case 'leave':
+        S.per[k] = { going: s.going }; lastFocus = 'name-' + k;
+        break;
+      case 'savenote': s.note = field('note'); s.editing = false; if (s.late) { s.lateSeen = true; } lastFocus = 'editnote'; break;
+      case 'editnote': s.editing = true; lastFocus = 'note-' + k; break;
+      case 'cancel': s.cancelled = true; lastFocus = 'uncancel'; break;
+      case 'uncancel': s.cancelled = false; lastFocus = 'cancel'; break;
+      case 'sendkeep':
+        s.keep = Array.prototype.map.call(boxEl.querySelectorAll('[data-keep]:checked'), function (el) { return el.getAttribute('data-keep'); });
+        s.sent = true; s.alt = false; lastFocus = 'unsend';
+        break;
+      case 'altoutcome': s.alt = !s.alt; lastFocus = 'altoutcome'; break;
+      case 'unsend': s.sent = false; s.keep = []; break;
+    }
+    save();
+    render();
+  }
+
+  document.addEventListener('click', function (e) {
+    var setter = e.target.closest('[data-set]');
+    if (setter) {
+      S[setter.getAttribute('data-set')] = setter.getAttribute('data-val');
+      lastFocus = setter.getAttribute('data-k');
+      save(); render();
+      return;
+    }
+    var btn = e.target.closest('[data-act]');
+    if (btn) { handle(btn.getAttribute('data-act'), btn.closest('.mu')); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input[data-field]')) { return; }
+    var boxEl = e.target.closest('.mu');
+    handle(e.target.getAttribute('data-field') === 'note' ? 'savenote' : 'join', boxEl);
+  });
+
+  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+
+  render();
+})();
+</script>
+</body>
+</html>

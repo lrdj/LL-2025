@@ -6,10 +6,7 @@
   onReady(() => {
     const container = byId('speaker-container');
     if (!container) return;
-    const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug');
-    if (!slug) { setHTML('speaker-container', '<div class="error">No speaker specified</div>'); return; }
-    loadSpeaker(slug);
+    loadSpeaker();
   });
 
   async function ensureLoader() {
@@ -23,14 +20,18 @@
     return false;
   }
 
-  async function loadSpeaker(slug) {
+  async function loadSpeaker() {
     try {
       const params = new URLSearchParams(window.location.search);
       const forceLegacy = params.get('legacy') === '1';
 
       await ensureLoader();
-      const speaker = await DataLoader.loadSpeaker(slug);
-      if (!speaker) { setHTML('speaker-container', '<div class="error">Speaker not found</div>'); return; }
+      const speaker = await window.__LL__.openRecord({
+        loader: DataLoader, type: 'speakers', containerId: 'speaker-container', noun: 'speaker',
+        urlFor: window.__LL__.speakerUrl,
+        describe: s => s.name
+      });
+      if (!speaker) return;
 
       let speakerLectures = null;
       if (!forceLegacy) {
@@ -38,14 +39,13 @@
           const idxResp = await fetch(rel('/assets/data/index_speaker_lectures.json'));
           if (idxResp.ok) {
             const indexMap = await idxResp.json();
-            const slugs = indexMap[String(speaker.id)] || [];
-            speakerLectures = await DataLoader.loadLecturesBySlugs(slugs);
+            speakerLectures = await DataLoader.loadLecturesByUids(indexMap[speaker.uid] || []);
           }
         } catch(_) {}
       }
       if (!speakerLectures) {
         const all = await DataLoader.loadAllLectures();
-        speakerLectures = (all || []).filter(lec => lec.speakers && lec.speakers.some(s => s.id === speaker.id));
+        speakerLectures = (all || []).filter(lec => lec.speakers && lec.speakers.some(s => s.uid === speaker.uid));
       }
 
       renderSpeaker(speaker, speakerLectures);
@@ -107,7 +107,7 @@
               return `
                 <div class="lecture-item">
                   <div class="lecture-item-header">
-                    <h3 class="lecture-item-title"><a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a></h3>
+                    <h3 class="lecture-item-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
                   ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${lecture.synopsis}</p>` : ''}

@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Generate reverse index files mapping entities to lecture slugs.
- * - index_topic_lectures.json: topic_id -> [lecture_slugs]
- * - index_speaker_lectures.json: speaker_id -> [lecture_slugs]
- * - index_institution_lectures.json: institution_id -> [lecture_slugs] (venue and organizer)
+ * Generate reverse index files listing the lectures for each topic, speaker
+ * and institution. Lectures are named by UID (see scripts/assign_uids.js).
+ *
+ * - index_topic_lectures.json:       topic number    -> [lecture UIDs]
+ * - index_speaker_lectures.json:     speaker UID     -> [lecture UIDs]
+ * - index_institution_lectures.json: institution UID -> [lecture UIDs]
+ *   (an institution's list covers lectures it hosted and lectures it organised)
  */
 
 const fs = require('fs');
@@ -21,6 +24,11 @@ function writeJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data));
 }
 
+function add(map, key, lectureUid) {
+  const list = (map[key] ||= []);
+  if (list[list.length - 1] !== lectureUid) list.push(lectureUid);
+}
+
 function main() {
   if (!fs.existsSync(LECTURES)) {
     console.error(`[error] Source not found: ${path.relative(process.cwd(), LECTURES)}`);
@@ -31,46 +39,33 @@ function main() {
     console.error('[error] lectures.json is not an array');
     process.exit(1);
   }
+  if (lectures.length && !lectures[0].uid) {
+    console.error('[error] lectures have no uid. Run scripts/assign_uids.js first (npm run data:tidy).');
+    process.exit(1);
+  }
 
-  const topicMap = Object.create(null);        // topic_id -> [slug]
-  const speakerMap = Object.create(null);      // speaker_id -> [slug]
-  const institutionMap = Object.create(null);  // institution_id -> [slug]
+  const topicMap = Object.create(null);
+  const speakerMap = Object.create(null);
+  const institutionMap = Object.create(null);
 
   for (const lec of lectures) {
-    const slug = lec?.slug;
-    if (!slug) continue;
+    const lectureUid = lec && lec.uid;
+    if (!lectureUid) continue;
 
-    // Topics
-    if (Array.isArray(lec.topics)) {
-      for (const t of lec.topics) {
-        const id = t && (t.id ?? t.topic_id);
-        if (id == null) continue;
-        const key = String(id);
-        (topicMap[key] ||= []).push(slug);
-      }
+    for (const t of lec.topics || []) {
+      if (t && t.id != null) add(topicMap, String(t.id), lectureUid);
     }
 
-    // Speakers
-    if (Array.isArray(lec.speakers)) {
-      for (const s of lec.speakers) {
-        const id = s && (s.id ?? s.speaker_id);
-        if (id == null) continue;
-        const key = String(id);
-        (speakerMap[key] ||= []).push(slug);
-      }
+    // Placeholder speakers have no uid and no page, so they are not indexed.
+    for (const s of lec.speakers || []) {
+      if (s && s.uid) add(speakerMap, s.uid, lectureUid);
     }
 
-    // Institutions: venue + organizer
     for (const inst of [lec.venue, lec.organizer]) {
-      if (!inst) continue;
-      const id = inst && (inst.id ?? inst.institution_id);
-      if (id == null) continue;
-      const key = String(id);
-      (institutionMap[key] ||= []).push(slug);
+      if (inst && inst.uid) add(institutionMap, inst.uid, lectureUid);
     }
   }
 
-  // Write files
   writeJson(path.join(DATA_DIR, 'index_topic_lectures.json'), topicMap);
   writeJson(path.join(DATA_DIR, 'index_speaker_lectures.json'), speakerMap);
   writeJson(path.join(DATA_DIR, 'index_institution_lectures.json'), institutionMap);
@@ -83,4 +78,3 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.stack || e.message); process.exit(1); }
 }
-

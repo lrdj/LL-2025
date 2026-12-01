@@ -35,13 +35,13 @@
           const idxResp = await fetch(rel('/assets/data/index_topic_lectures.json'));
           if (idxResp.ok) {
             const indexMap = await idxResp.json();
-            const slugs = indexMap[String(topicId)] || [];
+            const lectureUids = indexMap[String(topicId)] || [];
             if (typeof DataLoader === 'undefined') {
               await loadScript(rel('/assets/data/data-loader.js'));
             }
             if (typeof DataLoader !== 'undefined') {
               DataLoader.baseUrl = rel('/assets/data');
-              topicLectures = await DataLoader.loadLecturesBySlugs(slugs);
+              topicLectures = await DataLoader.loadLecturesByUids(lectureUids);
             }
           }
         } catch(_) {}
@@ -69,7 +69,7 @@
 
     const speakersMap = new Map();
     (lectures || []).forEach(lecture => {
-      (lecture.speakers || []).forEach(s => { if (!speakersMap.has(s.id)) speakersMap.set(s.id, s); });
+      (lecture.speakers || []).forEach(s => { if (!s.placeholder && !speakersMap.has(s.id)) speakersMap.set(s.id, s); });
     });
     const uniqueSpeakers = Array.from(speakersMap.values());
 
@@ -107,13 +107,13 @@
               return `
                 <div class="lecture-item">
                   <div class="lecture-item-header">
-                    <h3 class="lecture-item-title"><a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a></h3>
+                    <h3 class="lecture-item-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
-                  ${(lecture.speakers && lecture.speakers.length) ? `<div class="lecture-item-speakers">${lecture.speakers.map(s => `<a href=\"${rel('/speaker/')}?slug=${s.slug}\" class=\"speaker-link\">${s.name}</a>`).join(', ')}</div>` : ''}
+                  ${(lecture.speakers && lecture.speakers.length) ? `<div class="lecture-item-speakers">${lecture.speakers.map(s => window.__LL__.speakerLink(s)).join(', ')}</div>` : ''}
                   ${lecture.synopsis ? `<p class="lecture-item-synopsis">${lecture.synopsis}</p>` : ''}
                   <div class="lecture-item-meta">
-                    ${lecture.venue ? `<span class=\"venue-name\"><a href=\"${rel('/institution/')}?id=${lecture.venue.id}&slug=${lecture.venue.slug}\">${lecture.venue.name}</a></span>` : ''}
+                    ${lecture.venue ? `<span class=\"venue-name\"><a href=\"${window.__LL__.institutionUrl(lecture.venue)}\">${lecture.venue.name}</a></span>` : ''}
                     ${lecture.supercategory ? `<span class=\"category-badge\" data-category=\"${lecture.supercategory}\">${lecture.supercategory}</span>` : ''}
                   </div>
                 </div>`;

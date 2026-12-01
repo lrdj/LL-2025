@@ -104,7 +104,7 @@
             </div>
             <div class="lecture-card-content">
               <h3 class="lecture-card-title">
-                <a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a>
+                <a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a>
               </h3>
               ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
               ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 120)}...</p>` : ''}
@@ -186,9 +186,9 @@
       return mapped >= window.start && mapped <= window.end;
     }
 
-    function pickToday(lectures, now, curatedSlug) {
+    function pickToday(lectures, now, curatedUid) {
       const nowMD = { m: now.getUTCMonth() + 1, d: now.getUTCDate() };
-      if (curatedSlug && lectures.bySlug[curatedSlug]) return lectures.bySlug[curatedSlug];
+      if (curatedUid && lectures.byUid[curatedUid]) return lectures.byUid[curatedUid];
       const sameMD = lectures.list
         .filter(l => l.dateParts && l.dateParts.m === nowMD.m && l.dateParts.d === nowMD.d)
         .sort((a,b) => (b.dateParts?.y||0) - (a.dateParts?.y||0));
@@ -204,9 +204,9 @@
       return best || lectures.list[0];
     }
 
-    function pickThisWeek(lectures, now, curatedSlugs) {
-      if (Array.isArray(curatedSlugs) && curatedSlugs.length) {
-        const arr = curatedSlugs.map(s => lectures.bySlug[s]).filter(Boolean);
+    function pickThisWeek(lectures, now, curatedUids) {
+      if (Array.isArray(curatedUids) && curatedUids.length) {
+        const arr = curatedUids.map(s => lectures.byUid[s]).filter(Boolean);
         if (arr.length) return arr.slice(0, 3);
       }
       const ww = weekWindow(now);
@@ -231,7 +231,7 @@
             <span class="lecture-card-category">${lecture.supercategory}</span>
           </div>
           <div class="lecture-card-content">
-            <h3 class="lecture-card-title"><a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a></h3>
+            <h3 class="lecture-card-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
             ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
             ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 120)}...</p>` : ''}
             <div class="lecture-card-meta"><span>${dateStr}</span></div>
@@ -242,7 +242,7 @@
     function renderWeekList(lectures) {
       const items = lectures.map(l => `
         <li>
-          <a href="${rel('/lecture/')}?slug=${l.slug}">${l.title}</a>
+          <a href="${window.__LL__.lectureUrl(l)}">${window.__LL__.lectureTitle(l)}</a>
           <span class="week-item-meta">${l.dateParts ? new Date(l.dateParts.dt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}</span>
         </li>
       `).join('');
@@ -255,15 +255,15 @@
     ])
     .then(([lectures, highlights]) => {
       const list = (lectures || []).map(l => ({ ...l, dateParts: parseDate(l.date || '') }));
-      const bySlug = Object.fromEntries(list.map(l => [l.slug, l]));
+      const byUid = Object.fromEntries(list.map(l => [l.uid, l]));
       const now = getNowDate();
 
-      const editorsPick = (highlights.editors_pick && highlights.editors_pick.slug && bySlug[highlights.editors_pick.slug])
-        ? bySlug[highlights.editors_pick.slug]
+      const editorsPick = (highlights.editors_pick && highlights.editors_pick.uid && byUid[highlights.editors_pick.uid])
+        ? byUid[highlights.editors_pick.uid]
         : list.filter(l => l.image_id && l.dateParts).sort((a,b) => b.dateParts.dt - a.dateParts.dt)[0] || list[0];
 
-      const todayPick = pickToday({ list, bySlug }, now, highlights.today || null);
-      const weekPicks = pickThisWeek({ list, bySlug }, now, highlights.this_week || []);
+      const todayPick = pickToday({ list, byUid }, now, highlights.today || null);
+      const weekPicks = pickThisWeek({ list, byUid }, now, highlights.this_week || []);
 
       function toISODate(d) {
         const y = d.getUTCFullYear();

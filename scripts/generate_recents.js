@@ -27,7 +27,7 @@ function toDateSafe(lecture) {
 
 function toRecentShape(l) {
   return {
-    slug: l.slug,
+    uid: l.uid,
     title: l.title,
     date: l.date || null,
     added: l.added || null,
@@ -39,6 +39,7 @@ function toRecentShape(l) {
       : [],
     // Short synopsis is used for the card excerpt
     synopsis: l.synopsis || null,
+    ...(l.cancelled ? { cancelled: true } : {}),
   };
 }
 

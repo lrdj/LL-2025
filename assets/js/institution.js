@@ -6,11 +6,7 @@
   onReady(() => {
     const container = byId('institution-container');
     if (!container) return;
-    const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('slug');
-    const instIdParam = parseInt(urlParams.get('id'));
-    if (!slug && !instIdParam) { setHTML('institution-container', '<div class="error">No institution specified</div>'); return; }
-    loadInstitution(slug, instIdParam);
+    loadInstitution();
   });
 
   async function ensureLoader() {
@@ -24,60 +20,43 @@
     return false;
   }
 
-  async function loadInstitution(slug, instIdParam) {
+  async function loadInstitution() {
     try {
       const params = new URLSearchParams(window.location.search);
       const forceLegacy = params.get('legacy') === '1';
 
       await ensureLoader();
-      const institution = instIdParam ? await DataLoader.loadInstitutionById(instIdParam) : await DataLoader.loadInstitution(slug);
-      if (!institution) { setHTML('institution-container', '<div class="error">Institution not found</div>'); return; }
+      const institution = await window.__LL__.openRecord({
+        loader: DataLoader, type: 'institutions', containerId: 'institution-container', noun: 'institution',
+        urlFor: window.__LL__.institutionUrl,
+        describe: i => [i.name, i.address1, i.city, i.postcode].filter(Boolean).join(', ')
+      });
+      if (!institution) return;
 
-      const instId = institution.id;
-      const instSlug = (institution.slug || '').toLowerCase();
-
-      let allInstitutionLectures = null;
-      let asVenue = [];
-      let asOrganizer = [];
-
+      // Lectures this institution hosted or organised, each marked with its role.
+      let lectures = null;
       if (!forceLegacy) {
         try {
           const idxResp = await fetch(rel('/assets/data/index_institution_lectures.json'));
           if (idxResp.ok) {
             const indexMap = await idxResp.json();
-            const slugs = indexMap[String(instId)] || [];
-            const lectures = await DataLoader.loadLecturesBySlugs(slugs);
-            const lectureIds = new Set();
-            const combined = [];
-            for (const lecture of lectures) {
-              const v = lecture.venue; const o = lecture.organizer;
-              const isVenue = v && ((v.id === instId) || (instSlug && (v.slug || '').toLowerCase() === instSlug));
-              const isOrganizer = o && ((o.id === instId) || (instSlug && (o.slug || '').toLowerCase() === instSlug));
-              const role = isVenue && isOrganizer ? 'both' : isVenue ? 'venue' : isOrganizer ? 'organizer' : null;
-              if (role) {
-                if (!lectureIds.has(lecture.id)) { lectureIds.add(lecture.id); combined.push({ ...lecture, role }); }
-                else if (role === 'both') { const existing = combined.find(l => l.id === lecture.id); if (existing) existing.role = 'both'; }
-              }
-            }
-            allInstitutionLectures = combined;
-            asVenue = combined.filter(l => l.role === 'venue' || l.role === 'both');
-            asOrganizer = combined.filter(l => l.role === 'organizer' || l.role === 'both');
+            lectures = await DataLoader.loadLecturesByUids(indexMap[institution.uid] || []);
           }
         } catch(_) {}
       }
+      if (!lectures) lectures = await DataLoader.loadAllLectures();
 
-      if (!allInstitutionLectures) {
-        const all = await DataLoader.loadAllLectures();
-        asVenue = all.filter(lecture => { const v = lecture.venue; if (!v) return false; const vSlug = (v.slug || '').toLowerCase(); return (v.id === instId) || (instSlug && vSlug === instSlug); });
-        asOrganizer = all.filter(lecture => { const o = lecture.organizer; if (!o) return false; const oSlug = (o.slug || '').toLowerCase(); return (o.id === instId) || (instSlug && oSlug === instSlug); });
-        const lectureIds = new Set();
-        const combined = [];
-        asVenue.forEach(lecture => { if (!lectureIds.has(lecture.id)) { lectureIds.add(lecture.id); combined.push({ ...lecture, role: 'venue' }); }});
-        asOrganizer.forEach(lecture => { if (!lectureIds.has(lecture.id)) { lectureIds.add(lecture.id); combined.push({ ...lecture, role: 'organizer' }); } else { const existing = combined.find(l => l.id === lecture.id); if (existing) existing.role = 'both'; }});
-        allInstitutionLectures = combined;
+      const combined = [];
+      for (const lecture of lectures) {
+        const isVenue = !!(lecture.venue && lecture.venue.uid === institution.uid);
+        const isOrganizer = !!(lecture.organizer && lecture.organizer.uid === institution.uid);
+        if (!isVenue && !isOrganizer) continue;
+        combined.push({ ...lecture, role: isVenue && isOrganizer ? 'both' : isVenue ? 'venue' : 'organizer' });
       }
+      const asVenue = combined.filter(l => l.role === 'venue' || l.role === 'both');
+      const asOrganizer = combined.filter(l => l.role === 'organizer' || l.role === 'both');
 
-      renderInstitution(institution, allInstitutionLectures, asVenue.length, asOrganizer.length);
+      renderInstitution(institution, combined, asVenue.length, asOrganizer.length);
     } catch (err) {
       console.error('Error loading institution:', err);
       setHTML('institution-container', '<div class="error">Error loading institution</div>');
@@ -90,7 +69,7 @@
     (lectures || []).sort((a, b) => new Date(b.date) - new Date(a.date));
 
     const speakersMap = new Map();
-    (lectures || []).forEach(l => (l.speakers || []).forEach(s => { if (!speakersMap.has(s.id)) speakersMap.set(s.id, s); }));
+    (lectures || []).forEach(l => (l.speakers || []).forEach(s => { if (!s.placeholder && !speakersMap.has(s.id)) speakersMap.set(s.id, s); }));
     const uniqueSpeakers = Array.from(speakersMap.values());
 
     const topicsMap = new Map();
@@ -142,7 +121,7 @@
           <div class="institution-speakers">
             <h3>Featured Speakers (${uniqueSpeakers.length})</h3>
             <div class="speakers-list">
-              ${uniqueSpeakers.slice(0,20).map(s => `<a href="${rel('/speaker/')}?slug=${s.slug}" class="speaker-link">${s.name}</a>`).join('')}
+              ${uniqueSpeakers.slice(0,20).map(s => window.__LL__.speakerLink(s)).join('')}
               ${uniqueSpeakers.length > 20 ? `<span class=\"more-speakers\">+${uniqueSpeakers.length - 20} more</span>` : ''}
             </div>
           </div>` : ''}
@@ -155,7 +134,7 @@
               return `
                 <div class="lecture-item">
                   <div class="lecture-item-header">
-                    <h3 class="lecture-item-title"><a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a></h3>
+                    <h3 class="lecture-item-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
                   ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${lecture.synopsis}</p>` : ''}

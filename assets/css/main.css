@@ -616,3 +616,45 @@ a:hover {
 .section-link:hover {
   text-decoration: underline;
 }
+
+/* Cancelled lectures: struck through as on the original site, with a text label */
+.lecture-cancelled-title {
+  text-decoration: line-through;
+  color: var(--color-text-light);
+}
+
+.lecture-cancelled-tag {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: #a12622;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-decoration: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.lecture-cancelled-notice {
+  margin: var(--spacing-sm) 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-left: 4px solid #a12622;
+  background: var(--color-background-alt);
+  color: var(--color-text);
+}
+
+/* Shown when an old address was shared by more than one record */
+.record-choices {
+  max-width: 44rem;
+  padding: var(--spacing-md) 0;
+}
+
+.record-choices ul {
+  margin: var(--spacing-sm) 0 0;
+  padding-left: 1.25rem;
+}
+
+.record-choices li {
+  margin-bottom: 0.5rem;
+}

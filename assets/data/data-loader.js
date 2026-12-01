@@ -1,107 +1,86 @@
-
-// Data loader helper for chunked JSON files
+// Data loader helper for chunked JSON files.
+//
+// Records are looked up by UID, such as lec-nim-16341, spk-nim-15758 or
+// org-nim-704. Each *_index.json file maps a UID to the number of the chunk
+// file that holds the record, so a page fetches one chunk, not the whole set.
 const DataLoader = {
   baseUrl: '/assets/data',
-  
-  // Load multiple lectures by slug, fetching only necessary chunks
-  async loadLecturesBySlugs(slugs) {
-    if (!Array.isArray(slugs) || slugs.length === 0) return [];
-    const index = await this.loadIndex('lectures');
-    // Map slugs -> chunk ids, collect unique chunks
-    const chunkMap = new Map();
-    for (const slug of slugs) {
-      const chunkId = index[slug];
-      if (chunkId === undefined) continue;
-      if (!chunkMap.has(chunkId)) chunkMap.set(chunkId, []);
-      chunkMap.get(chunkId).push(slug);
-    }
-    const results = [];
-    for (const [chunkId, wants] of chunkMap.entries()) {
-      const chunk = await this.loadChunk('lectures', chunkId);
-      // Filter only desired slugs in this chunk
-      const set = new Set(wants);
-      for (const item of chunk) {
-        if (set.has(item.slug)) results.push(item);
-      }
-    }
-    // Keep original order of requested slugs
-    const bySlug = new Map(results.map(r => [r.slug, r]));
-    return slugs.map(s => bySlug.get(s)).filter(Boolean);
-  },
-  
-  // Load lecture by slug
-  async loadLecture(slug) {
-    const index = await this.loadIndex('lectures');
-    const chunkId = index[slug];
-    if (chunkId === undefined) {
-      throw new Error(`Lecture not found: ${slug}`);
-    }
-    const chunk = await this.loadChunk('lectures', chunkId);
-    return chunk.find(item => item.slug === slug);
-  },
-  
-  // Load speaker by slug
-  async loadSpeaker(slug) {
-    const index = await this.loadIndex('speakers');
-    const chunkId = index[slug];
-    if (chunkId === undefined) {
-      throw new Error(`Speaker not found: ${slug}`);
-    }
-    const chunk = await this.loadChunk('speakers', chunkId);
-    return chunk.find(item => item.slug === slug);
-  },
-  
-  // Load institution by slug
-  async loadInstitution(slug) {
-    const index = await this.loadIndex('institutions');
-    const chunkId = index[slug];
-    if (chunkId === undefined) {
-      throw new Error(`Institution not found: ${slug}`);
-    }
-    const chunk = await this.loadChunk('institutions', chunkId);
-    return chunk.find(item => item.slug === slug);
-  },
 
-  // Load institution by numeric id (uses monolith)
-  async loadInstitutionById(id) {
-    const response = await fetch(`${this.baseUrl}/institutions.json`);
-    const all = await response.json();
-    for (const inst of all) {
-      if (inst && inst.id === id) return inst;
-    }
-    throw new Error(`Institution not found by id: ${id}`);
-  },
-  
-  // Load all lectures (for browse/search - still large!)
-  async loadAllLectures() {
-    const response = await fetch(`${this.baseUrl}/lectures.json`);
-    return await response.json();
-  },
-  
+  // type is 'lectures', 'speakers' or 'institutions'
+  PREFIX: { lectures: 'lec', speakers: 'spk', institutions: 'org' },
+
   // Cache for loaded data
   _cache: {},
-  
-  // Load index file
-  async loadIndex(type) {
-    const cacheKey = `${type}_index`;
-    if (this._cache[cacheKey]) {
-      return this._cache[cacheKey];
-    }
-    const response = await fetch(`${this.baseUrl}/${type}_index.json`);
+
+  async _fetchJson(name) {
+    if (this._cache[name]) return this._cache[name];
+    const response = await fetch(`${this.baseUrl}/${name}.json`);
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${name}.json`);
     const data = await response.json();
-    this._cache[cacheKey] = data;
+    this._cache[name] = data;
     return data;
   },
-  
-  // Load chunk file
-  async loadChunk(type, chunkId) {
-    const cacheKey = `${type}_${chunkId}`;
-    if (this._cache[cacheKey]) {
-      return this._cache[cacheKey];
+
+  loadIndex(type) { return this._fetchJson(`${type}_index`); },
+  loadChunk(type, chunkId) { return this._fetchJson(`${type}_${chunkId}`); },
+
+  // One record by UID. Returns null if there is no such record.
+  async loadByUid(type, uid) {
+    const index = await this.loadIndex(type);
+    const chunkId = index[uid];
+    if (chunkId === undefined) return null;
+    const chunk = await this.loadChunk(type, chunkId);
+    return chunk.find(item => item.uid === uid) || null;
+  },
+
+  loadLecture(uid) { return this.loadByUid('lectures', uid); },
+  loadSpeaker(uid) { return this.loadByUid('speakers', uid); },
+  loadInstitution(uid) { return this.loadByUid('institutions', uid); },
+
+  // Several records by UID, fetching only the chunks needed. Keeps the order asked for.
+  async loadManyByUid(type, uids) {
+    if (!Array.isArray(uids) || uids.length === 0) return [];
+    const index = await this.loadIndex(type);
+    const wanted = new Map(); // chunk number -> Set of UIDs
+    for (const uid of uids) {
+      const chunkId = index[uid];
+      if (chunkId === undefined) continue;
+      if (!wanted.has(chunkId)) wanted.set(chunkId, new Set());
+      wanted.get(chunkId).add(uid);
     }
-    const response = await fetch(`${this.baseUrl}/${type}_${chunkId}.json`);
-    const data = await response.json();
-    this._cache[cacheKey] = data;
-    return data;
+    const found = new Map();
+    for (const [chunkId, set] of wanted.entries()) {
+      const chunk = await this.loadChunk(type, chunkId);
+      for (const item of chunk) if (set.has(item.uid)) found.set(item.uid, item);
+    }
+    return uids.map(uid => found.get(uid)).filter(Boolean);
+  },
+
+  loadLecturesByUids(uids) { return this.loadManyByUid('lectures', uids); },
+
+  // Load all lectures (for browse/search - still large!)
+  loadAllLectures() { return this._fetchJson('lectures'); },
+
+  // Work out which record a page address is asking for.
+  //
+  //   ?id=lec-nim-16341        the lasting form
+  //   ?id=704                  a bare number, as old institution links used
+  //   ?slug=conway-hall        an old link; looked up in legacy_slugs_<type>.json
+  //
+  // Returns a list of UIDs: one in the normal case, several when an old slug
+  // was shared by more than one record, none when nothing matches.
+  async resolveAddress(type, params) {
+    const id = (params.get('id') || '').trim();
+    if (id) {
+      if (/^\d+$/.test(id)) return [`${this.PREFIX[type]}-nim-${id}`];
+      return [id];
+    }
+    const slug = (params.get('slug') || '').trim();
+    if (!slug) return [];
+    let lookup;
+    try { lookup = await this._fetchJson(`legacy_slugs_${type}`); } catch (_) { return []; }
+    const match = lookup[slug];
+    if (!match) return [];
+    return Array.isArray(match) ? match : [match];
   }
 };

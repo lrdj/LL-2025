@@ -8,7 +8,12 @@
     "generate:topic-counts": "node scripts/generate_topic_counts.js",
     "generate:reverse-indexes": "node scripts/generate_reverse_indexes.js",
     "generate:data": "npm run generate:recents && npm run generate:topic-counts && npm run generate:reverse-indexes",
-    "redact:data": "node scripts/redact_data.js"
+    "redact:data": "node scripts/redact_data.js",
+    "status:extract": "node scripts/extract_lecture_status.js",
+    "status:apply": "node scripts/apply_lecture_status.js && node scripts/merge_data.js && npm run generate:data",
+    "speakers:placeholders": "node scripts/apply_placeholder_speakers.js && node scripts/merge_data.js && npm run generate:data",
+    "speakers:unattached": "node scripts/remove_unattached_speakers.js && node scripts/merge_data.js && npm run generate:data",
+    "data:tidy": "node scripts/apply_lecture_status.js && node scripts/apply_placeholder_speakers.js && node scripts/remove_unattached_speakers.js && node scripts/assign_uids.js && node scripts/merge_data.js && npm run generate:data"
   },
   "engines": {
     "node": ">=18"

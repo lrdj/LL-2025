@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T10:18:30.890Z",
+        "reason": "Requirement from user: prototype must match the archive's current look; Inter is the typeface in assets/css/main.css"
+      }
+    ]
+  }
+}

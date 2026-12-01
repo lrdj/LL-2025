@@ -61,9 +61,10 @@ A static, client-driven archive of 15,847 public lectures from across the UK (20
 │       ├── lectures_#.json    # Chunked data shards
 │       ├── speakers_#.json    # Chunked data shards
 │       ├── institutions_#.json# Chunked data shards
-│       ├── lectures_index.json      # slug → chunk mapping
-│       ├── speakers_index.json      # slug → chunk mapping
-│       └── institutions_index.json  # slug → chunk mapping
+│       ├── lectures_index.json      # UID → chunk mapping
+│       ├── speakers_index.json      # UID → chunk mapping
+│       ├── institutions_index.json  # UID → chunk mapping
+│       └── legacy_slugs_*.json      # old slug → UID, for old links only
 ├── pages/                     # Client-rendered entity and listing pages
 │   ├── browse.html            # Filter/sort lectures client-side
 │   ├── topics.html            # Topic explorer, counts from lectures.json
@@ -111,14 +112,15 @@ Primary data lives under `assets/data/` and is consumed client-side by pages:
 - `institutions.json` (~1.1MB): Venues and organizations
 - `summary.json`: Aggregate counts; used by the homepage and footer (fetched client-side)
 
-Data is also available in chunked shards with `*_index.json` files mapping `slug → chunk` to enable targeted fetches without loading the entire dataset.
+Data is also available in chunked shards with `*_index.json` files mapping `UID → chunk` to enable targeted fetches without loading the entire dataset.
 
 ### DataLoader helper (client-side)
 
 `assets/data/data-loader.js` provides:
 
 - `DataLoader.baseUrl`: Set at runtime to `{{ site.baseurl }}/assets/data` on entity pages
-- `loadLecture(slug)`, `loadSpeaker(slug)`, `loadInstitution(slug)`: Use `*_index.json` to fetch only the shard containing the requested entity
+- `loadLecture(uid)`, `loadSpeaker(uid)`, `loadInstitution(uid)`: Use `*_index.json` to fetch only the shard containing the requested entity. A UID looks like `lec-nim-16341`, `spk-nim-15758` or `org-nim-704`
+- `resolveAddress(type, params)`: Turns a page address into UIDs, including old `?slug=` links
 - `loadAllLectures()`: Fetches `lectures.json` (used on detail pages to gather related lectures)
 
 ### Data Structure
@@ -126,11 +128,11 @@ Data is also available in chunked shards with `*_index.json` files mapping `slug
 **Lecture:**
 ```json
 {
+  "uid": "lec-nim-16348",
   "id": 16348,
   "title": "The Gendered Brain",
   "synopsis": "...",
-  "slug": "gendered-brain",
-  "speakers": [{"id": 123, "name": "...", "slug": "..."}],
+  "speakers": [{"uid": "spk-nim-123", "id": 123, "name": "..."}],
   "topics": [{"id": 456, "name": "...", "path": "/science/neuroscience"}],
   "supercategory": "science",
   "added": "2018-12-13T13:31:05"

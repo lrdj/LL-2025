@@ -47,7 +47,7 @@
             const speakers = (lecture.speakers || []).map(s => s.name).join(', ');
             return `
               <div class="search-result">
-                <h3 class="search-result-title"><a href="${rel('/lecture/')}?slug=${lecture.slug}">${lecture.title}</a></h3>
+                <h3 class="search-result-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                 ${speakers ? `<p class="search-result-meta">${speakers}</p>` : ''}
                 ${lecture.synopsis ? `<p class="search-result-excerpt">${lecture.synopsis.substring(0, 200)}...</p>` : ''}
               </div>`;
