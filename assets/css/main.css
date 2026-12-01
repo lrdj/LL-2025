@@ -200,7 +200,7 @@ a:hover {
 .nav-menu {
   display: flex;
   list-style: none;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xs);
 }
 
 .nav-link {
@@ -556,24 +556,9 @@ a:hover {
    Responsive Design
    ========================================================================== */
 
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2rem;
-  }
-  
-  .hero-subtitle {
-    font-size: 1.125rem;
-  }
-  
-  .hero-search {
-    flex-direction: column;
-  }
-  
-  .category-grid,
-  .lecture-grid {
-    grid-template-columns: 1fr;
-  }
-  
+/* The header collapses to a "Menu" button a little earlier than the rest of the layout,
+   so the links never crowd the title on tablet-width screens. */
+@media (max-width: 900px) {
   /* Header: title on the left, "Menu" button on the right, links in a panel below. */
   .header-content {
     flex-wrap: wrap;
@@ -623,6 +608,25 @@ a:hover {
 
   .js .nav-menu.active {
     display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+  
+  .hero-search {
+    flex-direction: column;
+  }
+  
+  .category-grid,
+  .lecture-grid {
+    grid-template-columns: 1fr;
   }
   
   .stat-number {

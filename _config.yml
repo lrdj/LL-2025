@@ -85,6 +85,8 @@ social:
 
 # Site navigation
 navigation:
+  - title: Search
+    url: /search/
   - title: Browse
     url: /browse/
   - title: Topics
