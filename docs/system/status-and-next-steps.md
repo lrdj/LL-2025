@@ -315,6 +315,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 
 - **The contact page and "report a problem" links.** Wording and behaviour are set out in [complaints-and-redaction.md](complaints-and-redaction.md) under "The contact block". Until this is built, the site still offers no way to complain.
 - **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above), and the first new source has its own folder (see "Current listings" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field on niminim records, moving the niminim files into a folder of their own, the filter by source, and `same_as.json`.
+- **Cards, rows and the newspaper layout.** Agreed on 1 December 2026 and set out, with a suggested order of building, in [../design/cards-rows-and-the-newspaper-idea.md](../design/cards-rows-and-the-newspaper-idea.md). It replaces the four ways a lecture is drawn today with one row and one card, and covers sorts and filters, the home page, recommendations pages and related lectures from the archive.
 - **Near-duplicate institutions, and duplicate speakers.** Only exact institution matches are merged (see "Duplicate institutions" above). The merge file can take more lines by hand.
 
 ## Known and left for now
@@ -326,7 +327,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 - **Topics with the same name in several branches** each have their own page.
 - **Removed lectures are still in the git history** from before 1 December 2026.
 - **The full lecture file is stored twice in the repository,** as chunks and as `lectures.json`.
-- **Not carried over from the original database:** image descriptions for alt text, the county-to-region map, and popularity counts. See [original-database.md](original-database.md).
+- **Not carried over from the original database:** image descriptions for alt text, the county-to-region map, and popularity counts. See [original-database.md](original-database.md), which now has a closer look at each under "A closer look at the leftovers". The original site's copy is kept for reference in `docs/content/original-site-copy.txt`.
 
 ## Ideas, not yet designed
 
