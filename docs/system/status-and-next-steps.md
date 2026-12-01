@@ -10,7 +10,7 @@ Last updated 1 December 2026, at the end of a long working session. Start here w
 | Speakers | 16,904 | 15,475 |
 | Institutions | 2,520 | 2,313 |
 
-Later on 1 December 2026 current listings were added on top of the archive in two batches: 31 lectures, 49 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,277 lectures, 15,524 speakers and 2,314 institutions.
+Later on 1 December 2026 current listings were added on top of the archive in two batches: 32 lectures, 51 speakers and 1 venue. See "Current listings" below. The totals the site shows are now 15,278 lectures, 15,526 speakers and 2,314 institutions.
 
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
@@ -85,7 +85,7 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 
 Added on 1 December 2026, after the commit tagged `v1.0.0`, which is the state to go back to if this goes wrong.
 
-The site now holds lectures that did not come from niminim: 31 upcoming lectures at LSE, Gresham College, the Royal Institution, Conway Hall, the Frontline Club and the Grosvenor Museum, gathered from the organisers' websites that day in two batches. Four more organisers were tried and gave nothing: the Royal Society, the Science Museum, Treadwell's Books and Human Givens College, which now runs only paid training. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
+The site now holds lectures that did not come from niminim: 32 upcoming lectures at LSE, Gresham College, the Royal Institution, Conway Hall, the Frontline Club and the Grosvenor Museum, gathered from the organisers' websites that day in two batches. Four more organisers were tried and gave nothing: the Royal Society, the Science Museum, Treadwell's Books and Human Givens College, which now runs only paid training. They are a second source, `live-listings`, with the code `liv`, registered in `data/sources.json`.
 
 How it works:
 
@@ -96,7 +96,7 @@ How it works:
 - **Speakers** already in the archive are linked by writing their UID in the source file. This is done by hand, on evidence beyond the name. Of eight name matches in the first batch, five were the same person and three were not (a former MP and an art historian, for one). A speaker with `uid: null` gets a new record, with the description from the listing as their biography.
 - **Venues.** A lecture on the organiser's own premises uses the organiser's record, with the room under "Additional Information". Any other venue gets a new record.
 - **Topics** are chosen from the archive's existing list and written in the source file as paths.
-- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. One is: a game show at the Royal Institution. Four documentary screenings with a Q&A at the Frontline Club were held back at first and then ruled in: a documentary with a Q&A counts as a lecture.
+- **`CHECK:` lines** in the source files are notes for the editor and are never published. A lecture marked `publish: false` is held back until someone rules on it. None is at present. Five were held back at first and ruled in on 1 December 2026: four documentary screenings with a Q&A at the Frontline Club (a documentary with a Q&A counts as a lecture) and a game show at the Royal Institution.
 - **On the lecture page**, a live listing shows a link to the organiser's own page, the date the details were gathered, and advice to check before travelling. Every lecture page now shows its start time.
 
 Not done:
@@ -109,7 +109,7 @@ Not done:
 - **Keeping it current.** Nothing re-gathers the listings. They will go stale unless that is done regularly.
 - **The scrape was partial.** The Royal Society returned nothing, and LSE, Gresham and the Royal Institution were only partly read. The brief sets out how to do better. The second batch followed it.
 - **A possible speaker match left unlinked.** Daniella Peled (`spk-liv-50`) may be the same person as `spk-nim-10773`, but neither record gives a role to confirm it.
-- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Thirteen `CHECK:` notes in the source files are still open.
+- **No organiser has agreed to be listed.** [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) prefers organisers sending their programme, and says draft listings should be checked before going public. Twelve `CHECK:` notes in the source files are still open.
 
 ## Corrected web addresses
 

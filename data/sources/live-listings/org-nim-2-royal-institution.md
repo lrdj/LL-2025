@@ -29,7 +29,6 @@ venue: { uid: org-nim-2, name: "The Royal Institution of Great Britain" }
 organizer: { uid: org-nim-2, name: "The Royal Institution of Great Britain" }
 topics: ["/leisure/games", "/arts/comedy"]
 source_url: "https://www.rigb.org/whats-on/wifi-wars-christmas-bash-2026"
-publish: false
 ```
 
 The WiFi Wars team's yearly Christmas show at the Ri. Everyone in the theatre joins in the games together through the team's own large-scale gaming system, using nothing more than a charged phone or tablet. For ages 12 and up; under-16s need an adult with them.
@@ -42,8 +41,6 @@ The WiFi Wars team's yearly Christmas show at the Ri. Everyone in the theatre jo
 - Room: The Theatre
 - Format: In person only
 - Prices: £16 / £10; Ri members and patrons £7
-
-CHECK: A game show, not a lecture. Included as a borderline case for you to rule on.
 
 ## Chemistry of a candle
 
