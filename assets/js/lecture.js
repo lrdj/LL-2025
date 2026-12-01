@@ -40,6 +40,8 @@
     const container = byId('lecture-container');
     if (!container) return;
     const dateStr = lecture.date ? new Date(lecture.date).toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) : 'Date TBA';
+    // Organisers' text is formatted by assets/js/format-text.js. Images they embedded are served from our own copies.
+    const formatText = (text) => window.__LLTEXT__.format(text, { imageBase: rel('/assets/images/sm/'), skipImageId: lecture.image_id }).html;
     const speakersHTML = (lecture.speakers && lecture.speakers.length)
       ? lecture.speakers.map(s => window.__LL__.speakerLink(s)).join(', ')
       : 'Speaker TBA';
@@ -85,11 +87,11 @@
         </div>
         <div class="lecture-content">
           <div class="lecture-main">
-            ${lecture.image_id ? `<div class="lecture-image"><img src="${imageUrl}" alt="${lecture.title}" onerror="this.style.display='none'"></div>` : ''}
-            ${lecture.synopsis ? `<div class="lecture-synopsis"><h2>Synopsis</h2><p>${lecture.synopsis}</p></div>` : ''}
-            ${lecture.body ? `<div class="lecture-body"><h2>Description</h2><div class="lecture-text">${lecture.body.replace(/\r\n/g, '<br><br>')}</div></div>` : ''}
-            ${lecture.additional_info ? `<div class="lecture-additional"><h3>Additional Information</h3><p>${lecture.additional_info}</p></div>` : ''}
-            ${lecture.keywords ? `<div class="lecture-keywords"><strong>Keywords:</strong> ${lecture.keywords}</div>` : ''}
+            ${lecture.image_id ? `<div class="lecture-image"><img src="${imageUrl}" alt="${window.__LLTEXT__.plain(lecture.title)}" onerror="this.style.display='none'"></div>` : ''}
+            ${lecture.synopsis ? `<div class="lecture-synopsis"><h2>Synopsis</h2><div class="lecture-text">${formatText(lecture.synopsis)}</div></div>` : ''}
+            ${lecture.body ? `<div class="lecture-body"><h2>Description</h2><div class="lecture-text">${formatText(lecture.body)}</div></div>` : ''}
+            ${lecture.additional_info ? `<div class="lecture-additional"><h3>Additional Information</h3><div class="lecture-text">${formatText(lecture.additional_info)}</div></div>` : ''}
+            ${lecture.keywords ? `<div class="lecture-keywords"><strong>Keywords:</strong> ${window.__LLTEXT__.plain(lecture.keywords)}</div>` : ''}
             ${additionalDatesHTML}
           </div>
           <aside class="lecture-sidebar">
@@ -112,7 +114,7 @@
           </aside>
         </div>
       </div>`;
-    document.title = `${lecture.title} - The Lecture List`;
+    document.title = `${window.__LLTEXT__.text(lecture.title)} - The Lecture List`;
   }
 })();
 

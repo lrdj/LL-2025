@@ -18,6 +18,7 @@ Last updated 1 December 2026. Start here when picking the project up again.
 | Speakers with no lecture removed (1 December 2026) | "Speakers with no lecture" below; `scripts/remove_unattached_speakers.js` |
 | Slugs replaced by unique identifiers (1 December 2026) | "Identifiers" below; `scripts/assign_uids.js` |
 | List pages no longer download the full lecture file (1 December 2026) | "Page weight" below; `scripts/generate_list_files.js` |
+| Lecture text formatted cleanly and safely (1 December 2026) | "Lecture text" below; `assets/js/format-text.js`, `scripts/check_text_formatting.js` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
 
 ## Publication status
@@ -88,6 +89,25 @@ The home, browse and search pages each downloaded `lectures.json`: 32MB, or 8.6M
 - `home_lectures.json` holds the three most recent lectures for each day of the year, plus the hand-picked ones. If `home_highlights.json` is edited, run `npm run generate:lists` so the new picks are included. The site build on GitHub also runs it.
 - `lectures.json` stays in the repository as the source the generator scripts read. Topic, speaker and institution pages fall back to it only if their index file fails to load.
 - Browse could be made lighter still by loading one year at a time. Not done; worth it only if 2.3MB proves slow.
+
+## Lecture text
+
+Organisers typed descriptions as plain text, sometimes with the Textile markup the original site offered, sometimes with their own HTML. The lecture page used to put that text straight into the page and turn every line break into two, so a blank line became four line breaks and stray `<` or `&` characters were left for the browser to guess at.
+
+`assets/js/format-text.js` now turns the text into a small fixed set of tags when the page is shown. **The stored text is not changed.**
+
+- A blank line makes a paragraph; a single line break is one line break.
+- Lines starting with a dash, asterisk or bullet become a list, and numbered lines a numbered list. A wrapped line joins the item above it.
+- Web addresses become links, whether typed plainly, as Textile (`"text":address`) or as HTML.
+- Textile bold, italics and headings are honoured, as are the few HTML tags organisers used. Anything else is shown as text, never run as HTML.
+- **Images are kept.** 213 of the 218 images embedded in descriptions were uploads to the original site, and all are held in `assets/images/sm/`, so they are shown from there. The 5 on other sites are left out. An embedded image that repeats the lecture's main image is not shown twice.
+- Titles, synopsis snippets and keywords in lists are shown as escaped plain text.
+
+Safety net: after formatting, the words in the result are compared with the words in the original. If they differ, that text is shown as plain paragraphs. `node scripts/check_text_formatting.js` runs this over the whole archive: on 1 December 2026 all 14,151 descriptions and 15,242 synopses formatted in full, none fell back, and only permitted tags appeared.
+
+`node scripts/check_text_formatting.js --sheet` writes `_experiments/text-formatting/index.html`, a before-and-after page of 40 real lectures grouped by kind of formatting. Open it in a browser; it needs no server.
+
+Not covered: speaker names, institution names and topic names are still put into pages unescaped.
 
 ## Loose ends from the redaction
 

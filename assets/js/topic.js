@@ -111,7 +111,7 @@
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
                   ${(lecture.speakers && lecture.speakers.length) ? `<div class="lecture-item-speakers">${lecture.speakers.map(s => window.__LL__.speakerLink(s)).join(', ')}</div>` : ''}
-                  ${lecture.synopsis ? `<p class="lecture-item-synopsis">${lecture.synopsis}</p>` : ''}
+                  ${lecture.synopsis ? `<p class="lecture-item-synopsis">${window.__LLTEXT__.plain(lecture.synopsis)}</p>` : ''}
                   <div class="lecture-item-meta">
                     ${lecture.venue ? `<span class=\"venue-name\"><a href=\"${window.__LL__.institutionUrl(lecture.venue)}\">${lecture.venue.name}</a></span>` : ''}
                     ${lecture.supercategory ? `<span class=\"category-badge\" data-category=\"${lecture.supercategory}\">${lecture.supercategory}</span>` : ''}

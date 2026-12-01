@@ -95,7 +95,7 @@
         const speakers = sp.slice(0, 2).map(s => s.name).join(', ');
         const moreCount = sp.length > 2 ? ` +${sp.length - 2}` : '';
         const dateStr = new Date(lecture.date || lecture.added).toLocaleDateString();
-        const img = lecture.image_id ? `<img src="${rel('/assets/images/sm/')}${lecture.image_id}.webp" alt="${lecture.title}" onerror=\"this.style.display='none'\">` : '';
+        const img = lecture.image_id ? `<img src="${rel('/assets/images/sm/')}${lecture.image_id}.webp" alt="${window.__LLTEXT__.plain(lecture.title)}" onerror=\"this.style.display='none'\">` : '';
         return `
           <div class="lecture-card">
             <div class="lecture-card-image" style="background: linear-gradient(135deg, var(--color-${lecture.supercategory}), var(--color-${lecture.supercategory}-light));">
@@ -107,7 +107,7 @@
                 <a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a>
               </h3>
               ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
-              ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 120)}...</p>` : ''}
+              ${lecture.synopsis ? `<p class="lecture-card-synopsis">${window.__LLTEXT__.plain(lecture.synopsis, 120)}</p>` : ''}
               <div class="lecture-card-meta">
                 <span>${dateStr}</span>
               </div>
@@ -227,13 +227,13 @@
       return `
         <div class="lecture-card">
           <div class="lecture-card-image" style="background: linear-gradient(135deg, var(--color-${lecture.supercategory}), var(--color-${lecture.supercategory}-light));">
-            ${lecture.image_id ? `<img src="${rel('/assets/images/sm/')}${lecture.image_id}.webp" alt="${lecture.title}" onerror=\"this.style.display='none'\">` : ''}
+            ${lecture.image_id ? `<img src="${rel('/assets/images/sm/')}${lecture.image_id}.webp" alt="${window.__LLTEXT__.plain(lecture.title)}" onerror=\"this.style.display='none'\">` : ''}
             <span class="lecture-card-category">${lecture.supercategory}</span>
           </div>
           <div class="lecture-card-content">
             <h3 class="lecture-card-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
             ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
-            ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 120)}...</p>` : ''}
+            ${lecture.synopsis ? `<p class="lecture-card-synopsis">${window.__LLTEXT__.plain(lecture.synopsis, 120)}</p>` : ''}
             <div class="lecture-card-meta"><span>${dateStr}</span></div>
           </div>
         </div>`;

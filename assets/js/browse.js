@@ -97,7 +97,7 @@
                 <a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a>
               </h3>
               ${speakers ? `<div class="lecture-card-speakers">${speakers}${moreCount}</div>` : ''}
-              ${lecture.synopsis ? `<p class="lecture-card-synopsis">${lecture.synopsis.substring(0, 150)}${(lecture.synopsis.length > 150) ? '...' : ''}</p>` : ''}
+              ${lecture.synopsis ? `<p class="lecture-card-synopsis">${window.__LLTEXT__.plain(lecture.synopsis, 150)}</p>` : ''}
               <div class="lecture-card-meta">
                 ${venue ? `<span class="lecture-venue">${venue}</span>` : ''}
                 ${lecture.duration ? `<span class="lecture-duration">${lecture.duration} min</span>` : ''}

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture text formatting: before and after</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<style>
+  body { margin: 0; padding: 1.5rem; max-width: 80rem; margin-inline: auto; font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  section { margin-top: 2.5rem; }
+  section > h2 { font-size: 1.25rem; padding-bottom: 0.25rem; border-bottom: 2px solid #1a1a1a; }
+  .count, .uid { color: #555; font-size: 0.875rem; font-weight: 400; }
+  article { margin-top: 1.5rem; }
+  article > h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pair > div { min-width: 0; padding: 1rem; border: 1px solid #ccc; border-radius: 4px; overflow-wrap: anywhere; }
+  .pair h4 { margin-bottom: 0.75rem; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: #555; }
+  .before, .lecture-text { line-height: 1.6; }
+  .before img[data-disabled] { display: inline-block; min-width: 4rem; min-height: 2rem; border: 1px dashed #999; }
+  details { margin-top: 0.5rem; }
+  summary { cursor: pointer; color: #555; font-size: 0.875rem; }
+  pre { margin-top: 0.5rem; padding: 1rem; background: #f4f4f4; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; }
+  @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Lecture text formatting: before and after</h1>
+<p>40 real lectures, grouped by the kind of formatting in the description. "Before" is how the lecture page rendered the text until 1 December 2026; images there are switched off so this page fetches nothing from other sites. "After" is the output of <code>assets/js/format-text.js</code>. The stored text is unchanged in both.</p>
+<p>Made by <code>node scripts/check_text_formatting.js --sheet</code>. Run it again after changing the formatter.</p>
+<section><h2>The lecture from the question</h2><p class="count">1 lecture of this kind; 1 shown.</p><article><h3>F1 Aerodynamics <span class="uid">lec-nim-14321</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">This lecture will be given by Steve Fenwick, Head of Full Size Car CFD, Lotus F1. <br><br><br><br>The speaker will provide an introduction into the role of aerodynamics in the design and performance of modern-day F1 racing cars. The lecture will cover the following topics:<br><br><br><br>- An introduction to Formula 1;<br><br><br><br> - A look at why aerodynamics is so important to modern-day F1 cars;<br><br><br><br>- Discussion of the design requirements for a current F1 car, including a basic  <br><br>    introduction to car aerodynamics, how the relative performance of designs are assessed, and contrasts with aerospace;<br><br><br><br>- A brief look at the tools used to design and assess the cars, together with some detailed examples from current F1 cars.<br><br><br><br>The evening will begin with the presentation of the Royal Aeronautical Society's Young Persons' Medals & Awards for 2014.<br><br><br><br>For more information visit: http://www.aerosociety.com/Events/Event-List/1733/Young-Persons-Lecture-and-Medals-Awards-Evening-2014</div></div><div><h4>After</h4><div class="lecture-text"><p>This lecture will be given by Steve Fenwick, Head of Full Size Car CFD, Lotus F1.</p>
+<p>The speaker will provide an introduction into the role of aerodynamics in the design and performance of modern-day F1 racing cars. The lecture will cover the following topics:</p>
+<ul>
+<li>An introduction to Formula 1;</li>
+<li>A look at why aerodynamics is so important to modern-day F1 cars;</li>
+<li>Discussion of the design requirements for a current F1 car, including a basic introduction to car aerodynamics, how the relative performance of designs are assessed, and contrasts with aerospace;</li>
+<li>A brief look at the tools used to design and assess the cars, together with some detailed examples from current F1 cars.</li>
+</ul>
+<p>The evening will begin with the presentation of the Royal Aeronautical Society&#39;s Young Persons&#39; Medals &amp; Awards for 2014.</p>
+<p>For more information visit: <a href="http://www.aerosociety.com/Events/Event-List/1733/Young-Persons-Lecture-and-Medals-Awards-Evening-2014" target="_blank" rel="noopener">http://www.aerosociety.com/Events/Event-List/1733/Young-Persons-Lecture-and-Medals-Awards-Evening-2014</a></p></div></div></div>
+<details><summary>Text as stored</summary><pre>This lecture will be given by Steve Fenwick, Head of Full Size Car CFD, Lotus F1. 
+
+The speaker will provide an introduction into the role of aerodynamics in the design and performance of modern-day F1 racing cars. The lecture will cover the following topics:
+
+- An introduction to Formula 1;
+
+ - A look at why aerodynamics is so important to modern-day F1 cars;
+
+- Discussion of the design requirements for a current F1 car, including a basic  
+    introduction to car aerodynamics, how the relative performance of designs are assessed, and contrasts with aerospace;
+
+- A brief look at the tools used to design and assess the cars, together with some detailed examples from current F1 cars.
+
+The evening will begin with the presentation of the Royal Aeronautical Society&#39;s Young Persons&#39; Medals &amp; Awards for 2014.
+
+For more information visit: http://www.aerosociety.com/Events/Event-List/1733/Young-Persons-Lecture-and-Medals-Awards-Evening-2014</pre></details></article></section><section><h2>Paragraphs separated by blank lines</h2><p class="count">3279 lectures of this kind; 3 shown.</p><article><h3>British perspectives on the Korean War and its aftermath <span class="uid">lec-nim-16149</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Dr Grace Huxford discusses the end of the Korean War on its 65th anniversary.It is often stated that the Korean War (1950-53) never actually ended. Although an armistice was signed at Panmunjom in July 1953, the lack of a formal peace treaty, as well as continuing tension on the Korean peninsula, has led many to suppose that there was never a true conclusion. <br><br><br><br>In this talk, based on archival and oral history records, Dr Grace Huxford explores the many possible endings of the Korean War and describes the experiences of British servicemen. <br><br><br><br>Dr Huxford will seek to show the importance of Korea - often called the ‘Forgotten War’ - in British history, and highlight the contribution of British forces to this conflict. </div></div><div><h4>After</h4><div class="lecture-text"><p>Dr Grace Huxford discusses the end of the Korean War on its 65th anniversary.It is often stated that the Korean War (1950-53) never actually ended. Although an armistice was signed at Panmunjom in July 1953, the lack of a formal peace treaty, as well as continuing tension on the Korean peninsula, has led many to suppose that there was never a true conclusion.</p>
+<p>In this talk, based on archival and oral history records, Dr Grace Huxford explores the many possible endings of the Korean War and describes the experiences of British servicemen.</p>
+<p>Dr Huxford will seek to show the importance of Korea - often called the ‘Forgotten War’ - in British history, and highlight the contribution of British forces to this conflict.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Dr Grace Huxford discusses the end of the Korean War on its 65th anniversary.It is often stated that the Korean War (1950-53) never actually ended. Although an armistice was signed at Panmunjom in July 1953, the lack of a formal peace treaty, as well as continuing tension on the Korean peninsula, has led many to suppose that there was never a true conclusion. 
+
+In this talk, based on archival and oral history records, Dr Grace Huxford explores the many possible endings of the Korean War and describes the experiences of British servicemen. 
+
+Dr Huxford will seek to show the importance of Korea - often called the ‘Forgotten War’ - in British history, and highlight the contribution of British forces to this conflict. </pre></details></article><article><h3>Breaking Down Brick Walls: How to Get the Best from Commercial Websites <span class="uid">lec-nim-8255</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">This workshop gives you an opportunity to tackle genealogical brick walls and conundrums in a group environment. After all two heads (or more) are usually better than one! John Hanson presents guided search techniques for exploring online databases.<br><br><br><br>This is one in a series of workshops aimed at breaking down brick walls. In each one, the tutor introduces a common topic or problem - one that often comes up during the Society’s regular consultations or advice sessions. The tutor's aim is to make sure that you know what you need to know so that you can tackle the problem.<br><br><br><br>Then, acting as a facilitator, the tutor opens up the session to the group, allowing questions and discussions about your genealogical queries that may (but not exclusively) be related to the topic under discussion.</div></div><div><h4>After</h4><div class="lecture-text"><p>This workshop gives you an opportunity to tackle genealogical brick walls and conundrums in a group environment. After all two heads (or more) are usually better than one! John Hanson presents guided search techniques for exploring online databases.</p>
+<p>This is one in a series of workshops aimed at breaking down brick walls. In each one, the tutor introduces a common topic or problem - one that often comes up during the Society’s regular consultations or advice sessions. The tutor&#39;s aim is to make sure that you know what you need to know so that you can tackle the problem.</p>
+<p>Then, acting as a facilitator, the tutor opens up the session to the group, allowing questions and discussions about your genealogical queries that may (but not exclusively) be related to the topic under discussion.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>This workshop gives you an opportunity to tackle genealogical brick walls and conundrums in a group environment. After all two heads (or more) are usually better than one! John Hanson presents guided search techniques for exploring online databases.
+
+This is one in a series of workshops aimed at breaking down brick walls. In each one, the tutor introduces a common topic or problem - one that often comes up during the Society’s regular consultations or advice sessions. The tutor&#39;s aim is to make sure that you know what you need to know so that you can tackle the problem.
+
+Then, acting as a facilitator, the tutor opens up the session to the group, allowing questions and discussions about your genealogical queries that may (but not exclusively) be related to the topic under discussion.</pre></details></article><article><h3>Secrets from the Victorian House <span class="uid">lec-nim-14519</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Author Lucinda Hawksley talks about what it was like to live in a Victorian home and about the dangers that often lurked within. Discover how you would have fared as an inhabitant of 19th-century Britain and what your home life would have been like then. <br><br><br><br> <br><br><br><br>Lucinda Hawksley is the author of more than 20 books, including biographies of the artists Lizzie Siddal, Kate Perugini (née Dickens) and Princess Louise, as well as Charles Dickens: A Bicentenary Celebration, March, Women, March: Voices of the Women's Movement and Moustaches, Whiskers & Beards. She is a regular speaker at the National Portrait Gallery in London as well as a Patron of the Charles Dickens Museum in London and of the children's charity Dickens' Gift to Yorkshire. <br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>Author Lucinda Hawksley talks about what it was like to live in a Victorian home and about the dangers that often lurked within. Discover how you would have fared as an inhabitant of 19th-century Britain and what your home life would have been like then.</p>
+<p>Lucinda Hawksley is the author of more than 20 books, including biographies of the artists Lizzie Siddal, Kate Perugini (née Dickens) and Princess Louise, as well as Charles Dickens: A Bicentenary Celebration, March, Women, March: Voices of the Women&#39;s Movement and Moustaches, Whiskers &amp; Beards. She is a regular speaker at the National Portrait Gallery in London as well as a Patron of the Charles Dickens Museum in London and of the children&#39;s charity Dickens&#39; Gift to Yorkshire.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Author Lucinda Hawksley talks about what it was like to live in a Victorian home and about the dangers that often lurked within. Discover how you would have fared as an inhabitant of 19th-century Britain and what your home life would have been like then. 
+
+ 
+
+Lucinda Hawksley is the author of more than 20 books, including biographies of the artists Lizzie Siddal, Kate Perugini (née Dickens) and Princess Louise, as well as Charles Dickens: A Bicentenary Celebration, March, Women, March: Voices of the Women&#39;s Movement and Moustaches, Whiskers &amp; Beards. She is a regular speaker at the National Portrait Gallery in London as well as a Patron of the Charles Dickens Museum in London and of the children&#39;s charity Dickens&#39; Gift to Yorkshire. 
+</pre></details></article></section><section><h2>Lines wrapped by hand</h2><p class="count">279 lectures of this kind; 2 shown.</p><article><h3>Teaching and Assessing Interprofessional Collaborative Practice in Health and Social Care <span class="uid">lec-nim-11831</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Teaching and Assessing Interprofessional Collaborative Practice in Health and Social Care<br><br>by Professor Keith Stevenson, Head of Interprofessional Education,<br><br>Glasgow Caledonian University<br><br><br><br>The Galilean Society aims to promote Science to the General Public.<br><br><br><br>We do this by hosting Free Science talks, held every month, covering all aspects of Science.<br><br><br><br>If you have an interest in science, come and join us in our quest to learn just a little bit more...<br><br><br><br>All lectures are at the level of ‘popular science’ talks and last about an hour, followed by a brief Question Time where you can put your questions to the speaker.<br><br><br><br>Talks are FREE and all members of the public are welcome to attend.</div></div><div><h4>After</h4><div class="lecture-text"><p>Teaching and Assessing Interprofessional Collaborative Practice in Health and Social Care<br>
+by Professor Keith Stevenson, Head of Interprofessional Education,<br>
+Glasgow Caledonian University</p>
+<p>The Galilean Society aims to promote Science to the General Public.</p>
+<p>We do this by hosting Free Science talks, held every month, covering all aspects of Science.</p>
+<p>If you have an interest in science, come and join us in our quest to learn just a little bit more...</p>
+<p>All lectures are at the level of ‘popular science’ talks and last about an hour, followed by a brief Question Time where you can put your questions to the speaker.</p>
+<p>Talks are FREE and all members of the public are welcome to attend.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Teaching and Assessing Interprofessional Collaborative Practice in Health and Social Care
+by Professor Keith Stevenson, Head of Interprofessional Education,
+Glasgow Caledonian University
+
+The Galilean Society aims to promote Science to the General Public.
+
+We do this by hosting Free Science talks, held every month, covering all aspects of Science.
+
+If you have an interest in science, come and join us in our quest to learn just a little bit more...
+
+All lectures are at the level of ‘popular science’ talks and last about an hour, followed by a brief Question Time where you can put your questions to the speaker.
+
+Talks are FREE and all members of the public are welcome to attend.</pre></details></article><article><h3>Medicine and History Lecture Series: Surgery Day <span class="uid">lec-nim-3522</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">There will be two lectures: Keyhole Surgery – not under the knife by Prof. Michael McMahon, Prof. of Surgery, University of Leeds<br><br>and<br><br>Lessons from Prometheus -<br><br>The evolution of surgery of the liver by  Prof. Peter Lodge, Prof. of Surgery, University of Leeds</div></div><div><h4>After</h4><div class="lecture-text"><p>There will be two lectures: Keyhole Surgery – not under the knife by Prof. Michael McMahon, Prof. of Surgery, University of Leeds<br>
+and<br>
+Lessons from Prometheus -<br>
+The evolution of surgery of the liver by  Prof. Peter Lodge, Prof. of Surgery, University of Leeds</p></div></div></div>
+<details><summary>Text as stored</summary><pre>There will be two lectures: Keyhole Surgery – not under the knife by Prof. Michael McMahon, Prof. of Surgery, University of Leeds
+and
+Lessons from Prometheus -
+The evolution of surgery of the liver by  Prof. Peter Lodge, Prof. of Surgery, University of Leeds</pre></details></article></section><section><h2>Lists typed with dashes, asterisks or bullets</h2><p class="count">129 lectures of this kind; 4 shown.</p><article><h3>Tracing Irish Ancestors - for Intermediate to Advanced Researchers <span class="uid">lec-nim-11297</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">A full day to help you find records about your Irish ancestors. Roz McCutcheon and Jill Williams have planned 8 sessions throughout the day, of about 25 minutes each, allowing time for your questions and their answers.<br><br><br><br>Who should attend<br><br>Anyone already tracing, or wanting to trace, their Irish family history. You should understand the basics of family research and the basics about Irish records. If you're not sure, please contact us and we'll help you decide.<br><br><br><br><br><br>Topics covered:<br><br>- An in-depth look at the Registry of Deeds for the 18th and 19th centuries;<br><br>- A detailed look at 19th century Land Records;<br><br>- Church records and other sources of births, marriages and deaths from the mid-1600s onwards;<br><br>- Irish military records in the 20th century;<br><br>- An illustration of the 1600s, with its huge land ownership changes, using the story of one family – a married couple arriving in Ireland in the first decade, whose sons fight on opposing sides during the Cromwellian Campaign, and whose grandsons (two devoted brothers) fight on opposing sides in the Williamite Wars near the end of the century.</div></div><div><h4>After</h4><div class="lecture-text"><p>A full day to help you find records about your Irish ancestors. Roz McCutcheon and Jill Williams have planned 8 sessions throughout the day, of about 25 minutes each, allowing time for your questions and their answers.</p>
+<p>Who should attend<br>
+Anyone already tracing, or wanting to trace, their Irish family history. You should understand the basics of family research and the basics about Irish records. If you&#39;re not sure, please contact us and we&#39;ll help you decide.</p>
+<p>Topics covered:</p>
+<ul>
+<li>An in-depth look at the Registry of Deeds for the 18th and 19th centuries;</li>
+<li>A detailed look at 19th century Land Records;</li>
+<li>Church records and other sources of births, marriages and deaths from the mid-1600s onwards;</li>
+<li>Irish military records in the 20th century;</li>
+<li>An illustration of the 1600s, with its huge land ownership changes, using the story of one family – a married couple arriving in Ireland in the first decade, whose sons fight on opposing sides during the Cromwellian Campaign, and whose grandsons (two devoted brothers) fight on opposing sides in the Williamite Wars near the end of the century.</li>
+</ul></div></div></div>
+<details><summary>Text as stored</summary><pre>A full day to help you find records about your Irish ancestors. Roz McCutcheon and Jill Williams have planned 8 sessions throughout the day, of about 25 minutes each, allowing time for your questions and their answers.
+
+Who should attend
+Anyone already tracing, or wanting to trace, their Irish family history. You should understand the basics of family research and the basics about Irish records. If you&#39;re not sure, please contact us and we&#39;ll help you decide.
+
+
+Topics covered:
+- An in-depth look at the Registry of Deeds for the 18th and 19th centuries;
+- A detailed look at 19th century Land Records;
+- Church records and other sources of births, marriages and deaths from the mid-1600s onwards;
+- Irish military records in the 20th century;
+- An illustration of the 1600s, with its huge land ownership changes, using the story of one family – a married couple arriving in Ireland in the first decade, whose sons fight on opposing sides during the Cromwellian Campaign, and whose grandsons (two devoted brothers) fight on opposing sides in the Williamite Wars near the end of the century.</pre></details></article><article><h3>Landing Place: the local in the international <span class="uid">lec-nim-11697</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">The 2012 engage International Conference will address the debate about the relationships between international and grassroots activity in the UK. The event will bring together educators, curators, artists and other experts, with a series of case studies, to explore how the international and the local can work in fruitful dialogue. <br><br>· How does participation influence the presentation and interpretation of the international?<br><br>· How do grassroots organisations operate internationally? <br><br>· How can local participants have genuine opportunities to engage with artists who are ‘passing through’? <br><br> <br><br>The Conference takes place against the backdrop of the 5th Artes Mundi prize and exhibition, and a season of significant international visual arts projects in Cardiff that have grown from grassroots organisations. <br><br><br><br>For speaker details and updates, go to http://www.engage.org/conference<br><br><br><br>To book, go to www.engage.org/conference, email [contact details removed] or call [contact details removed]<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>The 2012 engage International Conference will address the debate about the relationships between international and grassroots activity in the UK. The event will bring together educators, curators, artists and other experts, with a series of case studies, to explore how the international and the local can work in fruitful dialogue.</p>
+<ul>
+<li>How does participation influence the presentation and interpretation of the international?</li>
+<li>How do grassroots organisations operate internationally?</li>
+<li>How can local participants have genuine opportunities to engage with artists who are ‘passing through’?</li>
+</ul>
+<p>The Conference takes place against the backdrop of the 5th Artes Mundi prize and exhibition, and a season of significant international visual arts projects in Cardiff that have grown from grassroots organisations.</p>
+<p>For speaker details and updates, go to <a href="http://www.engage.org/conference" target="_blank" rel="noopener">http://www.engage.org/conference</a></p>
+<p>To book, go to <a href="http://www.engage.org/conference" target="_blank" rel="noopener">www.engage.org/conference</a>, email [contact details removed] or call [contact details removed]</p></div></div></div>
+<details><summary>Text as stored</summary><pre>The 2012 engage International Conference will address the debate about the relationships between international and grassroots activity in the UK. The event will bring together educators, curators, artists and other experts, with a series of case studies, to explore how the international and the local can work in fruitful dialogue. 
+· How does participation influence the presentation and interpretation of the international?
+· How do grassroots organisations operate internationally? 
+· How can local participants have genuine opportunities to engage with artists who are ‘passing through’? 
+ 
+The Conference takes place against the backdrop of the 5th Artes Mundi prize and exhibition, and a season of significant international visual arts projects in Cardiff that have grown from grassroots organisations. 
+
+For speaker details and updates, go to http://www.engage.org/conference
+
+To book, go to www.engage.org/conference, email [contact details removed] or call [contact details removed]
+</pre></details></article><article><h3>Manasarovar <span class="uid">lec-nim-1702</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Manasarovar, an award winning feature film from India is playing for a week at Watermans Center, Brentford starting March 11. <br><br><br><br>The film has won the following awards/accolades: <br><br>*  Best Film and Special Jury Prize, International Film Festival of Mumbai, 2005<br><br>* Fukuoka International Film Festival, Fukuoka, Japan, 2005<br><br>* Official Selection - London Film Festival 2004<br><br>* Opening Film, Indian Panorama, International Film Festival of India, Goa, 2004<br><br>* Aravindan Puraskaram for Best Debut Director in India<br><br>* Gollapudi Srinivas National Award for Best Debut Director in India<br><br><br><br>A real low cost venture made on a camera bought from EBAY which was later sold to buy monitors from EBAY for post-production, Manasarovar was described by a critic as a "love story that ends before it begins". <br><br><br><br>Shot in 30 locations spread throughout India, Manasarovar takes you across the length and breadth of the Indian sub-continent - the rugged landscapes of Deccan Plateau, the greenery of Kerala and serenity of Dharamsala.<br><br><br><br>Starring twice National Award winning actor Atul Kulkarni and Neha Dubey (Monsoon Wedding), Manasarovar is about coincidences that hurt people.</div></div><div><h4>After</h4><div class="lecture-text"><p>Manasarovar, an award winning feature film from India is playing for a week at Watermans Center, Brentford starting March 11.</p>
+<p>The film has won the following awards/accolades:</p>
+<ul>
+<li>Best Film and Special Jury Prize, International Film Festival of Mumbai, 2005</li>
+<li>Fukuoka International Film Festival, Fukuoka, Japan, 2005</li>
+<li>Official Selection - London Film Festival 2004</li>
+<li>Opening Film, Indian Panorama, International Film Festival of India, Goa, 2004</li>
+<li>Aravindan Puraskaram for Best Debut Director in India</li>
+<li>Gollapudi Srinivas National Award for Best Debut Director in India</li>
+</ul>
+<p>A real low cost venture made on a camera bought from EBAY which was later sold to buy monitors from EBAY for post-production, Manasarovar was described by a critic as a &quot;love story that ends before it begins&quot;.</p>
+<p>Shot in 30 locations spread throughout India, Manasarovar takes you across the length and breadth of the Indian sub-continent - the rugged landscapes of Deccan Plateau, the greenery of Kerala and serenity of Dharamsala.</p>
+<p>Starring twice National Award winning actor Atul Kulkarni and Neha Dubey (Monsoon Wedding), Manasarovar is about coincidences that hurt people.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Manasarovar, an award winning feature film from India is playing for a week at Watermans Center, Brentford starting March 11. 
+
+The film has won the following awards/accolades: 
+*  Best Film and Special Jury Prize, International Film Festival of Mumbai, 2005
+* Fukuoka International Film Festival, Fukuoka, Japan, 2005
+* Official Selection - London Film Festival 2004
+* Opening Film, Indian Panorama, International Film Festival of India, Goa, 2004
+* Aravindan Puraskaram for Best Debut Director in India
+* Gollapudi Srinivas National Award for Best Debut Director in India
+
+A real low cost venture made on a camera bought from EBAY which was later sold to buy monitors from EBAY for post-production, Manasarovar was described by a critic as a &quot;love story that ends before it begins&quot;. 
+
+Shot in 30 locations spread throughout India, Manasarovar takes you across the length and breadth of the Indian sub-continent - the rugged landscapes of Deccan Plateau, the greenery of Kerala and serenity of Dharamsala.
+
+Starring twice National Award winning actor Atul Kulkarni and Neha Dubey (Monsoon Wedding), Manasarovar is about coincidences that hurt people.</pre></details></article><article><h3>Hollywood Moguls 2 <span class="uid">lec-nim-8129</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Join Searle on a magical mystery tour through the archives.<br><br><br><br>• Judy Garland <br><br>• Edward G Robinson<br><br>• Rita Hayworth <br><br>• Hepburn and Tracy<br><br>• Kirk Douglas <br><br>• Tony Curtis<br><br>• Dustin Hoffman</div></div><div><h4>After</h4><div class="lecture-text"><p>Join Searle on a magical mystery tour through the archives.</p>
+<ul>
+<li>Judy Garland</li>
+<li>Edward G Robinson</li>
+<li>Rita Hayworth</li>
+<li>Hepburn and Tracy</li>
+<li>Kirk Douglas</li>
+<li>Tony Curtis</li>
+<li>Dustin Hoffman</li>
+</ul></div></div></div>
+<details><summary>Text as stored</summary><pre>Join Searle on a magical mystery tour through the archives.
+
+• Judy Garland 
+• Edward G Robinson
+• Rita Hayworth 
+• Hepburn and Tracy
+• Kirk Douglas 
+• Tony Curtis
+• Dustin Hoffman</pre></details></article></section><section><h2>Numbered lists</h2><p class="count">10 lectures of this kind; 2 shown.</p><article><h3>The Language of Symbols <span class="uid">lec-nim-16245</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Over thousands of years, symbols have been used to express the ineffable and to create a bridge between the invisible and visible dimension. Learning to understand them better will help to develop our imagination, which is one of our most important and powerful faculties. Symbols have the power to re-connect us with a world full of meaning.<br><br>The course will explore some of the most important symbols of different cultures and reveal deeper layers of meaning in art and architecture.<br><br><br><br>Topics of the 3 evenings:<br><br><br><br>1. Introduction to symbology and the universal symbols of numbers, geometrical shapes and nature.<br><br>2. The symbolic dimension in Sacred Architecture.<br><br>3. Sacred Art and Symbols of India (Buddhism, Hinduism).</div></div><div><h4>After</h4><div class="lecture-text"><p>Over thousands of years, symbols have been used to express the ineffable and to create a bridge between the invisible and visible dimension. Learning to understand them better will help to develop our imagination, which is one of our most important and powerful faculties. Symbols have the power to re-connect us with a world full of meaning.<br>
+The course will explore some of the most important symbols of different cultures and reveal deeper layers of meaning in art and architecture.</p>
+<p>Topics of the 3 evenings:</p>
+<ol>
+<li value="1">Introduction to symbology and the universal symbols of numbers, geometrical shapes and nature.</li>
+<li value="2">The symbolic dimension in Sacred Architecture.</li>
+<li value="3">Sacred Art and Symbols of India (Buddhism, Hinduism).</li>
+</ol></div></div></div>
+<details><summary>Text as stored</summary><pre>Over thousands of years, symbols have been used to express the ineffable and to create a bridge between the invisible and visible dimension. Learning to understand them better will help to develop our imagination, which is one of our most important and powerful faculties. Symbols have the power to re-connect us with a world full of meaning.
+The course will explore some of the most important symbols of different cultures and reveal deeper layers of meaning in art and architecture.
+
+Topics of the 3 evenings:
+
+1. Introduction to symbology and the universal symbols of numbers, geometrical shapes and nature.
+2. The symbolic dimension in Sacred Architecture.
+3. Sacred Art and Symbols of India (Buddhism, Hinduism).</pre></details></article><article><h3>Clarendon Lectures in Finance <span class="uid">lec-nim-643</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Professor Darrell Duffie,James I Miller Professor of Finanance, Graduate School of Business, Stanford University, will give a series of lectures on the topics of:<br><br>1) Mon 14th June - Bankruptcy probabilities<br><br>2) Tue 15th June - Default risk pricing<br><br>3) Wed 16th June - Default correlation <br><br><br><br>There will be a question and answer session and a reception to follow the lecture on Monday 14th June.</div></div><div><h4>After</h4><div class="lecture-text"><p>Professor Darrell Duffie,James I Miller Professor of Finanance, Graduate School of Business, Stanford University, will give a series of lectures on the topics of:</p>
+<ol>
+<li value="1">Mon 14th June - Bankruptcy probabilities</li>
+<li value="2">Tue 15th June - Default risk pricing</li>
+<li value="3">Wed 16th June - Default correlation</li>
+</ol>
+<p>There will be a question and answer session and a reception to follow the lecture on Monday 14th June.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Professor Darrell Duffie,James I Miller Professor of Finanance, Graduate School of Business, Stanford University, will give a series of lectures on the topics of:
+1) Mon 14th June - Bankruptcy probabilities
+2) Tue 15th June - Default risk pricing
+3) Wed 16th June - Default correlation 
+
+There will be a question and answer session and a reception to follow the lecture on Monday 14th June.</pre></details></article></section><section><h2>Web addresses typed as plain text</h2><p class="count">478 lectures of this kind; 3 shown.</p><article><h3>Firefighters of Belfast: The Fire Service During the Troubles <span class="uid">lec-nim-16331</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">The years 1969 to 1994 were particularly difficult for Northern Ireland, and what would become known as ‘The Troubles’ would test the firefighters of Belfast to their limits. <br><br>Documenting events from the firefighters’ perspectives, former Firemaster of Edinburgh Brian Allaway tells the stories from the front line of firefighters working during the Troubles years in Northern Ireland, including his own personal experiences. <br><br>With first hand accounts from the people who lived through these events, Brian provides a record of the people who served their country through one of its bleakest moments in history. <br><br>Admission is free and all are welcome. To book your free ticket, please visit https://bit.ly/2RFqPd3 <br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>The years 1969 to 1994 were particularly difficult for Northern Ireland, and what would become known as ‘The Troubles’ would test the firefighters of Belfast to their limits.<br>
+Documenting events from the firefighters’ perspectives, former Firemaster of Edinburgh Brian Allaway tells the stories from the front line of firefighters working during the Troubles years in Northern Ireland, including his own personal experiences.<br>
+With first hand accounts from the people who lived through these events, Brian provides a record of the people who served their country through one of its bleakest moments in history.<br>
+Admission is free and all are welcome. To book your free ticket, please visit <a href="https://bit.ly/2RFqPd3" target="_blank" rel="noopener">https://bit.ly/2RFqPd3</a></p></div></div></div>
+<details><summary>Text as stored</summary><pre>The years 1969 to 1994 were particularly difficult for Northern Ireland, and what would become known as ‘The Troubles’ would test the firefighters of Belfast to their limits. 
+Documenting events from the firefighters’ perspectives, former Firemaster of Edinburgh Brian Allaway tells the stories from the front line of firefighters working during the Troubles years in Northern Ireland, including his own personal experiences. 
+With first hand accounts from the people who lived through these events, Brian provides a record of the people who served their country through one of its bleakest moments in history. 
+Admission is free and all are welcome. To book your free ticket, please visit https://bit.ly/2RFqPd3 
+</pre></details></article><article><h3>The Art of Influencing Change <span class="uid">lec-nim-8613</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">3-5 November 2010, venues across Nottingham.<br><br><br><br>This year’s engage/enquire International Conference will consider how those working in the visual arts and education can be best equipped to influence change now and in the future.<br><br><br><br>A lively programme of talks and breakout sessions will take place, and there’ll be plenty of opportunities to catch up with colleagues and see the British Art Show 7. <br><br><br><br>Speakers include Sam Bower, founder of greenmuseum.org, Paula Marie Hildebrandt, curator of Überlebenskunst, Berlin, and Laura Sillars, Programmes Director at FACT Liverpool.<br><br><br><br>See www.engage.org/conference for details.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>3-5 November 2010, venues across Nottingham.</p>
+<p>This year’s engage/enquire International Conference will consider how those working in the visual arts and education can be best equipped to influence change now and in the future.</p>
+<p>A lively programme of talks and breakout sessions will take place, and there’ll be plenty of opportunities to catch up with colleagues and see the British Art Show 7.</p>
+<p>Speakers include Sam Bower, founder of greenmuseum.org, Paula Marie Hildebrandt, curator of Überlebenskunst, Berlin, and Laura Sillars, Programmes Director at FACT Liverpool.</p>
+<p>See <a href="http://www.engage.org/conference" target="_blank" rel="noopener">www.engage.org/conference</a> for details.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>3-5 November 2010, venues across Nottingham.
+
+This year’s engage/enquire International Conference will consider how those working in the visual arts and education can be best equipped to influence change now and in the future.
+
+A lively programme of talks and breakout sessions will take place, and there’ll be plenty of opportunities to catch up with colleagues and see the British Art Show 7. 
+
+Speakers include Sam Bower, founder of greenmuseum.org, Paula Marie Hildebrandt, curator of Überlebenskunst, Berlin, and Laura Sillars, Programmes Director at FACT Liverpool.
+
+See www.engage.org/conference for details.
+</pre></details></article><article><h3>PhotoVoice Lecture Series – Chris Steele Perkins <span class="uid">lec-nim-9442</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Chris will touch on issues of truth, responsibility and the role of photojournalism today, and will share his diverse portfolio of images taken from all corners of the world from Brixton to Japan. He has published a book on Afghanistan and two books on Japan. His latest project documents people who have lived to be over 100 years old.<br><br>Chris's reportages have received high public acclaim and have won several awards. Most recently his book England, My England was shortlisted for The British Book Publishers' Award for best Art/Photography book. <br><br><br><br>PhotoVoice Website:<br><br>http://www.photovoice.org/events/article/photovoice-lecture-series-chris-steele-perkins<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>Chris will touch on issues of truth, responsibility and the role of photojournalism today, and will share his diverse portfolio of images taken from all corners of the world from Brixton to Japan. He has published a book on Afghanistan and two books on Japan. His latest project documents people who have lived to be over 100 years old.<br>
+Chris&#39;s reportages have received high public acclaim and have won several awards. Most recently his book England, My England was shortlisted for The British Book Publishers&#39; Award for best Art/Photography book.</p>
+<p>PhotoVoice Website:<br>
+<a href="http://www.photovoice.org/events/article/photovoice-lecture-series-chris-steele-perkins" target="_blank" rel="noopener">http://www.photovoice.org/events/article/photovoice-lecture-series-chris-steele-perkins</a></p></div></div></div>
+<details><summary>Text as stored</summary><pre>Chris will touch on issues of truth, responsibility and the role of photojournalism today, and will share his diverse portfolio of images taken from all corners of the world from Brixton to Japan. He has published a book on Afghanistan and two books on Japan. His latest project documents people who have lived to be over 100 years old.
+Chris&#39;s reportages have received high public acclaim and have won several awards. Most recently his book England, My England was shortlisted for The British Book Publishers&#39; Award for best Art/Photography book. 
+
+PhotoVoice Website:
+http://www.photovoice.org/events/article/photovoice-lecture-series-chris-steele-perkins
+</pre></details></article></section><section><h2>Textile links: &quot;text&quot;:address</h2><p class="count">76 lectures of this kind; 3 shown.</p><article><h3>Trouble at the top? The changing face of the civil service <span class="uid">lec-nim-2740</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">With *Lord Wilson of Dinton*, Master of Emmanuel College Cambridge and former Cabinet Secretary.<br><br><br><br>How far have the role and character of the Civil Service changed in recent times, what has been the nature of these changes and to what extent are they likely to be permanent? <br><br><br><br>Audience members will have an opportunity to ask questions.<br><br><br><br>Book your free place "online":http://www.theRSA.org/events or by emailing <a href="[contact details removed]">[contact details removed]</a> or by phoning [contact details removed]. <br><br><br><br>Places are limited so please book promptly.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>With <strong>Lord Wilson of Dinton</strong>, Master of Emmanuel College Cambridge and former Cabinet Secretary.</p>
+<p>How far have the role and character of the Civil Service changed in recent times, what has been the nature of these changes and to what extent are they likely to be permanent?</p>
+<p>Audience members will have an opportunity to ask questions.</p>
+<p>Book your free place <a href="http://www.theRSA.org/events" target="_blank" rel="noopener">online</a> or by emailing [contact details removed] or by phoning [contact details removed].</p>
+<p>Places are limited so please book promptly.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>With *Lord Wilson of Dinton*, Master of Emmanuel College Cambridge and former Cabinet Secretary.
+
+How far have the role and character of the Civil Service changed in recent times, what has been the nature of these changes and to what extent are they likely to be permanent? 
+
+Audience members will have an opportunity to ask questions.
+
+Book your free place &quot;online&quot;:http://www.theRSA.org/events or by emailing &lt;a href=&quot;[contact details removed]&quot;&gt;[contact details removed]&lt;/a&gt; or by phoning [contact details removed]. 
+
+Places are limited so please book promptly.
+</pre></details></article><article><h3>The Dutch East Indies Company - the first 100 years <span class="uid">lec-nim-2182</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Dr Thomas Crump moved to Amsterdam in 1972 to take up an appointment in the University's Social Sciences Faculty, which occupies the original corporate headquarters of the VOC - the Dutch East Indies Company. His interest in the VOC goes back to 1980, when he set up a research project in Japan, where, for a period of more than 200 years, starting in the mid-17th century, the Company enjoyed a complete monolopy of foreign trade granted by the ruling shoguns. This was a extension of its successful exploitation of the wealth of the East Indies during the 16th and 17th centuries.<br><br><br><br>In the first hundred years, by facing off all its european rivals - where necessary by force of arms - the company brought unprecedented wealth to the Netherlands. This will be the subject of the first lecture.<br><br><br><br>The second lecture will focus on the VOC's second hundred years and will explain hows it slowly lost out on almost everything it had gained, to become bankrupt by the end of the 18th century - ending a remarkable period in the history of European colonialism. "Click here":http://www.gresham.ac.uk/event.asp?PageId=45&EventId=455 to see details on the second lecture.</div></div><div><h4>After</h4><div class="lecture-text"><p>Dr Thomas Crump moved to Amsterdam in 1972 to take up an appointment in the University&#39;s Social Sciences Faculty, which occupies the original corporate headquarters of the VOC - the Dutch East Indies Company. His interest in the VOC goes back to 1980, when he set up a research project in Japan, where, for a period of more than 200 years, starting in the mid-17th century, the Company enjoyed a complete monolopy of foreign trade granted by the ruling shoguns. This was a extension of its successful exploitation of the wealth of the East Indies during the 16th and 17th centuries.</p>
+<p>In the first hundred years, by facing off all its european rivals - where necessary by force of arms - the company brought unprecedented wealth to the Netherlands. This will be the subject of the first lecture.</p>
+<p>The second lecture will focus on the VOC&#39;s second hundred years and will explain hows it slowly lost out on almost everything it had gained, to become bankrupt by the end of the 18th century - ending a remarkable period in the history of European colonialism. <a href="http://www.gresham.ac.uk/event.asp?PageId=45&amp;EventId=455" target="_blank" rel="noopener">Click here</a> to see details on the second lecture.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Dr Thomas Crump moved to Amsterdam in 1972 to take up an appointment in the University&#39;s Social Sciences Faculty, which occupies the original corporate headquarters of the VOC - the Dutch East Indies Company. His interest in the VOC goes back to 1980, when he set up a research project in Japan, where, for a period of more than 200 years, starting in the mid-17th century, the Company enjoyed a complete monolopy of foreign trade granted by the ruling shoguns. This was a extension of its successful exploitation of the wealth of the East Indies during the 16th and 17th centuries.
+
+In the first hundred years, by facing off all its european rivals - where necessary by force of arms - the company brought unprecedented wealth to the Netherlands. This will be the subject of the first lecture.
+
+The second lecture will focus on the VOC&#39;s second hundred years and will explain hows it slowly lost out on almost everything it had gained, to become bankrupt by the end of the 18th century - ending a remarkable period in the history of European colonialism. &quot;Click here&quot;:http://www.gresham.ac.uk/event.asp?PageId=45&amp;EventId=455 to see details on the second lecture.</pre></details></article><article><h3>Who invented the calculus? <span class="uid">lec-nim-2094</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">The development of the calculus brought together two seemingly unrelated problems: how do things change, and how large are they? We develop the story from the early days of logarithms in Gresham College, to Newton’s work on gravitation and the calculus, and ask: Did the apple really fall on Newton’s head?<br><br><br><br>*This lecture will be repeated on the same day at 6pm*<br><br><br><br>"London Mathematical Society":http://www.lms.ac.uk<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>The development of the calculus brought together two seemingly unrelated problems: how do things change, and how large are they? We develop the story from the early days of logarithms in Gresham College, to Newton’s work on gravitation and the calculus, and ask: Did the apple really fall on Newton’s head?</p>
+<p><strong>This lecture will be repeated on the same day at 6pm</strong></p>
+<p><a href="http://www.lms.ac.uk" target="_blank" rel="noopener">London Mathematical Society</a></p></div></div></div>
+<details><summary>Text as stored</summary><pre>The development of the calculus brought together two seemingly unrelated problems: how do things change, and how large are they? We develop the story from the early days of logarithms in Gresham College, to Newton’s work on gravitation and the calculus, and ask: Did the apple really fall on Newton’s head?
+
+*This lecture will be repeated on the same day at 6pm*
+
+&quot;London Mathematical Society&quot;:http://www.lms.ac.uk
+</pre></details></article></section><section><h2>Textile bold, italics and headings</h2><p class="count">61 lectures of this kind; 4 shown.</p><article><h3>Greg Dyke in conversation <span class="uid">lec-nim-1237</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Greg Dyke, controversial former BBC Director-General, takes to the stage to talk about his life in the media, his new memoir _Inside Story_ (published 20 September) and the events that led up to the major conflict between the Government and the BBC, following the Hutton Inquiry. This is the first opportunity for members of the public to put their questions to this influential figure.<br><br><br><br>Greg Dyke was Director General of the BBC from January 2000 until his high profile resignation on January 28 this year. His ebullient leadership style and commitment to improving programmes and increasing the cultural diversity of the corporation's work force, vastly improved staff morale. When he made his public announcement 1,000 employees at the White City headquarters walked out in protest at the resignation and the handling of the affair.<br><br><br><br>The event is chaired by journalist and presenter, Jon Snow - the face of Channel 4 News since 1989. Jon Snow will interview Greg Dyke live on stage. His range of international interviewees extends from Nelson Mandela to Arundhati Roy, Tony Blair to Monica Lewinsky.</div></div><div><h4>After</h4><div class="lecture-text"><p>Greg Dyke, controversial former BBC Director-General, takes to the stage to talk about his life in the media, his new memoir <em>Inside Story</em> (published 20 September) and the events that led up to the major conflict between the Government and the BBC, following the Hutton Inquiry. This is the first opportunity for members of the public to put their questions to this influential figure.</p>
+<p>Greg Dyke was Director General of the BBC from January 2000 until his high profile resignation on January 28 this year. His ebullient leadership style and commitment to improving programmes and increasing the cultural diversity of the corporation&#39;s work force, vastly improved staff morale. When he made his public announcement 1,000 employees at the White City headquarters walked out in protest at the resignation and the handling of the affair.</p>
+<p>The event is chaired by journalist and presenter, Jon Snow - the face of Channel 4 News since 1989. Jon Snow will interview Greg Dyke live on stage. His range of international interviewees extends from Nelson Mandela to Arundhati Roy, Tony Blair to Monica Lewinsky.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Greg Dyke, controversial former BBC Director-General, takes to the stage to talk about his life in the media, his new memoir _Inside Story_ (published 20 September) and the events that led up to the major conflict between the Government and the BBC, following the Hutton Inquiry. This is the first opportunity for members of the public to put their questions to this influential figure.
+
+Greg Dyke was Director General of the BBC from January 2000 until his high profile resignation on January 28 this year. His ebullient leadership style and commitment to improving programmes and increasing the cultural diversity of the corporation&#39;s work force, vastly improved staff morale. When he made his public announcement 1,000 employees at the White City headquarters walked out in protest at the resignation and the handling of the affair.
+
+The event is chaired by journalist and presenter, Jon Snow - the face of Channel 4 News since 1989. Jon Snow will interview Greg Dyke live on stage. His range of international interviewees extends from Nelson Mandela to Arundhati Roy, Tony Blair to Monica Lewinsky.</pre></details></article><article><h3>Should we introduce a fat tax to stop the rise in obesity? <span class="uid">lec-nim-468</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"><p>We are told that the greatest health risk facing Britons today is obesity &#8211; and that this will significantly reduce the life expectancy of the next generation.  This is a complex issue, bringing in economics, demographics &#8211; and how far the state should legislate on what we do to our bodies.  But how free are we as individuals to choose what we eat? Do we need government intervention to tackle the nutritional consequences of poverty?  If so, should this take the form of a 'fat tax' &#8211; akin to the way we tax cigarettes to dissuade people?  There is an acknowledged western slump into the sedentary life &#8211; but can we educate people to enjoy exercise? Can we limit the consequences of a 'bad diet'?</p><p>With speakers</p><ul><li><p>Dr Mike Rayner, Director, British Heart Foundation Health Promotion Research Group and chair of the Nutrition Expert Group of the European Heart Network</p></li><li><p>Martin Paterson, Deputy Director General, Food and Drink Federation</p></li><li><p>Jim Dowd, MP for Lewisham West and member of Health Select Committee</p></li><li><p>Jeremy Preston, Director, Food Advertising Unit, Advertising Association</p></li></ul><h3>Location</h3>ICA - London<h3>Chair</h3>Emma Duncan, Britain Editor, _The Economist_</div></div><div><h4>After</h4><div class="lecture-text"><p>We are told that the greatest health risk facing Britons today is obesity – and that this will significantly reduce the life expectancy of the next generation.  This is a complex issue, bringing in economics, demographics – and how far the state should legislate on what we do to our bodies.  But how free are we as individuals to choose what we eat? Do we need government intervention to tackle the nutritional consequences of poverty?  If so, should this take the form of a &#39;fat tax&#39; – akin to the way we tax cigarettes to dissuade people?  There is an acknowledged western slump into the sedentary life – but can we educate people to enjoy exercise? Can we limit the consequences of a &#39;bad diet&#39;?</p>
+<p>With speakers</p>
+<p>*</p>
+<p>Dr Mike Rayner, Director, British Heart Foundation Health Promotion Research Group and chair of the Nutrition Expert Group of the European Heart Network</p>
+<p>*</p>
+<p>Martin Paterson, Deputy Director General, Food and Drink Federation</p>
+<p>*</p>
+<p>Jim Dowd, MP for Lewisham West and member of Health Select Committee</p>
+<p>*</p>
+<p>Jeremy Preston, Director, Food Advertising Unit, Advertising Association</p>
+<h3 class="lecture-text-heading">Location</h3>
+<p>ICA - London</p>
+<h3 class="lecture-text-heading">Chair</h3>
+<p>Emma Duncan, Britain Editor, <em>The Economist</em></p></div></div></div>
+<details><summary>Text as stored</summary><pre>&lt;p&gt;We are told that the greatest health risk facing Britons today is obesity &amp;#8211; and that this will significantly reduce the life expectancy of the next generation.  This is a complex issue, bringing in economics, demographics &amp;#8211; and how far the state should legislate on what we do to our bodies.  But how free are we as individuals to choose what we eat? Do we need government intervention to tackle the nutritional consequences of poverty?  If so, should this take the form of a &#39;fat tax&#39; &amp;#8211; akin to the way we tax cigarettes to dissuade people?  There is an acknowledged western slump into the sedentary life &amp;#8211; but can we educate people to enjoy exercise? Can we limit the consequences of a &#39;bad diet&#39;?&lt;/p&gt;&lt;p&gt;With speakers&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Dr Mike Rayner, Director, British Heart Foundation Health Promotion Research Group and chair of the Nutrition Expert Group of the European Heart Network&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Martin Paterson, Deputy Director General, Food and Drink Federation&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Jim Dowd, MP for Lewisham West and member of Health Select Committee&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Jeremy Preston, Director, Food Advertising Unit, Advertising Association&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Location&lt;/h3&gt;ICA - London&lt;h3&gt;Chair&lt;/h3&gt;Emma Duncan, Britain Editor, _The Economist_</pre></details></article><article><h3>Jacopo dei Barbari’s View <span class="uid">lec-nim-532</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">We will discuss the commission of the German merchant Anton Kolb and how the painter-printmaker Jacopo de’ Barbari created in woodcut a representation of this enigmatic city. It shows Venice in 1500 on the verge of its Golden Age.<br><br><br><br>*Please book early as there are only 25 places for this talk*</div></div><div><h4>After</h4><div class="lecture-text"><p>We will discuss the commission of the German merchant Anton Kolb and how the painter-printmaker Jacopo de’ Barbari created in woodcut a representation of this enigmatic city. It shows Venice in 1500 on the verge of its Golden Age.</p>
+<p><strong>Please book early as there are only 25 places for this talk</strong></p></div></div></div>
+<details><summary>Text as stored</summary><pre>We will discuss the commission of the German merchant Anton Kolb and how the painter-printmaker Jacopo de’ Barbari created in woodcut a representation of this enigmatic city. It shows Venice in 1500 on the verge of its Golden Age.
+
+*Please book early as there are only 25 places for this talk*</pre></details></article><article><h3>Symposium: Linking biodiversity conservation and poverty reduction (day 2) <span class="uid">lec-nim-7070</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">The links between environment and development have long been discussed, but only recently has this discussion focused specifically on the possible links between biodiversity conservation and poverty reduction.<br><br><br><br>In 2002, the Convention on Biological Diversity (CBD) adopted a target 'to achieve by 2010 a significant reduction of the current rate of biodiversity loss at the global, regional and national level as a contribution to poverty alleviation and to the benefit of all life on earth'. It is clear that biodiversity loss will continue beyond 2010. However, even if conservation efforts are successful would they really contribute to poverty reduction?<br><br><br><br>There is a variety of opinion as to the nature and scale of biodiversity conservation–poverty reduction links. The current state of knowledge will be explored and key research gaps and practical needs that will really maximise the synergies between these two challenging international policy objectives will be highlighted.<br><br><br><br>_Organised by Dilys Roe (IIED) and Matt Walpole (UNEP-WCMC)._<br><br><br><br><br><br>REGISTRATION WILL OPEN SOON<br><br><br><br>For further details or to register your interest, please see www.zsl.org/science/scientific-meetings/ or contact Joy Hayward, Scientific Meetings Coordinator, Zoological Society of London, Regent's Park, London NW1 4RY; tel: [contact details removed]; fax: [contact details removed]; e-mail: [contact details removed].</div></div><div><h4>After</h4><div class="lecture-text"><p>The links between environment and development have long been discussed, but only recently has this discussion focused specifically on the possible links between biodiversity conservation and poverty reduction.</p>
+<p>In 2002, the Convention on Biological Diversity (CBD) adopted a target &#39;to achieve by 2010 a significant reduction of the current rate of biodiversity loss at the global, regional and national level as a contribution to poverty alleviation and to the benefit of all life on earth&#39;. It is clear that biodiversity loss will continue beyond 2010. However, even if conservation efforts are successful would they really contribute to poverty reduction?</p>
+<p>There is a variety of opinion as to the nature and scale of biodiversity conservation–poverty reduction links. The current state of knowledge will be explored and key research gaps and practical needs that will really maximise the synergies between these two challenging international policy objectives will be highlighted.</p>
+<p><em>Organised by Dilys Roe (IIED) and Matt Walpole (UNEP-WCMC).</em></p>
+<p>REGISTRATION WILL OPEN SOON</p>
+<p>For further details or to register your interest, please see <a href="http://www.zsl.org/science/scientific-meetings/" target="_blank" rel="noopener">www.zsl.org/science/scientific-meetings/</a> or contact Joy Hayward, Scientific Meetings Coordinator, Zoological Society of London, Regent&#39;s Park, London NW1 4RY; tel: [contact details removed]; fax: [contact details removed]; e-mail: [contact details removed].</p></div></div></div>
+<details><summary>Text as stored</summary><pre>The links between environment and development have long been discussed, but only recently has this discussion focused specifically on the possible links between biodiversity conservation and poverty reduction.
+
+In 2002, the Convention on Biological Diversity (CBD) adopted a target &#39;to achieve by 2010 a significant reduction of the current rate of biodiversity loss at the global, regional and national level as a contribution to poverty alleviation and to the benefit of all life on earth&#39;. It is clear that biodiversity loss will continue beyond 2010. However, even if conservation efforts are successful would they really contribute to poverty reduction?
+
+There is a variety of opinion as to the nature and scale of biodiversity conservation–poverty reduction links. The current state of knowledge will be explored and key research gaps and practical needs that will really maximise the synergies between these two challenging international policy objectives will be highlighted.
+
+_Organised by Dilys Roe (IIED) and Matt Walpole (UNEP-WCMC)._
+
+
+REGISTRATION WILL OPEN SOON
+
+For further details or to register your interest, please see www.zsl.org/science/scientific-meetings/ or contact Joy Hayward, Scientific Meetings Coordinator, Zoological Society of London, Regent&#39;s Park, London NW1 4RY; tel: [contact details removed]; fax: [contact details removed]; e-mail: [contact details removed].</pre></details></article></section><section><h2>Links typed as HTML</h2><p class="count">59 lectures of this kind; 3 shown.</p><article><h3>RSA Thursday: The Secular State - the best option for British Muslims? <span class="uid">lec-nim-5426</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"> At a time of fierce public debate in the UK over the question of how people from different backgrounds, and who live by different cultural and religious codes, can come together and live side by side, this discussion will focus on whether it is possible for Muslims to believe in secular democracy, and to live in secular society. Or is Islam a way of life which necessarily excludes 'consensus' and democracy?<br><br> <br><br>Panel:<br><br>Ed Husain, author of The Islamist and Deputy Director of the Quilliam Foundation<br><br>Dr Usama Hasan, Director, City Circle<br><br>Yasmin Alibhai Brown, columnist, The Independent<br><br>Inayat Bunglawala, writer and commentator on Islam and current affairs<br><br> <br><br>Chair, Baroness Kishwer Falkner<br><br><br><br>Book your free place "online":http://www.theRSA.org/events or by emailing <a href="[contact details removed]">[contact details removed]</a> or by phoning [contact details removed]. <br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>At a time of fierce public debate in the UK over the question of how people from different backgrounds, and who live by different cultural and religious codes, can come together and live side by side, this discussion will focus on whether it is possible for Muslims to believe in secular democracy, and to live in secular society. Or is Islam a way of life which necessarily excludes &#39;consensus&#39; and democracy?</p>
+<p>Panel:<br>
+Ed Husain, author of The Islamist and Deputy Director of the Quilliam Foundation<br>
+Dr Usama Hasan, Director, City Circle<br>
+Yasmin Alibhai Brown, columnist, The Independent<br>
+Inayat Bunglawala, writer and commentator on Islam and current affairs</p>
+<p>Chair, Baroness Kishwer Falkner</p>
+<p>Book your free place <a href="http://www.theRSA.org/events" target="_blank" rel="noopener">online</a> or by emailing [contact details removed] or by phoning [contact details removed].</p></div></div></div>
+<details><summary>Text as stored</summary><pre> At a time of fierce public debate in the UK over the question of how people from different backgrounds, and who live by different cultural and religious codes, can come together and live side by side, this discussion will focus on whether it is possible for Muslims to believe in secular democracy, and to live in secular society. Or is Islam a way of life which necessarily excludes &#39;consensus&#39; and democracy?
+ 
+Panel:
+Ed Husain, author of The Islamist and Deputy Director of the Quilliam Foundation
+Dr Usama Hasan, Director, City Circle
+Yasmin Alibhai Brown, columnist, The Independent
+Inayat Bunglawala, writer and commentator on Islam and current affairs
+ 
+Chair, Baroness Kishwer Falkner
+
+Book your free place &quot;online&quot;:http://www.theRSA.org/events or by emailing &lt;a href=&quot;[contact details removed]&quot;&gt;[contact details removed]&lt;/a&gt; or by phoning [contact details removed]. 
+</pre></details></article><article><h3>Absent Minds? The question of intellectuals in Britain <span class="uid">lec-nim-2938</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">With *Stefan Collini*, Philosopher and Professor of English, University of Cambridge<br><br><br><br>Chaired by *Baroness Onora O'Neill*, Principal, Newnham College, Cambridge<br><br><br><br><br><br><br><br>Audience members will have an opportunity to ask questions.<br><br><br><br>Book your free place "online":http://www.theRSA.org/events or by emailing <a href="[contact details removed]">[contact details removed]</a> or by phoning [contact details removed]. <br><br><br><br>Places are limited so please book promptly.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>With <strong>Stefan Collini</strong>, Philosopher and Professor of English, University of Cambridge</p>
+<p>Chaired by <strong>Baroness Onora O&#39;Neill</strong>, Principal, Newnham College, Cambridge</p>
+<p>Audience members will have an opportunity to ask questions.</p>
+<p>Book your free place <a href="http://www.theRSA.org/events" target="_blank" rel="noopener">online</a> or by emailing [contact details removed] or by phoning [contact details removed].</p>
+<p>Places are limited so please book promptly.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>With *Stefan Collini*, Philosopher and Professor of English, University of Cambridge
+
+Chaired by *Baroness Onora O&#39;Neill*, Principal, Newnham College, Cambridge
+
+
+
+Audience members will have an opportunity to ask questions.
+
+Book your free place &quot;online&quot;:http://www.theRSA.org/events or by emailing &lt;a href=&quot;[contact details removed]&quot;&gt;[contact details removed]&lt;/a&gt; or by phoning [contact details removed]. 
+
+Places are limited so please book promptly.
+</pre></details></article><article><h3>RSA Lecture by Alan Rusbridger <span class="uid">lec-nim-2743</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">A lecture by *Alan Rusbridger*, Editor, The Guardian.<br><br><br><br>Chaired by Paul Crake, RSA Programme Director<br><br><br><br>Audience members will have an opportunity to ask questions.<br><br><br><br>Book your free place "online":http://www.theRSA.org/events or by emailing <a href="[contact details removed]">[contact details removed]</a> or by phoning [contact details removed]. <br><br><br><br>Places are limited so please book promptly.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>A lecture by <strong>Alan Rusbridger</strong>, Editor, The Guardian.</p>
+<p>Chaired by Paul Crake, RSA Programme Director</p>
+<p>Audience members will have an opportunity to ask questions.</p>
+<p>Book your free place <a href="http://www.theRSA.org/events" target="_blank" rel="noopener">online</a> or by emailing [contact details removed] or by phoning [contact details removed].</p>
+<p>Places are limited so please book promptly.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>A lecture by *Alan Rusbridger*, Editor, The Guardian.
+
+Chaired by Paul Crake, RSA Programme Director
+
+Audience members will have an opportunity to ask questions.
+
+Book your free place &quot;online&quot;:http://www.theRSA.org/events or by emailing &lt;a href=&quot;[contact details removed]&quot;&gt;[contact details removed]&lt;/a&gt; or by phoning [contact details removed]. 
+
+Places are limited so please book promptly.
+</pre></details></article></section><section><h2>Other HTML typed by organisers</h2><p class="count">59 lectures of this kind; 3 shown.</p><article><h3>Parliamentary Affairs Annual Lecture: ‘The future of political parties’ – Peter Kellner <span class="uid">lec-nim-13936</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"><h3>This year’s Parliamentary Affairs lecture will be given by Peter Kellner, Hansard Society Trustee and President of YouGov, on ‘The future of political parties’</h3><br><br><p>Tuesday September 9<br /><br><br>6.30pm, Boothroyd Room, Portcullis House, Westminster</p><br><br><p><strong>Welcome by Dr Ruth Fox</strong><br /><br><br>Director Hansard Society</p><br><br><p><strong>Introduction by Professor Philip Cowley</strong><br /><br><br>Joint editor of Parliamentary Affairs and Professor of Parliamentary Government at the University of Nottingham</p><br><br><p><strong>Chaired by Professor Jonathan Tonge</strong><br /><br><br>Joint editor of Parliamentary Affairs and Professor of Politics at the University of Liverpool</p></div></div><div><h4>After</h4><div class="lecture-text"><h3 class="lecture-text-heading">This year’s Parliamentary Affairs lecture will be given by Peter Kellner, Hansard Society Trustee and President of YouGov, on ‘The future of political parties’</h3>
+<p>Tuesday September 9</p>
+<p>6.30pm, Boothroyd Room, Portcullis House, Westminster</p>
+<p><strong>Welcome by Dr Ruth Fox</strong></p>
+<p>Director Hansard Society</p>
+<p><strong>Introduction by Professor Philip Cowley</strong></p>
+<p>Joint editor of Parliamentary Affairs and Professor of Parliamentary Government at the University of Nottingham</p>
+<p><strong>Chaired by Professor Jonathan Tonge</strong></p>
+<p>Joint editor of Parliamentary Affairs and Professor of Politics at the University of Liverpool</p></div></div></div>
+<details><summary>Text as stored</summary><pre>&lt;h3&gt;This year’s Parliamentary Affairs lecture will be given by Peter Kellner, Hansard Society Trustee and President of YouGov, on ‘The future of political parties’&lt;/h3&gt;
+&lt;p&gt;Tuesday September 9&lt;br /&gt;
+6.30pm, Boothroyd Room, Portcullis House, Westminster&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Welcome by Dr Ruth Fox&lt;/strong&gt;&lt;br /&gt;
+Director Hansard Society&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Introduction by Professor Philip Cowley&lt;/strong&gt;&lt;br /&gt;
+Joint editor of Parliamentary Affairs and Professor of Parliamentary Government at the University of Nottingham&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Chaired by Professor Jonathan Tonge&lt;/strong&gt;&lt;br /&gt;
+Joint editor of Parliamentary Affairs and Professor of Politics at the University of Liverpool&lt;/p&gt;</pre></details></article><article><h3>The $15 Billion Telecoms Masterclass <span class="uid">lec-nim-3103</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"><B>Interested in Entrepreneurship? Thinking of Telecommunications?</B> <br><br><br><br>Then join us for a unique event, hosted by the Communications Research Network<br><br><br><br><B>The $15 Billion Telecoms Masterclass</B><br><br><br><br>Tuesday 20th June, 2006 at The William Gates Building, University of Cambridge<br><br><br><br>The founders of fifteen UK based Telecoms companies, who have collectively generated more than $15 billion in market capitalisation, will describe in their own words the journey from idea, to investment, to exit. <br><br><br><br>A unique opportunity to find out how they did it, what they learnt and what they believe is going to be the Next Big Thing... <br><br><br><br>Speakers include:<br><br><br><br>* Doug Richard of Library House and BBC2’s Dragons’ Den<br><br><br><br>* Ray Anderson, CEO at Bango.net<br><br><br><br>* Charles Cotton, CEO at Virata<br><br><br><br>The event will conclude with a garden party in Newnham College, University of Cambridge. <br><br></div></div><div><h4>After</h4><div class="lecture-text"><p><strong>Interested in Entrepreneurship? Thinking of Telecommunications?</strong></p>
+<p>Then join us for a unique event, hosted by the Communications Research Network</p>
+<p><strong>The $15 Billion Telecoms Masterclass</strong></p>
+<p>Tuesday 20th June, 2006 at The William Gates Building, University of Cambridge</p>
+<p>The founders of fifteen UK based Telecoms companies, who have collectively generated more than $15 billion in market capitalisation, will describe in their own words the journey from idea, to investment, to exit.</p>
+<p>A unique opportunity to find out how they did it, what they learnt and what they believe is going to be the Next Big Thing...</p>
+<p>Speakers include:</p>
+<ul>
+<li>Doug Richard of Library House and BBC2’s Dragons’ Den</li>
+<li>Ray Anderson, CEO at Bango.net</li>
+<li>Charles Cotton, CEO at Virata</li>
+</ul>
+<p>The event will conclude with a garden party in Newnham College, University of Cambridge.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>&lt;B&gt;Interested in Entrepreneurship? Thinking of Telecommunications?&lt;/B&gt; 
+
+Then join us for a unique event, hosted by the Communications Research Network
+
+&lt;B&gt;The $15 Billion Telecoms Masterclass&lt;/B&gt;
+
+Tuesday 20th June, 2006 at The William Gates Building, University of Cambridge
+
+The founders of fifteen UK based Telecoms companies, who have collectively generated more than $15 billion in market capitalisation, will describe in their own words the journey from idea, to investment, to exit. 
+
+A unique opportunity to find out how they did it, what they learnt and what they believe is going to be the Next Big Thing... 
+
+Speakers include:
+
+* Doug Richard of Library House and BBC2’s Dragons’ Den
+
+* Ray Anderson, CEO at Bango.net
+
+* Charles Cotton, CEO at Virata
+
+The event will conclude with a garden party in Newnham College, University of Cambridge. 
+</pre></details></article><article><h3>Are the kids alright? <span class="uid">lec-nim-5239</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Featuring film screenings & talks by…<br><br><br><br>“Gay for Baby Tigers:  Desire, Deliberation, and Growing Up,” Dr Nancy Koppelman (The Evergreen State College, Washington) <br><br>with a response by Professor Lynn Segal (Birkbeck College)<br><br><br><br>Screening of <i>Put the Camera On Me,/i> (2003)<br><br>featuring Michael Lawrence (Middlesex University) presenting, “Home Videos and Queer Childhoods”<br><br><br><br>Screening of <i>Small Town Boy</i> (2007) <br><br>featuring Q&A with filmmaker Moby Longinotto & David from the film and with a response by Professor Vikki Bell (Goldsmiths)<br><br><br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>Featuring film screenings &amp; talks by…</p>
+<p>“Gay for Baby Tigers:  Desire, Deliberation, and Growing Up,” Dr Nancy Koppelman (The Evergreen State College, Washington)<br>
+with a response by Professor Lynn Segal (Birkbeck College)</p>
+<p>Screening of  Put the Camera On Me,/i&gt; (2003)<br>
+featuring Michael Lawrence (Middlesex University) presenting, “Home Videos and Queer Childhoods”</p>
+<p>Screening of <em>Small Town Boy</em> (2007)<br>
+featuring Q&amp;A with filmmaker Moby Longinotto &amp; David from the film and with a response by Professor Vikki Bell (Goldsmiths)</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Featuring film screenings &amp; talks by…
+
+“Gay for Baby Tigers:  Desire, Deliberation, and Growing Up,” Dr Nancy Koppelman (The Evergreen State College, Washington) 
+with a response by Professor Lynn Segal (Birkbeck College)
+
+Screening of &lt;i&gt;Put the Camera On Me,/i&gt; (2003)
+featuring Michael Lawrence (Middlesex University) presenting, “Home Videos and Queer Childhoods”
+
+Screening of &lt;i&gt;Small Town Boy&lt;/i&gt; (2007) 
+featuring Q&amp;A with filmmaker Moby Longinotto &amp; David from the film and with a response by Professor Vikki Bell (Goldsmiths)
+
+</pre></details></article></section><section><h2>Images from the original site</h2><p class="count">139 lectures of this kind; 4 shown.</p><article><h3>Joint attention, semiotic mediation and literary narrative <span class="uid">lec-nim-15187</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">In this paper Adam discusses the importance for narrative theory of the concept of “joint attention”.<br><br><br><br><img data-disabled data-src='http://lecturelist.org/assets/images/2519.jpg' alt='' /><br><br><br><br>Having explained its significance for the emergence of narrative in young children, he draws out its implications for understanding narrative signification: where classical narratology is based on chains of communicative dyads (signifier/signified and sender/receiver), joint attention integrates these functions into a triadic semiotic where the sign mediates between the producer of the sign, its receiver, and the object of joint attention. Joint attention offers affordances for quasi-recursive re-contextualization in which the objects of joint attention consist of other acts of joint attention: literary narrative creates complex joint attentional structures by which the story is “seen” through nested perspectival prisms of embedded narrative and character.<br><br><br><br>Dr Adam Lively received his PhD from Royal Holloway College in 2015. His academic research explores the implications for literary and narrative theory of contemporary cognitive science and philosophy of mind. In addition to this research he has published four novels and a number of short stories. He is currently a fixed-term Lecturer in Creative Writing at Middlesex University.</div></div><div><h4>After</h4><div class="lecture-text"><p>In this paper Adam discusses the importance for narrative theory of the concept of “joint attention”.</p>
+<p><img class="lecture-inline-image" src="../../assets/images/sm/2519.webp" alt="" loading="lazy"></p>
+<p>Having explained its significance for the emergence of narrative in young children, he draws out its implications for understanding narrative signification: where classical narratology is based on chains of communicative dyads (signifier/signified and sender/receiver), joint attention integrates these functions into a triadic semiotic where the sign mediates between the producer of the sign, its receiver, and the object of joint attention. Joint attention offers affordances for quasi-recursive re-contextualization in which the objects of joint attention consist of other acts of joint attention: literary narrative creates complex joint attentional structures by which the story is “seen” through nested perspectival prisms of embedded narrative and character.</p>
+<p>Dr Adam Lively received his PhD from Royal Holloway College in 2015. His academic research explores the implications for literary and narrative theory of contemporary cognitive science and philosophy of mind. In addition to this research he has published four novels and a number of short stories. He is currently a fixed-term Lecturer in Creative Writing at Middlesex University.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>In this paper Adam discusses the importance for narrative theory of the concept of “joint attention”.
+
+&lt;img src=&#39;http://lecturelist.org/assets/images/2519.jpg&#39; alt=&#39;&#39; /&gt;
+
+Having explained its significance for the emergence of narrative in young children, he draws out its implications for understanding narrative signification: where classical narratology is based on chains of communicative dyads (signifier/signified and sender/receiver), joint attention integrates these functions into a triadic semiotic where the sign mediates between the producer of the sign, its receiver, and the object of joint attention. Joint attention offers affordances for quasi-recursive re-contextualization in which the objects of joint attention consist of other acts of joint attention: literary narrative creates complex joint attentional structures by which the story is “seen” through nested perspectival prisms of embedded narrative and character.
+
+Dr Adam Lively received his PhD from Royal Holloway College in 2015. His academic research explores the implications for literary and narrative theory of contemporary cognitive science and philosophy of mind. In addition to this research he has published four novels and a number of short stories. He is currently a fixed-term Lecturer in Creative Writing at Middlesex University.</pre></details></article><article><h3>Damascius - Dialectic and Divine Riddles <span class="uid">lec-nim-10628</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Damascius (c 458-538 AD) was the last head of the Platonic Academy in Athens before its closure by imperial edict in 529. His writings build upon a long tradition of both Greek and non-Greek learning, encompassing dialectic, mystery teachings and mythology. Writing in his commentary on Plato’s Phaedo, he says, “Philosophic dialectic should begin in divine riddles, or end in them, or both . . .”  The most extensive treatise of his extant works is Problems and Solutions Concerning First Principles, and, as Professor Sara Abel-Rappe says in her introduction to the first full English translation of this work, “it represents the last surviving independent philosophical treatise from the Academy.” The lecture will explore the man, his philosophy and his works.<br><br><br><br><br><br><img data-disabled data-src='http://lecturelist.org/assets/images/1635.jpg' alt='' /><br><br><br><br><br><br>The last in a series of lectures, "Six Lectures on the Philosophers of the Platonic Tradition"</div></div><div><h4>After</h4><div class="lecture-text"><p>Damascius (c 458-538 AD) was the last head of the Platonic Academy in Athens before its closure by imperial edict in 529. His writings build upon a long tradition of both Greek and non-Greek learning, encompassing dialectic, mystery teachings and mythology. Writing in his commentary on Plato’s Phaedo, he says, “Philosophic dialectic should begin in divine riddles, or end in them, or both . . .”  The most extensive treatise of his extant works is Problems and Solutions Concerning First Principles, and, as Professor Sara Abel-Rappe says in her introduction to the first full English translation of this work, “it represents the last surviving independent philosophical treatise from the Academy.” The lecture will explore the man, his philosophy and his works.</p>
+<p><img class="lecture-inline-image" src="../../assets/images/sm/1635.webp" alt="" loading="lazy"></p>
+<p>The last in a series of lectures, &quot;Six Lectures on the Philosophers of the Platonic Tradition&quot;</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Damascius (c 458-538 AD) was the last head of the Platonic Academy in Athens before its closure by imperial edict in 529. His writings build upon a long tradition of both Greek and non-Greek learning, encompassing dialectic, mystery teachings and mythology. Writing in his commentary on Plato’s Phaedo, he says, “Philosophic dialectic should begin in divine riddles, or end in them, or both . . .”  The most extensive treatise of his extant works is Problems and Solutions Concerning First Principles, and, as Professor Sara Abel-Rappe says in her introduction to the first full English translation of this work, “it represents the last surviving independent philosophical treatise from the Academy.” The lecture will explore the man, his philosophy and his works.
+
+
+&lt;img src=&#39;http://lecturelist.org/assets/images/1635.jpg&#39; alt=&#39;&#39; /&gt;
+
+
+The last in a series of lectures, &quot;Six Lectures on the Philosophers of the Platonic Tradition&quot;</pre></details></article><article><h3>In Memoriam <span class="uid">lec-nim-10684</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Saturday Evening Lecture Series - 18th February 2012 - 6pm - Dalhousie Building<br><br><br><br><img data-disabled data-src="http://lecturelist.org/assets/images/1639.jpg"><br><br><br><br><br><br><br><br><br><br>In Memoriam is a truly collaborative event, a book that has reached across the University and brought together students and staff with internationally renowned authors, to celebrate the lives of some of the people who have donated their bodies to science.<br><br><br><br>Professor Kirsty Gunn will talk about the writers both professional and students who have contributed to this unique project.<br><br><br><br>Professor Sue Black will explain why the silent teachers, the people<br><br>who donate their bodies to medical science, are helping to train the next generation of doctors, scientists, dentists and surgeons.<br><br><br><br>Professor Calum Colvin has created artwork for the book and will discuss the inspiration behind his stunning images and how they were made.<br><br><br><br>Join us, to celebrate those who give hope after their death.<br><br><br><br>You can get your free tickets for this lecture from Tower Building Reception, [contact details removed], [contact details removed] or www.dundee.ac.uk/tickets<br><br><br><br>Overflow theatres my be in use. A drinks reception and book signing will follow the lecture.</div></div><div><h4>After</h4><div class="lecture-text"><p>Saturday Evening Lecture Series - 18th February 2012 - 6pm - Dalhousie Building</p>
+<p><img class="lecture-inline-image" src="../../assets/images/sm/1639.webp" alt="" loading="lazy"></p>
+<p>In Memoriam is a truly collaborative event, a book that has reached across the University and brought together students and staff with internationally renowned authors, to celebrate the lives of some of the people who have donated their bodies to science.</p>
+<p>Professor Kirsty Gunn will talk about the writers both professional and students who have contributed to this unique project.</p>
+<p>Professor Sue Black will explain why the silent teachers, the people<br>
+who donate their bodies to medical science, are helping to train the next generation of doctors, scientists, dentists and surgeons.</p>
+<p>Professor Calum Colvin has created artwork for the book and will discuss the inspiration behind his stunning images and how they were made.</p>
+<p>Join us, to celebrate those who give hope after their death.</p>
+<p>You can get your free tickets for this lecture from Tower Building Reception, [contact details removed], [contact details removed] or <a href="http://www.dundee.ac.uk/tickets" target="_blank" rel="noopener">www.dundee.ac.uk/tickets</a></p>
+<p>Overflow theatres my be in use. A drinks reception and book signing will follow the lecture.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Saturday Evening Lecture Series - 18th February 2012 - 6pm - Dalhousie Building
+
+&lt;img src=&quot;http://lecturelist.org/assets/images/1639.jpg&quot;&gt;
+
+
+
+
+In Memoriam is a truly collaborative event, a book that has reached across the University and brought together students and staff with internationally renowned authors, to celebrate the lives of some of the people who have donated their bodies to science.
+
+Professor Kirsty Gunn will talk about the writers both professional and students who have contributed to this unique project.
+
+Professor Sue Black will explain why the silent teachers, the people
+who donate their bodies to medical science, are helping to train the next generation of doctors, scientists, dentists and surgeons.
+
+Professor Calum Colvin has created artwork for the book and will discuss the inspiration behind his stunning images and how they were made.
+
+Join us, to celebrate those who give hope after their death.
+
+You can get your free tickets for this lecture from Tower Building Reception, [contact details removed], [contact details removed] or www.dundee.ac.uk/tickets
+
+Overflow theatres my be in use. A drinks reception and book signing will follow the lecture.</pre></details></article><article><h3>Transcendence and Death <span class="uid">lec-nim-475</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"><p>In the second of our Late at Tate talks, Colin Slee, the Dean of Southwark Cathedral and Visiting Lecturer at Harvard University and Alex Duttman Garcia, Professor of Visual Culture and Philosophy at Goldsmiths College and author of <cite>Art from End to End</cite> and <cite>Philosophy of Exaggeration</cite> explore the idea of transcendence and death in Tate Britain’s In-a-gadda-da-vida exhibition.</p><p style="width:250px;margin-right:10px;font-size:xx-small;"><img data-disabled data-src="/assets/images/83.jpg" alt="Image copyright of Damien Hirst" width="250" height="188" border="1" /><br /><i>The Physical Impossibility of Death in the Mind of Someone Living,</i> 1991<br>&copy; Damien Hirst, 1991</p></div></div><div><h4>After</h4><div class="lecture-text"><p>In the second of our Late at Tate talks, Colin Slee, the Dean of Southwark Cathedral and Visiting Lecturer at Harvard University and Alex Duttman Garcia, Professor of Visual Culture and Philosophy at Goldsmiths College and author of <cite>Art from End to End</cite> and <cite>Philosophy of Exaggeration</cite> explore the idea of transcendence and death in Tate Britain’s In-a-gadda-da-vida exhibition.</p>
+<p><img class="lecture-inline-image" src="../../assets/images/sm/83.webp" alt="Image copyright of Damien Hirst" loading="lazy"><br>
+<em>The Physical Impossibility of Death in the Mind of Someone Living,</em> 1991<br>
+© Damien Hirst, 1991</p></div></div></div>
+<details><summary>Text as stored</summary><pre>&lt;p&gt;In the second of our Late at Tate talks, Colin Slee, the Dean of Southwark Cathedral and Visiting Lecturer at Harvard University and Alex Duttman Garcia, Professor of Visual Culture and Philosophy at Goldsmiths College and author of &lt;cite&gt;Art from End to End&lt;/cite&gt; and &lt;cite&gt;Philosophy of Exaggeration&lt;/cite&gt; explore the idea of transcendence and death in Tate Britain’s In-a-gadda-da-vida exhibition.&lt;/p&gt;&lt;p style=&quot;width:250px;margin-right:10px;font-size:xx-small;&quot;&gt;&lt;img src=&quot;/assets/images/83.jpg&quot; alt=&quot;Image copyright of Damien Hirst&quot; width=&quot;250&quot; height=&quot;188&quot; border=&quot;1&quot; /&gt;&lt;br /&gt;&lt;i&gt;The Physical Impossibility of Death in the Mind of Someone Living,&lt;/i&gt; 1991&lt;br&gt;&amp;copy; Damien Hirst, 1991&lt;/p&gt;</pre></details></article></section><section><h2>Images on other sites (left out)</h2><p class="count">5 lectures of this kind; 2 shown.</p><article><h3>The Planets <span class="uid">lec-nim-2059</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Dava Sobel is the author of 'Longitude', a prize-winning international bestseller, and 'Galileo's Daughter', which was shortlisted for the Pulitzer Prize.<br><br><br><br><span class="right"><img data-disabled alt="The Planets " data-src="http://www.gresham.ac.uk/uploads/theplanets.jpg" /></span></a><br><br>Dava Sobel will talk about her latest book 'The Planets' in which she tells the human story of the nine planets of our solar system. This groundbreaking new work traces the lives of each member of our solar family, from myth and history, astrology and science fiction, to the latest data from the modern era's robotic space probes. Whether revealing what hides behind Venus's cocoon of acid clouds, describing Neputune's beauty, or capturing the excitement at the Jet Propulsion Laboratory when the first pictures from Cassini at Saturn were recently beamed to earth, Dava Sobel's tour of the solar system is filled with science, history, biography and storytelling.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>Dava Sobel is the author of &#39;Longitude&#39;, a prize-winning international bestseller, and &#39;Galileo&#39;s Daughter&#39;, which was shortlisted for the Pulitzer Prize.</p>
+<p>Dava Sobel will talk about her latest book &#39;The Planets&#39; in which she tells the human story of the nine planets of our solar system. This groundbreaking new work traces the lives of each member of our solar family, from myth and history, astrology and science fiction, to the latest data from the modern era&#39;s robotic space probes. Whether revealing what hides behind Venus&#39;s cocoon of acid clouds, describing Neputune&#39;s beauty, or capturing the excitement at the Jet Propulsion Laboratory when the first pictures from Cassini at Saturn were recently beamed to earth, Dava Sobel&#39;s tour of the solar system is filled with science, history, biography and storytelling.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Dava Sobel is the author of &#39;Longitude&#39;, a prize-winning international bestseller, and &#39;Galileo&#39;s Daughter&#39;, which was shortlisted for the Pulitzer Prize.
+
+&lt;span class=&quot;right&quot;&gt;&lt;img alt=&quot;The Planets &quot; src=&quot;http://www.gresham.ac.uk/uploads/theplanets.jpg&quot; /&gt;&lt;/span&gt;&lt;/a&gt;
+Dava Sobel will talk about her latest book &#39;The Planets&#39; in which she tells the human story of the nine planets of our solar system. This groundbreaking new work traces the lives of each member of our solar family, from myth and history, astrology and science fiction, to the latest data from the modern era&#39;s robotic space probes. Whether revealing what hides behind Venus&#39;s cocoon of acid clouds, describing Neputune&#39;s beauty, or capturing the excitement at the Jet Propulsion Laboratory when the first pictures from Cassini at Saturn were recently beamed to earth, Dava Sobel&#39;s tour of the solar system is filled with science, history, biography and storytelling.
+</pre></details></article><article><h3>The Dictionary Garret - anatomy of a room <span class="uid">lec-nim-2150</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before"><p><span class="right"><img data-disabled alt="Dr Johnson"src="http://www.gresham.ac.uk/uploads/Johnson2.jpg" /></span>The garret at No 17 Gough Square was the nerve centre of the house during Samuel Johnson's residence, and here the greatest work of reference of the 18th century took shape.<br><br><br><br>Johnson's Dictionary (1755) gives the room its historic resonance, but what became of the room once its famous occupant had left?<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>The garret at No 17 Gough Square was the nerve centre of the house during Samuel Johnson&#39;s residence, and here the greatest work of reference of the 18th century took shape.</p>
+<p>Johnson&#39;s Dictionary (1755) gives the room its historic resonance, but what became of the room once its famous occupant had left?</p></div></div></div>
+<details><summary>Text as stored</summary><pre>&lt;p&gt;&lt;span class=&quot;right&quot;&gt;&lt;img alt=&quot;Dr Johnson&quot;src=&quot;http://www.gresham.ac.uk/uploads/Johnson2.jpg&quot; /&gt;&lt;/span&gt;The garret at No 17 Gough Square was the nerve centre of the house during Samuel Johnson&#39;s residence, and here the greatest work of reference of the 18th century took shape.
+
+Johnson&#39;s Dictionary (1755) gives the room its historic resonance, but what became of the room once its famous occupant had left?
+</pre></details></article></section><section><h2>HTML character codes</h2><p class="count">85 lectures of this kind; 3 shown.</p><article><h3>Culture Now: Stuart Semple <span class="uid">lec-nim-12641</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">Semple&#700;s works can be found in major international collections including the Getty, Langen, David Roberts and Niarchos foundations and exhibited recently at the Goss-Michael Foundation. Semple&#700;s paintings are housed worldwide in Moncler flagship stores and on the walls of One Hyde Park. Stuart Semple has held successful solo exhibitions in Italy, Hong Kong, London and New York has been well received during international art fairs including Art Basel Miami, Hong Kong Art Fair, Frieze and Art Chicago. He has also been featured across the media including BBC, Esquire, The Art Newspaper, Vogue, The Telegraph, Observer, i-D, and Art Review.</div></div><div><h4>After</h4><div class="lecture-text"><p>Sempleʼs works can be found in major international collections including the Getty, Langen, David Roberts and Niarchos foundations and exhibited recently at the Goss-Michael Foundation. Sempleʼs paintings are housed worldwide in Moncler flagship stores and on the walls of One Hyde Park. Stuart Semple has held successful solo exhibitions in Italy, Hong Kong, London and New York has been well received during international art fairs including Art Basel Miami, Hong Kong Art Fair, Frieze and Art Chicago. He has also been featured across the media including BBC, Esquire, The Art Newspaper, Vogue, The Telegraph, Observer, i-D, and Art Review.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>Semple&amp;#700;s works can be found in major international collections including the Getty, Langen, David Roberts and Niarchos foundations and exhibited recently at the Goss-Michael Foundation. Semple&amp;#700;s paintings are housed worldwide in Moncler flagship stores and on the walls of One Hyde Park. Stuart Semple has held successful solo exhibitions in Italy, Hong Kong, London and New York has been well received during international art fairs including Art Basel Miami, Hong Kong Art Fair, Frieze and Art Chicago. He has also been featured across the media including BBC, Esquire, The Art Newspaper, Vogue, The Telegraph, Observer, i-D, and Art Review.</pre></details></article><article><h3>The Addis Ababa Massacre: Italy&#39;s National Shame <span class="uid">lec-nim-15915</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">In this talk, Dr Aleksandra Loewenau will explore how the Dering v. Uris libel trial drew the attention of the British public to wartime atrocities, by placing those proceedings within an international context of post-war court trials.<br><br><br><br>In 1962, Dr. W&#322;adys&#322;aw Alexander Dering, a naturalized British citizen, former prisoner of Auschwitz and recipient of the Order of the British Empire, sued American novelist Leon Uris for libel. Dering claimed that the sentence: “Dr. Dehring performed seventeen thousand ‘experiments’ in surgery without anaesthetic”, which appeared in Uris’s Exodus published in 1958, was defamatory. The supposedly uncomplicated case turned out to be one of the most important court proceedings in post-war Britain.</div></div><div><h4>After</h4><div class="lecture-text"><p>In this talk, Dr Aleksandra Loewenau will explore how the Dering v. Uris libel trial drew the attention of the British public to wartime atrocities, by placing those proceedings within an international context of post-war court trials.</p>
+<p>In 1962, Dr. Władysław Alexander Dering, a naturalized British citizen, former prisoner of Auschwitz and recipient of the Order of the British Empire, sued American novelist Leon Uris for libel. Dering claimed that the sentence: “Dr. Dehring performed seventeen thousand ‘experiments’ in surgery without anaesthetic”, which appeared in Uris’s Exodus published in 1958, was defamatory. The supposedly uncomplicated case turned out to be one of the most important court proceedings in post-war Britain.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>In this talk, Dr Aleksandra Loewenau will explore how the Dering v. Uris libel trial drew the attention of the British public to wartime atrocities, by placing those proceedings within an international context of post-war court trials.
+
+In 1962, Dr. W&amp;#322;adys&amp;#322;aw Alexander Dering, a naturalized British citizen, former prisoner of Auschwitz and recipient of the Order of the British Empire, sued American novelist Leon Uris for libel. Dering claimed that the sentence: “Dr. Dehring performed seventeen thousand ‘experiments’ in surgery without anaesthetic”, which appeared in Uris’s Exodus published in 1958, was defamatory. The supposedly uncomplicated case turned out to be one of the most important court proceedings in post-war Britain.</pre></details></article><article><h3>Lecture Series: Britain and Egypt from Nelson to Nasser <span class="uid">lec-nim-2431</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">We will begin with the Battle of the Nile and the subsequent Anglo-French craze for ‘Egyptomania’, then turn to the Suez Canal and the impact it had on world trade. We will examine the increasing political involvement of the British in Egypt: from the geo-strategic concerns of Gladstone and Disraeli in the 1880s to World War &#1030;, when Egypt became a protectorate of Britain. Lastly we will examine the Arab Revolt, the British defence of Egypt in World War &#928; and the Suez Crisis itself, within the wider context of decolonization.<br><br><br><br>This week: Economics of the British occupation of Egypt  - Professor Peter Cain, Sheffield Hallam University </div></div><div><h4>After</h4><div class="lecture-text"><p>We will begin with the Battle of the Nile and the subsequent Anglo-French craze for ‘Egyptomania’, then turn to the Suez Canal and the impact it had on world trade. We will examine the increasing political involvement of the British in Egypt: from the geo-strategic concerns of Gladstone and Disraeli in the 1880s to World War І, when Egypt became a protectorate of Britain. Lastly we will examine the Arab Revolt, the British defence of Egypt in World War Π and the Suez Crisis itself, within the wider context of decolonization.</p>
+<p>This week: Economics of the British occupation of Egypt  - Professor Peter Cain, Sheffield Hallam University</p></div></div></div>
+<details><summary>Text as stored</summary><pre>We will begin with the Battle of the Nile and the subsequent Anglo-French craze for ‘Egyptomania’, then turn to the Suez Canal and the impact it had on world trade. We will examine the increasing political involvement of the British in Egypt: from the geo-strategic concerns of Gladstone and Disraeli in the 1880s to World War &amp;#1030;, when Egypt became a protectorate of Britain. Lastly we will examine the Arab Revolt, the British defence of Egypt in World War &amp;#928; and the Suez Crisis itself, within the wider context of decolonization.
+
+This week: Economics of the British occupation of Egypt  - Professor Peter Cain, Sheffield Hallam University </pre></details></article></section><section><h2>A stray &lt; or &amp; in the text</h2><p class="count">69 lectures of this kind; 3 shown.</p><article><h3>&#39;Out of Africa - The Kenya Boys&#39; <span class="uid">lec-nim-15500</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">!< /assets/images/2563.jpg!<br><br><br><br>Join us at London’s prestigious Royal Geographical Society on Tuesday 27th September, for a fascinating evening with renowned paleoanthropologist, conservationist and activist, Dr. Richard Leakey. Dr Leakey, who is the current Chair of the Kenya Wildlife Service, will be in conversation with his childhood friend; international business leader and travel pioneer, Geoffrey Kent.  As well as sharing stories about their extraordinary lives - the two 'Kenya Boys' will discuss the ongoing challenges facing wildlife conservation in Africa today.<br><br></div></div><div><h4>After</h4><div class="lecture-text"><p>!&lt; /assets/images/2563.jpg!</p>
+<p>Join us at London’s prestigious Royal Geographical Society on Tuesday 27th September, for a fascinating evening with renowned paleoanthropologist, conservationist and activist, Dr. Richard Leakey. Dr Leakey, who is the current Chair of the Kenya Wildlife Service, will be in conversation with his childhood friend; international business leader and travel pioneer, Geoffrey Kent.  As well as sharing stories about their extraordinary lives - the two &#39;Kenya Boys&#39; will discuss the ongoing challenges facing wildlife conservation in Africa today.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>!&lt; /assets/images/2563.jpg!
+
+Join us at London’s prestigious Royal Geographical Society on Tuesday 27th September, for a fascinating evening with renowned paleoanthropologist, conservationist and activist, Dr. Richard Leakey. Dr Leakey, who is the current Chair of the Kenya Wildlife Service, will be in conversation with his childhood friend; international business leader and travel pioneer, Geoffrey Kent.  As well as sharing stories about their extraordinary lives - the two &#39;Kenya Boys&#39; will discuss the ongoing challenges facing wildlife conservation in Africa today.
+</pre></details></article><article><h3>François Ozon in Conversation <span class="uid">lec-nim-1617</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">François Ozon, director of Eight Women, Swimming Pool and Under the Sand, will take part in a Q&A with the audience after the preview screening of his new film, 5x2. !< /assets/images/314.jpg!</div></div><div><h4>After</h4><div class="lecture-text"><p>François Ozon, director of Eight Women, Swimming Pool and Under the Sand, will take part in a Q&amp;A with the audience after the preview screening of his new film, 5x2. !&lt; /assets/images/314.jpg!</p></div></div></div>
+<details><summary>Text as stored</summary><pre>François Ozon, director of Eight Women, Swimming Pool and Under the Sand, will take part in a Q&amp;A with the audience after the preview screening of his new film, 5x2. !&lt; /assets/images/314.jpg!</pre></details></article><article><h3>Deschooling Society <span class="uid">lec-nim-8168</span></h3>
+<div class="pair"><div><h4>Before</h4><div class="before">!< /assets/images/1361.jpg!<br><br><br><br><br><br>Speakers include: ARTSCHOOL/UK, Lars Bang Larsen, Dave Beech, Claire Bishop, Tania Bruguera, Marcelo Expósito, Harrell Fletcher, Jeanne Van Heeswijk, Pablo Helguera, Hannah Hurtzig, Suzanne Lacy, Carmen Moersch, Nils Norman, Hans Ulrich Obrist, Paul O'Neill, Marion von Osten, Martha Rosler, Irit Rogoff, Ralph Rugoff, Terry Smith, Lisa Tickner, Gediminas Urbonas, Mick Wilson.<br><br><br><br>The conference brings together two independent research projects by the Serpentine Gallery and the Hayward Gallery. The event is the second part of the Serpentine’s collaboration with MoMA, New York, following the conference Transpedagogy: Contemporary Art and the Vehicles of Education at MoMA in May 2009.<br><br><br><br>The conference provides an opportunity to address the findings and issues that have arisen from the Serpentine Gallery's Edgware Road project. It also marks the start of a Hayward Gallery research project, which will culminate in the transformation of the Hayward Gallery into an alternative art school in Summer 2012.<br><br><br><br>In association with MoMA and the Hayward Gallery.</div></div><div><h4>After</h4><div class="lecture-text"><p>!&lt; /assets/images/1361.jpg!</p>
+<p>Speakers include: ARTSCHOOL/UK, Lars Bang Larsen, Dave Beech, Claire Bishop, Tania Bruguera, Marcelo Expósito, Harrell Fletcher, Jeanne Van Heeswijk, Pablo Helguera, Hannah Hurtzig, Suzanne Lacy, Carmen Moersch, Nils Norman, Hans Ulrich Obrist, Paul O&#39;Neill, Marion von Osten, Martha Rosler, Irit Rogoff, Ralph Rugoff, Terry Smith, Lisa Tickner, Gediminas Urbonas, Mick Wilson.</p>
+<p>The conference brings together two independent research projects by the Serpentine Gallery and the Hayward Gallery. The event is the second part of the Serpentine’s collaboration with MoMA, New York, following the conference Transpedagogy: Contemporary Art and the Vehicles of Education at MoMA in May 2009.</p>
+<p>The conference provides an opportunity to address the findings and issues that have arisen from the Serpentine Gallery&#39;s Edgware Road project. It also marks the start of a Hayward Gallery research project, which will culminate in the transformation of the Hayward Gallery into an alternative art school in Summer 2012.</p>
+<p>In association with MoMA and the Hayward Gallery.</p></div></div></div>
+<details><summary>Text as stored</summary><pre>!&lt; /assets/images/1361.jpg!
+
+
+Speakers include: ARTSCHOOL/UK, Lars Bang Larsen, Dave Beech, Claire Bishop, Tania Bruguera, Marcelo Expósito, Harrell Fletcher, Jeanne Van Heeswijk, Pablo Helguera, Hannah Hurtzig, Suzanne Lacy, Carmen Moersch, Nils Norman, Hans Ulrich Obrist, Paul O&#39;Neill, Marion von Osten, Martha Rosler, Irit Rogoff, Ralph Rugoff, Terry Smith, Lisa Tickner, Gediminas Urbonas, Mick Wilson.
+
+The conference brings together two independent research projects by the Serpentine Gallery and the Hayward Gallery. The event is the second part of the Serpentine’s collaboration with MoMA, New York, following the conference Transpedagogy: Contemporary Art and the Vehicles of Education at MoMA in May 2009.
+
+The conference provides an opportunity to address the findings and issues that have arisen from the Serpentine Gallery&#39;s Edgware Road project. It also marks the start of a Hayward Gallery research project, which will culminate in the transformation of the Hayward Gallery into an alternative art school in Summer 2012.
+
+In association with MoMA and the Hayward Gallery.</pre></details></article></section>
+</body>
+</html>

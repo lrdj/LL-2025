@@ -16,7 +16,9 @@
     // through, as the original site showed it, and says "Cancelled" in words
     // because a strike-through alone is not announced by screen readers.
     lectureTitle(lecture) {
-      const title = (lecture && lecture.title) || '';
+      // Titles are shown as text: any tags typed into one are removed and the rest is escaped.
+      const raw = (lecture && lecture.title) || '';
+      const title = window.__LLTEXT__ ? window.__LLTEXT__.plain(raw) : raw;
       if (!lecture || !lecture.cancelled) return title;
       return `<s class="lecture-cancelled-title">${title}</s> <strong class="lecture-cancelled-tag">Cancelled</strong>`;
     },

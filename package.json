@@ -14,7 +14,9 @@
     "speakers:placeholders": "node scripts/apply_placeholder_speakers.js && node scripts/merge_data.js && npm run generate:data",
     "speakers:unattached": "node scripts/remove_unattached_speakers.js && node scripts/merge_data.js && npm run generate:data",
     "data:tidy": "node scripts/apply_lecture_status.js && node scripts/apply_placeholder_speakers.js && node scripts/remove_unattached_speakers.js && node scripts/assign_uids.js && node scripts/merge_data.js && npm run generate:data",
-    "generate:lists": "node scripts/generate_list_files.js"
+    "generate:lists": "node scripts/generate_list_files.js",
+    "check:text": "node scripts/check_text_formatting.js",
+    "check:text:sheet": "node scripts/check_text_formatting.js --sheet"
   },
   "engines": {
     "node": ">=18"

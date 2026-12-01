@@ -110,7 +110,7 @@
                     <h3 class="lecture-item-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
-                  ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${lecture.synopsis}</p>` : ''}
+                  ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${window.__LLTEXT__.plain(lecture.synopsis)}</p>` : ''}
                   <div class="lecture-item-meta">
                     ${lecture.venue ? `<span class=\"venue-name\">${lecture.venue.name}</span>` : ''}
                     ${lecture.supercategory ? `<span class=\"category-badge small\" data-category=\"${lecture.supercategory}\">${lecture.supercategory}</span>` : ''}

@@ -49,7 +49,7 @@
               <div class="search-result">
                 <h3 class="search-result-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                 ${speakers ? `<p class="search-result-meta">${speakers}</p>` : ''}
-                ${lecture.synopsis ? `<p class="search-result-excerpt">${lecture.synopsis.substring(0, 200)}...</p>` : ''}
+                ${lecture.synopsis ? `<p class="search-result-excerpt">${window.__LLTEXT__.plain(lecture.synopsis, 200)}</p>` : ''}
               </div>`;
           }).join('');
         });

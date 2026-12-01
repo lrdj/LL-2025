@@ -46,3 +46,4 @@ Kept outside `docs`, in `_experiments/` at the top of the repository.
 |---|---|
 | [gresham-autumn-2026](../_experiments/gresham-autumn-2026/README.md) | Turning an organiser's PDF leaflet into draft listings |
 | [meetups-r0.1](../_experiments/meetups-r0.1/README.md) | Single-file prototype comparing four ways of meeting after a lecture |
+| [text-formatting](../_experiments/text-formatting/index.html) | Before-and-after page for how lecture descriptions are formatted; made by `scripts/check_text_formatting.js --sheet` |

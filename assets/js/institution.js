@@ -137,7 +137,7 @@
                     <h3 class="lecture-item-title"><a href="${window.__LL__.lectureUrl(lecture)}">${window.__LL__.lectureTitle(lecture)}</a></h3>
                     <span class="lecture-item-date">${dateStr}</span>
                   </div>
-                  ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${lecture.synopsis}</p>` : ''}
+                  ${lecture.synopsis ? `<p class=\"lecture-item-synopsis\">${window.__LLTEXT__.plain(lecture.synopsis)}</p>` : ''}
                   <div class="lecture-item-meta">
                     <span class="role-badge">${roleLabel}</span>
                     ${(lecture.speakers && lecture.speakers.length) ? `<span class=\"speakers-list-inline\">${lecture.speakers.map(s => s.name).join(', ')}</span>` : ''}
