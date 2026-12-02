@@ -151,10 +151,6 @@
     sortSelect.addEventListener('change', () => change({ sort: sortSelect.value, page: 1 }));
     U.byId('browse-controls').addEventListener('submit', (e) => e.preventDefault());
 
-    // Temporary: the band test. Not kept in the address.
-    const bandTest = U.byId('band-test');
-    if (bandTest) bandTest.addEventListener('change', () => { list.dataset.band = bandTest.value; });
-
     // Page links are real links; a plain click redraws in place.
     pages.addEventListener('click', (e) => {
       const a = e.target.closest ? e.target.closest('a[data-page]') : null;

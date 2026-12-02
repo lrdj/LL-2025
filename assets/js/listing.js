@@ -168,8 +168,9 @@
     const o = options || {};
     const slot = o.slot || 'date';
     const thisYear = o.thisYear || new Date().getFullYear();
+    const upcoming = Boolean(item.date) && item.date >= isoToday();
     const a = el('a', 'll-tile' + (o.size && o.size !== 'standard' ? ' ll-tile--' + o.size : '') + (o.alone ? ' ll-tile--alone' : '')
-      + (item.date && item.date >= isoToday() ? ' ll-tile--upcoming' : ''));
+      + (upcoming ? ' ll-tile--upcoming' : ''));
     a.href = U.lectureUrl(item);
     a.style.setProperty('--ll-cat', 'var(--color-' + (item.category || 'academic') + '-light)');
 
@@ -182,7 +183,11 @@
     a.appendChild(frame);
 
     const band = el('span', 'll-tile-band');
-    band.appendChild(slotNode(slotFor(item, slot, thisYear)));
+    const slotEl = slotNode(slotFor(item, slot, thisYear));
+    // A lecture still to come has its start time under the date, which tells
+    // tiles apart on a day with several lectures. Shown on the standard tile only.
+    if (upcoming && slot === 'date' && item.time) slotEl.appendChild(el('span', 'll-slot-time', item.time));
+    band.appendChild(slotEl);
     const text = el('span', 'll-tile-text');
     // When the slot holds something other than the date, the date joins the label.
     const d = asDate(item.date);
