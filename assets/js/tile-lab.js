@@ -262,11 +262,11 @@
     }
     if (settings.sample !== 'mixed' || settings.slot !== 'date') list.sort(sorter(settings.slot));
 
+    // On a phone only the first few stay as tiles; the others are drawn as rows instead.
+    const phoneCards = Math.min(CARDS, Number(settings.phone) || CARDS);
     const tiles = section('The top of a listing',
       SORT_WORDS[settings.slot] + '. The first ' + CARDS + ' lectures of the list as standard tiles, three across. On a phone, ' + (phoneCards === CARDS ? 'all of them stay tiles' : 'only the first ' + (phoneCards === 1 ? 'one stays a tile' : phoneCards + ' stay tiles') + ' and the others join the rows') + '. The value the list is sorted by sits in the emphasised slot.');
     const tileGrid = el('div', 'tl-tiles');
-    // On a phone only the first few stay as tiles; the others are drawn as rows instead.
-    const phoneCards = Math.min(CARDS, Number(settings.phone) || CARDS);
     list.slice(0, CARDS).forEach((l, i) => {
       const node = tile(l, 'standard', settings.slot, thisYear);
       if (i >= phoneCards) node.className += ' tl-wide-only';

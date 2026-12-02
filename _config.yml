@@ -84,6 +84,12 @@ social:
   links:
     - https://twitter.com/lecturelist
 
+# How a list of lectures is divided: the first few are tiles, the others rows.
+listing:
+  cards: 6          # tiles at the top of the first page
+  rows: 25          # rows to a page
+  phone_cards: 1    # tiles kept on a phone; the others become rows
+
 # Site navigation
 navigation:
   - title: Search

@@ -37,7 +37,7 @@ Text from the original Lecture List service, kept for reference.
 |---|---|
 | [live-listings-and-meeting-experiments.md](design/live-listings-and-meeting-experiments.md) | Ideas for current listings and for meeting at lectures, with the first experiment |
 | [live-listings-scrape-brief.md](design/live-listings-scrape-brief.md) | Brief for the agent that gathers current listings, including the file format the import script reads |
-| [cards-rows-and-the-newspaper-idea.md](design/cards-rows-and-the-newspaper-idea.md) | The agreed design direction of 1 December 2026: the newspaper idea, lecture rows and cards, the grid, sorts and filters, the home page, recommendations pages and related lectures. Not yet built |
+| [cards-rows-and-the-newspaper-idea.md](design/cards-rows-and-the-newspaper-idea.md) | The agreed design direction of 1 December 2026: the newspaper idea, lecture rows and cards, the grid, sorts and filters, the home page, recommendations pages and related lectures. The tile, the row and the browse page are built, with the layout of the standard tile still being chosen; the other pages are not |
 | [Codex-plan-backlog.md](design/Codex-plan-backlog.md) | Backlog of planned work |
 | [Dating-overlay-briefing-notes.md](design/Dating-overlay-briefing-notes.md) | Briefing notes for the dating overlay |
 | [2014/](design/2014) | Visual designs from 2014: page images and a design PDF |
@@ -50,4 +50,6 @@ Kept outside `docs`, in `_experiments/` at the top of the repository.
 |---|---|
 | [gresham-autumn-2026](../_experiments/gresham-autumn-2026/README.md) | Turning an organiser's PDF leaflet into draft listings |
 | [meetups-r0.1](../_experiments/meetups-r0.1/README.md) | Single-file prototype comparing four ways of meeting after a lecture |
+| `cards` | Screenshots of the card lab and editorial lab pages, the designs being replaced |
+| `tile-examples` | Screenshots of the site used as the reference for the lecture tile; described in [cards-rows-and-the-newspaper-idea.md](design/cards-rows-and-the-newspaper-idea.md) |
 | [text-formatting](../_experiments/text-formatting/index.html) | Before-and-after page for how lecture descriptions are formatted; made by `scripts/check_text_formatting.js --sheet` |

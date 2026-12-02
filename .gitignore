@@ -16,3 +16,7 @@ _new-skin/
 
 # Original MySQL database archive; kept out of the repo
 _mysql-archive/
+
+# Screenshots dropped in for review; looked at, acted on and deleted, never committed
+_experiments/Screenshot*.png
+_experiments/**/Screenshot*.png

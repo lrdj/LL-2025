@@ -14,7 +14,7 @@ Later on 1 December 2026 current listings were added on top of the archive in fo
 
 The reasons are in [original-database.md](original-database.md). What was done is in the sections below.
 
-**Nothing from 1 December has been seen in a real browser by the person who wrote the code.** Jekyll was not installed on the working computer and headless Chrome crashed there. Every change was tested by running the page scripts against the real data in a stand-in browser. See "To check in a browser" below.
+**Nothing from 1 December has been seen in a real browser by the person who wrote the code.** Jekyll was not installed on the working computer and headless Chrome crashed there. Every change was tested by running the page scripts against the real data in a stand-in browser. See "To check in a browser" below. The one exception is the rebuilt browse page, which was reviewed from screenshots on 2 December 2026; see "What is built" in [../design/cards-rows-and-the-newspaper-idea.md](../design/cards-rows-and-the-newspaper-idea.md).
 
 ## How the published data is prepared
 
@@ -79,6 +79,7 @@ Checks: `npm run check:text` runs the text formatter over every description; `np
 | Two low-contrast colours fixed (1 December 2026) | "Colour contrast" below |
 | What the original database shows, written down (1 December 2026) | [original-database.md](original-database.md) |
 | Current listings from four organisers added to the site (1 December 2026) | "Current listings" below; `scripts/import_live_listings.js`, `data/sources/live-listings/` |
+| Browse page rebuilt on a shared lecture tile and row (1 and 2 December 2026) | [../design/cards-rows-and-the-newspaper-idea.md](../design/cards-rows-and-the-newspaper-idea.md), "What is built"; `assets/js/listing.js`, `assets/js/browse.js`, "Listings" in `assets/css/main.css` |
 | First test of bringing in current listings | `_experiments/gresham-autumn-2026/`, [../design/live-listings-and-meeting-experiments.md](../design/live-listings-and-meeting-experiments.md) |
 
 ## Current listings
@@ -117,7 +118,7 @@ Not done:
 
 - **Nothing here has been seen in a real browser.** The page scripts were run against the new data in a stand-in browser, as on the rest of 1 December.
 - **The home page's "Go today" and "Go this week"** are still the hand-picked 2019 lectures in `home_highlights.json`. Emptying `today` and `this_week` there would let the page choose by date, which would now pick current lectures.
-- **"Recent lectures" on the home page and the browse page** sort latest date first, so the lecture furthest in the future comes first, not the next one to happen.
+- **"Recent lectures" on the home page** sorts latest date first, so the lecture furthest in the future comes first, not the next one to happen. The browse page had the same fault until it was rebuilt on 1 December 2026; it now opens on upcoming lectures, soonest first.
 - **The site still describes itself as an archive of 2003 to 2018** in `_config.yml` and on the about page.
 - **`source` is stamped on live records only.** Niminim records still have none, and there is no filter by source.
 - **Keeping it current.** Nothing re-gathers the listings. They will go stale unless that is done regularly.
@@ -216,13 +217,14 @@ The home, browse and search pages each downloaded `lectures.json`: 32MB, or 8.6M
 | Page | Reads | Compressed size | Before |
 |---|---|---|---|
 | Home | `home_lectures.json` | 0.1MB | 8.6MB |
-| Browse and search | `lectures_list.json` | 2.3MB | 8.6MB |
+| Browse and search | `lectures_list.json` | 2.6MB | 8.6MB |
 | Speakers | `speakers_list.json` | 0.2MB | 0.5MB |
 
-- The pages show exactly what they did. This was checked by comparing each page's output from the small file and from the full file: the home highlights on 78 dates through the year, browse with and without a category, three searches, and the speakers list.
+- When the files were introduced the pages showed exactly what they had before. This was checked by comparing each page's output from the small file and from the full file: the home highlights on 78 dates through the year, browse with and without a category, three searches, and the speakers list.
 - `home_lectures.json` holds the three most recent lectures for each day of the year, plus the hand-picked ones. If `home_highlights.json` is edited, run `npm run generate:lists` so the new picks are included. The site build on GitHub also runs it.
 - `lectures.json` stays in the repository as the source the generator scripts read. Topic, speaker and institution pages fall back to it only if their index file fails to load.
-- Browse could be made lighter still by loading one year at a time. Not done; worth it only if 2.3MB proves slow.
+- `lectures_list.json` grew from 2.3MB to 2.6MB compressed on 1 December 2026, when start time, price and the day added were put in it for the rebuilt browse page.
+- Browse could be made lighter still. It opens on upcoming lectures, which are a few hundred of the 15,515, so it could read a small file of those first and fetch the full list only when past lectures are asked for. Not done; worth it only if 2.6MB proves slow.
 
 ## Lecture text
 
@@ -302,7 +304,8 @@ Parked, by decision on 1 December 2026:
 A design check on 1 December 2026 flagged three items, all older than that day's work.
 
 - Fixed: the active tab on the topics page and the "Loading lectures..." text on the browse page used `#007bff`, which gave 4.0:1. Both now use `#0062cc`, at 5.8:1.
-- Not fixed: the "Load More" button. White text on the site-wide button blue (`--color-science`, `#4A90E2`) is about 3.3:1. That colour belongs to every primary button and to the science category, so it is a decision for the site's design as a whole.
+- The browse page was rebuilt later that day and no longer has either item: the loading text is plain grey and numbered pages replaced "Load More".
+- Not fixed where it remains: the "Load More" button. White text on the site-wide button blue (`--color-science`, `#4A90E2`) is about 3.3:1. That colour belongs to every primary button and to the science category, so it is a decision for the site's design as a whole.
 
 ## To check in a browser
 
@@ -315,6 +318,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 7. **Search for "welsh":** the Cliff Gordon talk is one tile with six dated lines.
 8. **The menu on a phone-width screen** opens and closes, and at about 800px wide the button has taken over from the row of links. The tagline under the title may wrap to two lines; hiding it on small screens is the simple remedy.
 9. **The before-and-after page**, `_experiments/text-formatting/index.html`, opened directly as a file.
+10. **The browse page**, `/browse/`: six tiles then rows; changing "Sort by" to cheapest first puts prices in the large slot; "Next" changes the address and the back button returns; `/browse/?category=music&show=upcoming` shows one wide tile; at phone width one tile is kept and each row's price sits under its title. Try both "Split" settings of the temporary "Band (test)" control.
 
 ## Loose ends from the redaction
 
@@ -329,7 +333,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 
 - **The contact page and "report a problem" links.** Wording and behaviour are set out in [complaints-and-redaction.md](complaints-and-redaction.md) under "The contact block". Until this is built, the site still offers no way to complain.
 - **The rest of the identifier proposal.** Identifiers are built (see "Identifiers" above), and the first new source has its own folder (see "Current listings" above). Still to do from [post-niminim-UID-data-identification-strategy.md](post-niminim-UID-data-identification-strategy.md): the `source` field on niminim records, moving the niminim files into a folder of their own, the filter by source, and `same_as.json`.
-- **Cards, rows and the newspaper layout.** Agreed on 1 December 2026 and set out, with a suggested order of building, in [../design/cards-rows-and-the-newspaper-idea.md](../design/cards-rows-and-the-newspaper-idea.md). It replaces the four ways a lecture is drawn today with one row and one card, and covers sorts and filters, the home page, recommendations pages and related lectures from the archive.
+- **Cards, rows and the newspaper layout.** Agreed on 1 December 2026 and set out, with a suggested order of building, in [../design/cards-rows-and-the-newspaper-idea.md](../design/cards-rows-and-the-newspaper-idea.md). It replaces the four ways a lecture is drawn today with one row and one card, and covers sorts and filters, the home page, recommendations pages and related lectures from the archive. **Partly built on 1 and 2 December 2026:** the shared tile and row and the browse page. The layout of the standard tile is still being chosen, and browse carries a temporary control for comparing two versions. See "What is built" at the end of that note.
 - **Near-duplicate institutions, and duplicate speakers.** Only exact institution matches are merged (see "Duplicate institutions" above). The merge file can take more lines by hand.
 
 ## Known and left for now
@@ -353,6 +357,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 ## Notes that are not recorded elsewhere
 
 - **Text artefacts found in the data.** These are no longer shown on lecture pages or in lists, because the text is cleaned when displayed (see "Lecture text"). The stored text still has them: HTML codes such as `&amp;` in 51 lecture titles, 17 speaker names, 3 institutions and about 200 descriptions; HTML tags in 7 titles and about 170 descriptions; stray control characters in 2 titles and 2 descriptions; mis-encoded quotation marks in 3 descriptions; doubled or trailing spaces in about 2,600 speaker names and 1,500 titles.
-- **The site cannot be built on the working computer as it stands.** The Jekyll gems listed in the Gemfile were not installed there on 30 November or 1 December 2026; `bundle install` is needed first. Headless Chrome also crashed there, so no screenshots were taken.
+- **The site cannot be built on the working computer as it stands.** The Jekyll gems listed in the Gemfile were not installed there on 30 November or 1 December 2026; `bundle install` is needed first. Headless Chrome also crashed there, so no screenshots were taken. On 1 and 2 December a local Jekyll server run by the site's owner was serving the site at `http://127.0.0.1:4000/LL-2025/`, and changed pages, scripts and data were fetched from it to confirm they were being served. A change to `_config.yml`, such as the `listing` numbers, is only read when that server is restarted.
 - **The redaction script reads `assets/data/` by default,** which now holds the redacted copy. To run it from the originals, point it at the offline master with `--in`.
-- **The card lab and editorial lab pages** (`/card-lab/` and `/editorial-lab/`) are design playgrounds, kept out of the sitemap.
+- **The card lab, editorial lab and tile lab pages** (`/card-lab/`, `/editorial-lab/` and `/tile-lab/`) are design playgrounds, kept out of the sitemap. The first two show designs that are being replaced; the tile lab can go once the home page is rebuilt.
+- **Screenshots for review** are dropped into `_experiments/`, looked at, acted on and deleted. `.gitignore` keeps files named `Screenshot*.png` there out of commits. Seven committed on 1 December 2026 were deleted the next day but remain in the history, as do the reference screenshots in `_experiments/cards/` (18MB) and `_experiments/tile-examples/` (14MB), which are still in the working tree. The repository's history was 417MB on 2 December 2026; making it smaller would mean rewriting the history.

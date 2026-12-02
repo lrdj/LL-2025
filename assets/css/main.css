@@ -509,6 +509,11 @@ a:hover {
   padding: 0 var(--spacing-md);
 }
 
+/* A page of listings uses the full width of the site; a page of prose keeps the narrower column. */
+.page-container--wide {
+  max-width: var(--container-width);
+}
+
 .page-header {
   margin-bottom: var(--spacing-xl);
   text-align: center;
@@ -832,4 +837,285 @@ a:hover {
     max-width: 100%;
     margin: 0.5em 0;
   }
+}
+
+/* ==========================================================================
+   Listings: the lecture tile and the lecture row
+   ==========================================================================
+   One tile at three sizes (lead, standard, mini) and one row, used wherever
+   lectures are listed. Built by assets/js/listing.js. The design is set out
+   in docs/design/cards-rows-and-the-newspaper-idea.md.
+
+   Type: system fonts only. Each size is the one below times 1.272 (the
+   square root of the golden mean), so two steps up is the golden mean.
+   Space: one unit of 0.5rem, in the series 1, 2, 3, 5.
+   Shape: a standard tile is 1.618 wide to 1 high, a mini 2.618 to 1.
+   Width: fractions of a six-column grid.
+   ========================================================================== */
+
+.ll-listing {
+  --s-1: 0.786rem;
+  --s0: 1rem;
+  --s1: 1.272rem;
+  --s2: 1.618rem;
+  --s3: 2.058rem;
+  --s4: 2.618rem;
+  --s5: 3.33rem;
+
+  --u1: 0.5rem;
+  --u2: 1rem;
+  --u3: 1.5rem;
+  --u5: 2.5rem;
+
+  --ll-sans: system-ui, sans-serif;
+  --ll-serif: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
+  --ll-band: rgba(34, 34, 34, 0.74);
+  --ll-ground: #111111;
+
+  font-family: var(--ll-sans);
+  line-height: 1.3;
+}
+
+/* ---------- The tile ---------- */
+
+/* Tiles sit flush against each other: no gaps, rounded corners or shadows. */
+.ll-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--ll-ground);
+}
+
+.ll-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  grid-column: span 2;
+  aspect-ratio: 1.618 / 1;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--ll-ground);
+}
+.ll-tile-frame { position: absolute; inset: 0; overflow: hidden; }
+.ll-tile-picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The band holds all the text. */
+.ll-tile-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--u2);
+  align-items: start;
+  padding: var(--u2);
+  background: var(--ll-band);
+}
+
+/* The emphasised slot: the value the list is sorted by. Its width is fixed,
+   whatever the value, so the coloured rules line up from tile to tile. */
+.ll-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 5.5rem;
+  padding-right: var(--u2);
+  border-right: 3px solid var(--ll-cat, #ffffff);
+  line-height: 1;
+  text-align: center;
+}
+.ll-slot-caption { font-size: var(--s-1); margin-bottom: 0.25rem; white-space: nowrap; }
+.ll-slot-value { font-size: var(--s3); letter-spacing: -1.7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ll-slot-unit { margin-top: 0.25rem; font-size: var(--s-1); white-space: nowrap; }
+.ll-slot--word .ll-slot-value { font-size: var(--s0); line-height: 1.2; white-space: normal; padding: 0.4rem 0 0.2rem; }
+/* Longer values, such as "£12.50", step down a size to fit. */
+.ll-slot--long .ll-slot-value { font-size: var(--s1); padding: 0.4rem 0 0.2rem; }
+
+.ll-tile-label { display: block; font-size: var(--s-1); color: #e6e6e6; margin-bottom: 0.25rem; }
+.ll-tile-title {
+  font-size: var(--s1);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.ll-tile-meta {
+  display: block;
+  margin-top: var(--u1);
+  font-size: var(--s-1);
+  color: #e6e6e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ll-tile:hover .ll-tile-title,
+.ll-tile:focus-visible .ll-tile-title { text-decoration: underline; text-underline-offset: 0.15em; }
+.ll-tile:focus-visible { outline: 3px solid #ffdd00; outline-offset: -3px; }
+
+/* Lead: four of the six columns and as tall as two standard tiles, so it is
+   the same shape at twice the size. Its headline is the one place a serif is used. */
+.ll-tile--lead { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
+.ll-tile--lead .ll-tile-band { padding: var(--u3) var(--u5) var(--u5) var(--u3); column-gap: var(--u3); }
+.ll-tile--lead .ll-slot { width: auto; min-width: 4.5rem; padding-right: var(--u3); }
+.ll-tile--lead .ll-slot-value { font-size: var(--s5); }
+.ll-tile--lead .ll-slot-unit { font-size: var(--s1); }
+.ll-tile--lead .ll-slot--word .ll-slot-value { font-size: var(--s3); white-space: nowrap; }
+.ll-tile--lead .ll-slot--long .ll-slot-value { font-size: var(--s4); }
+.ll-tile--lead .ll-tile-label { font-size: var(--s0); }
+.ll-tile--lead .ll-tile-title { font-family: var(--ll-serif); font-size: var(--s3); line-height: 1.2; }
+.ll-tile--lead .ll-tile-meta { font-size: var(--s0); }
+
+/* A lead on its own, when a list is too short for a row of tiles: full width and shallow. */
+.ll-tile--lead.ll-tile--alone { grid-column: span 6; grid-row: auto; aspect-ratio: 2.618 / 1; }
+
+/* Mini: two columns wide and shallow. */
+.ll-tile--mini { aspect-ratio: 2.618 / 1; }
+.ll-tile--mini .ll-tile-band { padding: var(--u1) var(--u2); }
+.ll-tile--mini .ll-slot { width: 4.5rem; }
+.ll-tile--mini .ll-slot-value { font-size: var(--s2); }
+.ll-tile--mini .ll-slot--word .ll-slot-value,
+.ll-tile--mini .ll-slot--long .ll-slot-value { font-size: var(--s0); }
+.ll-tile--mini .ll-tile-title { font-size: var(--s0); -webkit-line-clamp: 2; }
+.ll-tile--mini .ll-tile-meta { display: none; }
+
+/* ---------- The lecture row ---------- */
+
+/* The same parts as the tile, in the same order, laid out as one row of a table. */
+.ll-rows { border-top: 2px solid var(--color-text); }
+.ll-row {
+  display: grid;
+  grid-template-columns: 5rem 4.85rem minmax(0, 1fr) minmax(0, 14rem) 6rem 6.5rem;
+  column-gap: var(--u2);
+  align-items: center;
+  padding: var(--u2) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.ll-row:hover { background: var(--color-background-alt); }
+.ll-row:hover .ll-row-title { text-decoration: underline; text-underline-offset: 0.15em; }
+.ll-row:focus-visible { outline: 3px solid #ffdd00; outline-offset: 0; }
+
+.ll-row .ll-slot { border-right-width: 4px; width: auto; justify-content: center; }
+.ll-row .ll-slot-value { font-size: var(--s2); font-weight: 600; }
+.ll-row .ll-slot--word .ll-slot-value,
+.ll-row .ll-slot--long .ll-slot-value { font-size: var(--s0); padding: 0; }
+.ll-row .ll-slot-unit,
+.ll-row .ll-slot-caption { color: var(--color-text-light); }
+
+.ll-row-picture { width: 4.85rem; height: 3rem; object-fit: cover; display: block; } /* 1.618 to 1 */
+.ll-row-label { display: block; font-size: var(--s-1); color: var(--color-text-light); }
+.ll-row-title { display: block; font-weight: 600; font-size: var(--s0); }
+.ll-row-speakers { display: block; margin-top: 0.125rem; font-size: var(--s-1); color: var(--color-text-light); }
+.ll-row-cell { font-size: var(--s-1); color: var(--color-text-light); overflow-wrap: anywhere; }
+.ll-row-cell strong { display: block; color: var(--color-text); font-weight: 500; }
+.ll-row-cell--figure { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Above and below a listing ---------- */
+
+.ll-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u2) var(--u3);
+  padding: var(--u2) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.ll-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; color: var(--color-text-light); }
+.ll-controls select { font: inherit; font-size: var(--s0); color: var(--color-text); padding: 0.35rem 0.5rem; }
+
+/* The line that says how many lectures there are and what order they are in. */
+.ll-order { margin: var(--u3) 0 var(--u2); font-size: var(--s0); color: var(--color-text-light); }
+.ll-order strong { color: var(--color-text); }
+
+.ll-tiles + .ll-rows { margin-top: var(--u5); }
+
+.ll-pages { display: flex; flex-wrap: wrap; align-items: center; gap: var(--u1); margin: var(--u5) 0; font-variant-numeric: tabular-nums; }
+.ll-pages a,
+.ll-pages span { min-width: 2.75rem; padding: 0.6rem 0.75rem; box-sizing: border-box; text-align: center; }
+.ll-pages a { color: var(--color-text); border: 1px solid var(--color-border); text-decoration: none; }
+.ll-pages a:hover { background: var(--color-background-alt); text-decoration: underline; }
+.ll-pages a:focus-visible { outline: 3px solid #ffdd00; outline-offset: 0; }
+.ll-pages [aria-current="page"] { background: var(--color-text); color: #ffffff; border: 1px solid var(--color-text); }
+.ll-pages-gap { color: var(--color-text-light); min-width: 0; padding-left: 0; padding-right: 0; }
+
+/* ---------- Tile test (temporary) ---------- */
+
+/* A second layout for the standard tile, to compare with the band, chosen by
+   the "Band (test)" control on browse. Keep one, then delete the other.
+
+   Split: the date and the coloured rule sit on a strip at the left, over the
+   picture at full strength. To the right of the rule a solid block runs the
+   full height of the tile, with the picture showing through at about a fifth
+   of its strength, so it is barely a tint. The title starts at the top of the
+   block and has the whole block to run in. */
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) { --ll-strip: 6.5rem; }
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-band {
+  flex: 1;
+  padding: 0;
+  column-gap: 0;
+  align-items: stretch;
+  background: none;
+}
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot {
+  width: var(--ll-strip);
+  padding: var(--u2) var(--u1);
+  background: rgba(17, 17, 17, 0.3);          /* enough for a white date to read on a pale picture */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--u2);
+  background: rgba(34, 34, 34, 0.8);
+}
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-title { -webkit-line-clamp: 6; }
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-meta {
+  margin-top: auto;
+  padding-top: var(--u1);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The same with a pale block and dark type, closer to newsprint. */
+[data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-text { background: rgba(255, 255, 255, 0.84); color: var(--color-text); }
+[data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-label,
+[data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-meta { color: #444444; }
+
+/* ---------- Narrow screens ---------- */
+
+/* A lecture that is a tile on a wide screen and a row on a phone is drawn both ways; one is hidden. */
+.ll-phone-only { display: none; }
+
+@media (max-width: 900px) {
+  /* The lead stays on top; the others sit beneath it. */
+  .ll-tile--lead,
+  .ll-tile--lead.ll-tile--alone { grid-column: span 6; grid-row: auto; aspect-ratio: 1.272 / 1; }
+  .ll-tile--lead .ll-tile-band { padding: var(--u3); }
+  .ll-tile--lead .ll-tile-title { font-size: var(--s2); }
+  .ll-tile--lead .ll-slot-value { font-size: var(--s4); }
+  .ll-tile { grid-column: span 3; }
+  .ll-row { grid-template-columns: 4.5rem minmax(0, 1fr) 6rem; }
+  .ll-row-picture, .ll-row-cell--venue, .ll-row-cell--when { display: none; }
+}
+@media (max-width: 600px) {
+  .ll-tile { grid-column: span 6; }
+  .ll-tile--lead,
+  .ll-tile--lead.ll-tile--alone { aspect-ratio: 1 / 1; }
+  .ll-tile--lead .ll-tile-band { padding: var(--u2); column-gap: var(--u2); }
+  .ll-tile--lead .ll-slot { width: 5.5rem; min-width: 0; padding-right: var(--u2); }
+  .ll-tile--lead .ll-slot-value { font-size: var(--s3); }
+  .ll-tile--lead .ll-slot-unit { font-size: var(--s-1); }
+  .ll-wide-only { display: none; }
+  .ll-row.ll-phone-only { display: grid; }
+  /* On a phone the price sits under the title, so the title has the full width. */
+  .ll-row { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .ll-row .ll-slot { grid-row: 1 / span 2; }
+  .ll-row-cell--price { grid-column: 2; text-align: left; }
+  .ll-row-cell--price:not(:empty) { margin-top: 0.25rem; }
 }

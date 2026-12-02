@@ -1,211 +1,56 @@
 ---
 layout: page
-title: Browse Lectures
+wide: true
+title: Browse lectures
 permalink: /browse/
 ---
 
-<div class="browse-controls">
-  <div class="filter-group">
-    <label for="category-filter">Category:</label>
-    <select id="category-filter" class="filter-select">
-      <option value="">All Categories</option>
-    </select>
-  </div>
-  
-  <div class="filter-group">
-    <label for="sort-select">Sort by:</label>
-    <select id="sort-select" class="filter-select">
-      <option value="date-desc">Newest First</option>
-      <option value="date-asc">Oldest First</option>
-      <option value="title-asc">Title (A-Z)</option>
-      <option value="title-desc">Title (Z-A)</option>
-    </select>
-  </div>
-  
-  <div class="results-count">
-    <span id="loading-indicator">Loading lectures...</span>
-    <span id="results-count" style="display:none;">Showing <strong>0</strong> lectures</span>
-  </div>
-</div>
+<div class="ll-listing">
+  <form class="ll-controls" id="browse-controls">
+    <label>Show
+      <select id="show-filter" name="show">
+        <option value="upcoming">Upcoming lectures</option>
+        <option value="archive">Past lectures</option>
+        <option value="all">Everything</option>
+      </select>
+    </label>
+    <label>Category
+      <select id="category-filter" name="category">
+        <option value="">All categories</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort-select" name="sort"></select>
+    </label>
+    <!-- Temporary, for comparing treatments of the tile. Remove with the "Band test" styles in main.css. -->
+    <label>Band (test)
+      <select id="band-test">
+        <option value="">As now: as tall as its text</option>
+        <option value="split-dark">Split: picture strip, dark block</option>
+        <option value="split-light">Split: picture strip, light block</option>
+      </select>
+    </label>
+  </form>
 
-<div id="lecture-list" class="lecture-grid">
-  <!-- Lectures will be loaded here -->
-</div>
+  <p class="ll-order" id="browse-order" aria-live="polite">Loading lectures…</p>
 
-<div class="pagination">
-  <button id="load-more" class="btn btn-primary" style="display:none;">Load More</button>
+  <div id="lecture-list"></div>
+
+  <nav class="ll-pages" id="browse-pages" aria-label="Pages of lectures" hidden></nav>
+
+  <noscript>This page needs JavaScript to list the lectures.</noscript>
 </div>
 
 <script>
-  // Bootstrap for external JS
   window.__BASEURL__ = "{{ site.baseurl }}";
-  
+  // How a listing is divided, from _config.yml: the first lectures are tiles, the others rows.
+  window.__LISTING__ = {
+    tiles: {{ site.listing.cards | default: 6 }},
+    rows: {{ site.listing.rows | default: 25 }},
+    phoneTiles: {{ site.listing.phone_cards | default: 1 }}
+  };
 </script>
 <script src="{{ '/assets/js/format-text.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/listing.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/browse.js' | relative_url }}"></script>
-
-<style>
-  .browse-controls {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-    background: #f9f9f9;
-    border-radius: 8px;
-    flex-wrap: wrap;
-  }
-  
-  .filter-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .filter-group label {
-    font-weight: 600;
-    color: #666;
-  }
-  
-  .filter-select {
-    padding: 0.5rem 1rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background: white;
-    font-size: 1rem;
-  }
-  
-  .results-count {
-    margin-left: auto;
-    color: #666;
-  }
-  
-  #loading-indicator {
-    color: #0062cc; /* 5.8:1 on white; #007bff was 4.0:1 */
-  }
-  
-  .lecture-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-  }
-  
-  .lecture-card {
-    background: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  
-  .lecture-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-  
-  .lecture-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background: #f9f9f9;
-    border-bottom: 1px solid #e0e0e0;
-  }
-  
-  .lecture-card-category {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: #007bff;
-    color: white;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    text-transform: capitalize;
-  }
-  
-  .lecture-card-date {
-    font-size: 0.875rem;
-    color: #666;
-  }
-  
-  .lecture-card-content {
-    padding: 1.5rem;
-  }
-  
-  .lecture-card-title {
-    margin: 0 0 0.75rem 0;
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-  
-  .lecture-card-title a {
-    color: #333;
-    text-decoration: none;
-  }
-  
-  .lecture-card-title a:hover {
-    color: #007bff;
-  }
-  
-  .lecture-card-speakers {
-    margin-bottom: 0.75rem;
-    font-size: 0.875rem;
-  }
-  
-  .speaker-link {
-    color: #007bff;
-    text-decoration: none;
-  }
-  
-  .speaker-link:hover {
-    text-decoration: underline;
-  }
-  
-  .lecture-card-synopsis {
-    margin: 0 0 0.75rem 0;
-    color: #666;
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-  
-  .lecture-card-meta {
-    display: flex;
-    gap: 1rem;
-    font-size: 0.75rem;
-    color: #999;
-  }
-  
-  .venue-link {
-    color: #666;
-    text-decoration: none;
-  }
-  
-  .venue-link:hover {
-    color: #007bff;
-    text-decoration: underline;
-  }
-  
-  .pagination {
-    text-align: center;
-    margin: 2rem 0;
-  }
-  
-  .btn {
-    padding: 0.75rem 2rem;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  
-  .btn-primary {
-    background: #007bff;
-    color: white;
-  }
-  
-  .btn-primary:hover {
-    background: #0056b3;
-  }
-</style>

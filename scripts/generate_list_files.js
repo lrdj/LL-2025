@@ -5,7 +5,9 @@
  *
  * - lectures_list.json   every lecture, with only what the browse and search
  *                        pages show or search: title, date, category, synopsis,
- *                        keywords, speakers, venue and its city. No descriptions.
+ *                        keywords, speakers, venue and its city, and the facts
+ *                        a list can be sorted by: start time, price as worded
+ *                        and the day the lecture was added. No descriptions.
  * - home_lectures.json   the few lectures the home page highlights can pick
  *                        from: the three most recent for each day of the year,
  *                        the hand-picked ones in home_highlights.json, and the
@@ -50,6 +52,8 @@ function speakerRef(s) {
 }
 
 function listRecord(l) {
+  const first = (l.dates && l.dates[0]) || {};
+  const time = /^\d\d:\d\d/.test(first.time || '') ? first.time.slice(0, 5) : '';
   return compact({
     uid: l.uid,
     title: l.title,
@@ -60,6 +64,9 @@ function listRecord(l) {
     duration: l.duration,
     image_id: l.image_id,
     cancelled: l.cancelled === true,
+    time: time === '00:00' ? '' : time,
+    cost: first.ticket_cost == null ? '' : String(first.ticket_cost).trim(),
+    added: (l.added || '').slice(0, 10),
     speakers: (l.speakers || []).map(speakerRef),
     venue: l.venue ? compact({ uid: l.venue.uid, name: l.venue.name, city: l.venue.city }) : null,
   });

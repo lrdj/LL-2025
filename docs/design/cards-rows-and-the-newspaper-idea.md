@@ -1,6 +1,6 @@
 # Cards, rows and the newspaper idea
 
-Status: agreed in discussion on 1 December 2026. Nothing here is built yet. The suggested order of building is at the end.
+Status: agreed in discussion on 1 December 2026 and last updated on 2 December 2026. The tile, the row and the browse page are built (see "What is built" at the end); the other pages are not. The suggested order of building is at the end.
 
 ## Why this was needed
 
@@ -11,7 +11,7 @@ What is on the site today:
 | Pattern | Where | Fate |
 |---|---|---|
 | Lecture card with picture (`.lecture-card`) | Home page | Becomes the lecture card |
-| Lecture card without picture (same class, different structure) | Browse | Goes; replaced by cards then rows |
+| Lecture card without picture (same class, different structure) | Browse | Gone on 1 December 2026; replaced by tiles then rows |
 | Category card (`.category-card`) | Home page | Becomes the supercategory card |
 | Week card (`.week-card`) | Home page | Goes; replaced by mini cards |
 | Number block (`.stat`) and number box (`.stat-card`) | Home page; institution, speaker and topic pages | One style |
@@ -19,7 +19,7 @@ What is on the site today:
 | Lecture row (`.lecture-item`), defined three times | Institution, speaker and topic pages | Becomes the lecture row, defined once |
 | Topic tag (`.topic-tag`), defined four times | Lecture, institution, speaker and topic pages | One style |
 
-`pages/card-lab.html` (twenty surface treatments of one card) and `pages/editorial-lab.html` (eight layouts) are experiments and are not linked from the site. Screenshots of them are being gathered in `_experiments/cards/`.
+`pages/card-lab.html` (twenty surface treatments of one card) and `pages/editorial-lab.html` (eight layouts) are experiments and are not linked from the site. Screenshots of them are in `_experiments/cards/`.
 
 ## The idea: a newspaper
 
@@ -28,7 +28,7 @@ The site is laid out like a newspaper. Not literally, but in concept, with the o
 - An editor decides what leads.
 - Size and position show rank. The biggest item, placed first, is the top of whatever order the page is in.
 - The supercategories are the paper's sections.
-- Pictures are treated as press photographs: black and white, with colour kept to mean supercategory.
+- Pictures are treated as press photographs. Black and white was the first thought; they are in colour for now (see "Pictures and colour").
 
 Two earlier ideas for the home page, a map ("lectures near me") and a calendar that could be merged with a personal one, were tried in the original service and neither worked.
 
@@ -46,9 +46,9 @@ A place is reserved next to the venue for a count of people planning to meet at 
 
 ### Lecture card
 
-For a lecture that is being highlighted. It carries a picture that fills the tile, with a translucent grey band across the bottom holding the text (see "The reference for the tile" below). One design at three sizes, the size set by how many columns it spans:
+For a lecture that is being highlighted. It carries a picture that fills the tile, with a translucent grey band across the bottom holding the text (see "The reference for the tile" below). One design at three sizes, the size set by how many columns it spans. (The layout of the standard size is being reconsidered: see "What is built" at the end.)
 
-- **Lead:** the editor's pick. A one-off, and may carry extra graphic elements.
+- **Lead:** the editor's pick. A one-off, and may carry extra graphic elements. On the home page the pick has the lead card and so has plenty of room. A picked lecture is not kept out of anything else: it turns up in listings and search results like any other lecture, at whatever size its place in the order gives it. The standard cards are filled by the sort with no editor involved, so whatever makes their text fit has to be a rule.
 - **Standard:** the cards at the top of a listing.
 - **Mini:** a fraction of the standard card. Used beside the lead, for related lectures, and for a series (the next talk in the series as the larger card, the others as minis, moving on as dates pass).
 
@@ -76,15 +76,15 @@ What is taken from it: the band in place of a gradient; flush tiles; the date bl
 
 Where care is needed: a long title must make the band grow or be cut to a few lines (theirs spills out); pale pictures can leave light text too faint, so the band is more opaque here; and dark supercategory colours (academic, business) may not show on a dark band.
 
-A test page, `/tile-lab/` (`pages/tile-lab.html` and `assets/js/tile-lab.js`), draws the tile at its three sizes and the matching row from real lectures, with controls for colour or black and white pictures, sans or serif headlines, the band's strength and the emphasised value. It is not linked from the site.
+A test page, `/tile-lab/` (`pages/tile-lab.html` and `assets/js/tile-lab.js`), draws the tile at its three sizes and the matching row from real lectures, with controls for colour or black and white pictures, sans or serif headlines, the band's strength, the emphasised value and how many tiles a phone keeps. It is not linked from the site. It has its own copy of the styles and script, so later changes to the shared tile do not show there.
 
-Decided from the test page on 1 December 2026: the headline on the lead tile is set in the system serif, and every other title stays sans serif. Colour or black and white pictures, the band's strength and the weight are still open. The emphasised slot has a fixed width on tiles, as it already had on rows, so the coloured rules line up down the page whatever the value; longer values such as "£12.50" are set a size smaller to fit.
+Decided from the test page on 1 December 2026: the headline on the lead tile is set in the system serif, and every other title stays sans serif. Text on the band is regular weight on the medium band: light type on a darker band looked good but was less clear. On a phone a listing keeps one card and the rest become rows. Pictures stay in colour for now; this may change, and they may later be set back with some transparency. The emphasised slot has a fixed width on tiles, as it already had on rows, so the coloured rules line up down the page whatever the value; longer values such as "£12.50" are set a size smaller to fit.
 
 ## Pictures and colour
 
 - The organisers' small images have been enlarged. They are rough, but work as textured backgrounds under a gradient with text over the top.
 - A lecture with no image uses its supercategory's abstract picture. Those pictures were made to be reused: as the fallback, as backgrounds, and in other ways still to be found.
-- Black and white pictures, done in CSS so no image is reprocessed, are an option being tested. The reference shows the band alone can make mismatched colour pictures look like one set.
+- Pictures are in colour for now. Black and white, done in CSS so no image is reprocessed, was tested and set aside, and may return. The reference shows the band alone can make mismatched colour pictures look like one set.
 - Colour means supercategory, as a tint over the picture or as a rule, applied the same way on every card and row.
 
 About half the lectures have an image (8,186 of 15,408).
@@ -94,14 +94,14 @@ About half the lectures have an image (8,186 of 15,408).
 - **Grid:** six columns underneath, since six divides into halves and thirds. Smaller things are halves or thirds of bigger things. It collapses to one column on a phone.
 - **Proportion:** simple fractions for widths; the golden mean for the shape of cards and for the scale of type sizes.
 - **Type:** the reference to Bodoni is to his method, not his typeface: sizes and spaces set by arithmetic, each a fixed proportion of the next. Use the fonts the device already has, with no font files loaded. The site loads Inter from Google today; whether to keep it is undecided.
-- **Scale being tested:** each type size is the one below multiplied by 1.272 (the square root of the golden mean), so two steps up is the golden mean. Spaces are multiples of one unit in the series 1, 2, 3, 5. A standard tile is 1.618 wide to 1 high and a mini 2.618 to 1.
+- **Scale, in use on the tile and row:** each type size is the one below multiplied by 1.272 (the square root of the golden mean), so two steps up is the golden mean. Spaces are multiples of one unit in the series 1, 2, 3, 5. A standard tile is 1.618 wide to 1 high and a mini 2.618 to 1.
 
 ## The master loop
 
 Every listing is one sorted list drawn two ways: the first items as cards, the rest as rows.
 
 - Items 1 to 6 are cards and items 7 onwards are rows, 25 to a page. (Six, not the nine first proposed: on the test page nine dark tiles overwhelmed the rows beneath them.) Both numbers are set in `_config.yml` and each page may set its own number of cards, including none.
-- On a phone fewer items are cards (three), so the rows are reached sooner. The loop is the same; only the switch point moves.
+- On a phone only the first item is a card, so the rows are reached sooner. The loop is the same; only the switch point moves.
 - A lecture is never shown twice: the rows start after the cards.
 - Pages are numbered, with the page number in the address. Cards appear on the first page only.
 - When there are few lectures the layout shrinks: six or more gives cards then rows; three to five gives one lead card then rows; one or two gives rows only.
@@ -135,7 +135,7 @@ Counted across all 15,408 lectures on 1 December 2026.
 | Has an image | 53% | A preference when choosing related lectures, never a filter |
 | People planning to meet | none yet | Filter and emphasised value, when that experiment is built. It needs somewhere to store the count, which a static site does not have, and applies to upcoming lectures only |
 
-Browse today offers newest first, oldest first and title in both directions, with a filter by category. The other pages are fixed at newest first.
+Before this work browse offered newest first, oldest first and title in both directions, with a filter by category. Since 1 December 2026 it offers what "What is built" lists. The other pages are still fixed at newest first.
 
 **Price.** It is stored as text in 2,191 different wordings. 48% say free in some spelling, 46% contain a £ figure, 1% are a bare number and 6% are other wording such as "Donation". The rule: free is zero; otherwise take the lowest figure; lectures that cannot be given a number go last, shown with their own wording and not as free. Archive prices are historic, so cheapest first is offered only on lists of upcoming lectures.
 
@@ -223,11 +223,30 @@ Speaker matches are few because a current speaker is linked to an archive record
 
 Each step leaves the site working.
 
-1. One style each for the lecture row, tag and number box in `main.css`, replacing the copies in the page files. No change of content.
-2. The lecture card at three sizes and the supercategory card, with the black and white picture treatment and supercategory colour. The screenshots in `_experiments/cards/` decide the treatment.
-3. The master loop on browse: cards then rows, numbered pages, the stated order and the emphasised slot.
-4. New sorts and filters: recently added, time of day, free only, town, cheapest first.
+1. One style each for the lecture row, tag and number box in `main.css`, replacing the copies in the page files. No change of content. *Partly done: the shared row exists, and the copies go as each page moves over.*
+2. The lecture card at three sizes and the supercategory card. *The lecture card is done, with the layout of the standard size still open; the supercategory card is not.*
+3. The master loop on browse: cards then rows, numbered pages, the stated order and the emphasised slot. *Done.*
+4. New sorts and filters: recently added, time of day, free only, town, cheapest first. *The two sorts are done; the three filters are not.*
 5. The home page in its new layers, with the featured file.
 6. The same template on the search, topic, speaker and institution pages.
 7. Recommendations pages.
 8. Related lectures.
+
+## What is built
+
+As of 2 December 2026.
+
+- **The tile and the row**, as shared code: styles under "Listings" in `assets/css/main.css` (classes beginning `ll-`) and `assets/js/listing.js`, which also holds the sort orders, the price rule and the loop that draws tiles then rows.
+- **The browse page** (`pages/browse.html`, `assets/js/browse.js`), on that code. It lists upcoming lectures by default, soonest first, and can show past lectures or everything. Past lectures are everything before today, so current listings join them the day after they happen. Upcoming lectures can be sorted soonest first, recently added, cheapest first or by title; past lectures newest first, oldest first or by title. The order is stated above the list, the sorted value sits in the emphasised slot, and pages are numbered in the address. A link to a category alone, as the home page makes, shows every lecture in it.
+- **On a phone** a listing keeps one tile, and in each row the price sits under the title so the title has the full width.
+- **The numbers** are in `_config.yml` under `listing`: 6 tiles, 25 rows to a page, 1 tile kept on a phone.
+- **A wide page option.** `wide: true` in a page's front matter gives it the full 1280px container, not the 900px column for prose.
+- **The list file** `lectures_list.json` now carries each lecture's start time, price as worded and the day it was added, written by `scripts/generate_list_files.js`.
+
+Not yet done from the list above: the filters of step 4 (time of day, free only, town), and steps 5 to 8. The other pages that list lectures still use their own row and card styles, so the duplicated styles of step 1 are still there until those pages move over. The test page `/tile-lab/` has its own copy of the tile and row and can be deleted once the home page is built.
+
+**Open on 2 December 2026: the layout of the standard tile.** The band across the bottom gave uneven edges, because titles are long and lose their meaning when cut. A second layout, "split", is on browse behind a temporary "Band (test)" control: the date and coloured rule on a strip of picture at the left, and a solid block to the right with the picture as a faint tint, where the title has up to six lines. It was judged much better than the band: more intentional and less of a compromise. Still to choose: a dark or a light block, and the width of the strip. Once chosen, the split becomes the standard tile and the control and the losing styles ("Tile test" in `main.css`) are deleted.
+
+**Ideas raised and not decided.** A short headline for the standard tile, written by the scraper for current listings and cut by rule for the archive (for example at the first colon). A category with few pictures of its own repeats its supercategory picture across the tiles; several pictures for each supercategory, or a different crop for each tile, would break that up. On a phone the page title and the controls fill the first screen before any lecture appears.
+
+**How it was checked.** The scripts were run against the real data outside a browser after each change. The band layout was then seen in screenshots taken on 2 December 2026, on a wide screen and at phone width, which led to two fixes: the "past lectures" wording and the phone row. Those fixes and the split layout have not been seen by the person who wrote them.
