@@ -318,7 +318,7 @@ A design check on 1 December 2026 flagged three items, all older than that day's
 7. **Search for "welsh":** the Cliff Gordon talk is one tile with six dated lines.
 8. **The menu on a phone-width screen** opens and closes, and at about 800px wide the button has taken over from the row of links. The tagline under the title may wrap to two lines; hiding it on small screens is the simple remedy.
 9. **The before-and-after page**, `_experiments/text-formatting/index.html`, opened directly as a file.
-10. **The browse page**, `/browse/`: six tiles then rows; changing "Sort by" to cheapest first puts prices in the large slot; "Next" changes the address and the back button returns; `/browse/?category=music&show=upcoming` shows one wide tile; at phone width one tile is kept and each row's price sits under its title. Try both "Split" settings of the temporary "Band (test)" control.
+10. **The browse page**, `/browse/`: six tiles then rows; changing "Sort by" to cheapest first puts prices in the large slot; "Next" changes the address and the back button returns; `/browse/?category=music&show=upcoming` shows one wide tile; at phone width one tile is kept and each row's price sits under its title. The standard tiles use the split layout: date on a strip of picture, text on a pale block.
 
 ## Loose ends from the redaction
 
