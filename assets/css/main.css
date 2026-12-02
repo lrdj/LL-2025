@@ -1048,9 +1048,10 @@ a:hover {
 
    Split: the date and the coloured rule sit on a strip at the left, over the
    picture at full strength. To the right of the rule a solid block runs the
-   full height of the tile, with the picture showing through at about a fifth
-   of its strength, so it is barely a tint. The title starts at the top of the
-   block and has the whole block to run in. */
+   full height of the tile, with the picture showing through blurred and at
+   about a seventh of its strength, so it is barely a tint and any lettering in
+   it cannot compete with the type. The title starts at the top of the block
+   and has the whole block to run in. */
 [data-band^="split"] .ll-tile:not(.ll-tile--lead) { --ll-strip: 6.5rem; }
 [data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-band {
   flex: 1;
@@ -1061,21 +1062,46 @@ a:hover {
 }
 [data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot {
   width: var(--ll-strip);
-  padding: var(--u2) var(--u1);
+  /* The date starts level with the first line of the title, not with the
+     category above it: the top padding adds the category's line (1.3rem), the
+     gap beneath it (0.25rem) and 0.1rem to bring the tops of the figures and
+     the capitals level, the title's line being taller than its type. */
+  padding: calc(var(--u2) + 1.65rem) var(--u1) var(--u2);
+  border-right-width: 4px;                    /* the category rule, 1px wider than in the band */
   background: rgba(17, 17, 17, 0.3);          /* enough for a white date to read on a pale picture */
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
+/* A slot with a caption, such as "Added", puts the caption beside the category,
+   which leaves the figure level with the title as before. */
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot:has(.ll-slot-caption) { padding-top: calc(var(--u2) + 0.4rem); }
+/* A lecture still to come has its day a size larger. The top padding gives
+   back a little, as larger figures sit lower in their line. */
+[data-band^="split"] .ll-tile--upcoming:not(.ll-tile--lead) .ll-slot--day { padding-top: calc(var(--u2) + 1.56rem); }
+[data-band^="split"] .ll-tile--upcoming:not(.ll-tile--lead) .ll-slot--day .ll-slot-value { font-size: var(--s4); }
+/* The date carries more weight here than in the band: bold, with the month and year a size up. */
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot-value { font-weight: 700; }
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot-unit,
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-slot-caption { font-size: var(--s0); font-weight: 600; }
 [data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: var(--u2);
-  background: rgba(34, 34, 34, 0.8);
+  background: rgba(34, 34, 34, 0.85);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
-[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-title { -webkit-line-clamp: 6; }
+/* All the type in the block is one size up from the band's. */
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-label { font-size: var(--s0); }
+[data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-title { font-size: var(--s2); line-height: 1.2; -webkit-line-clamp: 4; }
+/* The foot always keeps room for two lines, so its first line starts at the
+   same height in every tile, whether it runs to one line or two. */
 [data-band^="split"] .ll-tile:not(.ll-tile--lead) .ll-tile-meta {
   margin-top: auto;
   padding-top: var(--u1);
+  box-sizing: content-box;
+  min-height: 2.6em;
+  font-size: var(--s0);
   white-space: normal;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1083,7 +1109,7 @@ a:hover {
 }
 
 /* The same with a pale block and dark type, closer to newsprint. */
-[data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-text { background: rgba(255, 255, 255, 0.84); color: var(--color-text); }
+[data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-text { background: rgba(255, 255, 255, 0.89); color: var(--color-text); }
 [data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-label,
 [data-band="split-light"] .ll-tile:not(.ll-tile--lead) .ll-tile-meta { color: #444444; }
 

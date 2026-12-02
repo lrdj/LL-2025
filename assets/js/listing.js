@@ -134,11 +134,11 @@
     }
     const d = asDate(item.date);
     if (!d) return { word: true, value: 'Date to come' };
-    return { value: String(d.getDate()), unit: monthAndYear(d, thisYear) };
+    return { day: true, value: String(d.getDate()), unit: monthAndYear(d, thisYear) };
   }
 
   function slotNode(slot) {
-    const node = el('span', 'll-slot' + (slot.word ? ' ll-slot--word' : '') + (!slot.word && slot.value.length > 3 ? ' ll-slot--long' : ''));
+    const node = el('span', 'll-slot' + (slot.word ? ' ll-slot--word' : '') + (!slot.word && slot.value.length > 3 ? ' ll-slot--long' : '') + (slot.day ? ' ll-slot--day' : ''));
     if (slot.caption) node.appendChild(el('span', 'll-slot-caption', slot.caption));
     node.appendChild(el('span', 'll-slot-value', slot.value));
     if (slot.unit) node.appendChild(el('span', 'll-slot-unit', slot.unit));
@@ -168,7 +168,8 @@
     const o = options || {};
     const slot = o.slot || 'date';
     const thisYear = o.thisYear || new Date().getFullYear();
-    const a = el('a', 'll-tile' + (o.size && o.size !== 'standard' ? ' ll-tile--' + o.size : '') + (o.alone ? ' ll-tile--alone' : ''));
+    const a = el('a', 'll-tile' + (o.size && o.size !== 'standard' ? ' ll-tile--' + o.size : '') + (o.alone ? ' ll-tile--alone' : '')
+      + (item.date && item.date >= isoToday() ? ' ll-tile--upcoming' : ''));
     a.href = U.lectureUrl(item);
     a.style.setProperty('--ll-cat', 'var(--color-' + (item.category || 'academic') + '-light)');
 
