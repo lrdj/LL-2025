@@ -1,6 +1,39 @@
 
 <header class="site-header">
 
+<style>
+  .app-warning-icon {
+    box-sizing: border-box;
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+    border: 2px solid #0b0c0c;
+    border-radius: 50%;
+    color: #fff;
+    background: #0b0c0c;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    forced-color-adjust: none;
+  }
+  .app-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+</style>
+
 <div class="global-banner" style="  
 color:black;
 background-color:#ffd100;
@@ -9,10 +42,17 @@ padding:0.5em;
 width: 100%;
 font-family: sans-serif;
 font-weight:bold;
-font-size: xx-small;
+font-size: x-small;
 text-transform: uppercase;
 text-align: center;
-">This is not a live site. Organisations and lectures details here are not correct.</div>
+">
+  <span class="app-warning-icon" aria-hidden="true">!</span>
+  <span class="app-visually-hidden">Warning</span>
+  This is not a live site. Organisations and lectures details here are not correct.
+</div>
+
+
+
 
   <div class="container">
     <div class="header-content">
